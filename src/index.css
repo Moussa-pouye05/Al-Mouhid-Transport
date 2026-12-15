@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #101F38;
+  --color-brand-gold: #C49A45;
+  --color-on-brand-gold: #101F38;
+  --color-brand-white: #FFFFFF;
+  --color-brand-light-gray: #F5F6F8;
+  --color-whatsapp: #0E7569;
+  --color-on-whatsapp: #FFFFFF;
+
+  --color-light-primary: #101F38;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #22304A;
+  --color-light-on-primary-container: #D7E2FF;
+  --color-light-secondary: #7B5902;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFDEA4;
+  --color-light-on-secondary-container: #261900;
+
+  --color-light-background: #FFFFFF;
+  --color-light-on-background: #101F38;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #101F38;
+  --color-light-surface-container-low: #F5F6F8;
+  --color-light-surface-container: #EDEEF0;
+  --color-light-surface-container-high: #E1E2E4;
+  --color-light-on-surface-variant: #44474D;
+  --color-light-outline: #75777E;
+  --color-light-outline-variant: #C5C6CE;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+
+  --font-display: "Alata", system-ui, sans-serif;
+  --font-headline: "Alata", system-ui, sans-serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    color: var(--color-light-on-surface);
+    background-color: var(--color-light-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

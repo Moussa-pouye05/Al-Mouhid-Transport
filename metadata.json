@@ -1,0 +1,6 @@
+{
+  "name": "AL MOUHID TRANSPORT",
+  "description": "Plateforme de transport de marchandises, déménagement et suivi de livraisons au Sénégal — AL MOUHID TRANSPORT (AMT).",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

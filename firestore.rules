@@ -1,0 +1,227 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Primitives & Helpers
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (
+          request.auth.token.email == 'moussa.pouye.dev@gmail.com' &&
+          request.auth.token.email_verified == true
+        )
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidQuoteFields(data) {
+      return data.reference is string && data.reference.size() >= 6 && data.reference.size() <= 32 &&
+        data.reference.matches('^DEV-[0-9]{4}-[0-9]{4,6}$') &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 8 &&
+        data.countryCode.matches('^\\+[0-9]{1,5}$') &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 32 &&
+        data.departure is string && data.departure.size() >= 2 && data.departure.size() <= 200 &&
+        data.destinations is list && data.destinations.size() >= 1 && data.destinations.size() <= 10 &&
+        data.destinations[0] is string && data.destinations[0].size() >= 2 && data.destinations[0].size() <= 200 &&
+        data.cargoType is string && data.cargoType.size() >= 2 && data.cargoType.size() <= 80 &&
+        data.vehicleCategory is string && data.vehicleCategory.size() <= 80 &&
+        data.preferredDate is string && data.preferredDate.size() >= 1 && data.preferredDate.size() <= 40 &&
+        data.timeSlot is string && data.timeSlot.size() >= 1 && data.timeSlot.size() <= 60 &&
+        data.notes is string && data.notes.size() <= 1500 &&
+        data.videoFileName is string && data.videoFileName.size() <= 180 &&
+        data.coordinates is string && data.coordinates.size() <= 64 &&
+        data.hasPhoto is bool &&
+        data.status is string && data.status in ['À contacter', 'Devis envoyé', 'Accepté', 'Annulé'] &&
+        data.trackingRef is string && data.trackingRef.size() <= 32 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidQuoteCreate(data) {
+      return data.keys().hasAll([
+        'reference', 'clientName', 'countryCode', 'phone', 'departure',
+        'destinations', 'cargoType', 'vehicleCategory', 'preferredDate',
+        'timeSlot', 'notes', 'videoFileName', 'coordinates', 'hasPhoto',
+        'status', 'trackingRef', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'reference', 'clientName', 'countryCode', 'phone', 'departure',
+        'destinations', 'cargoType', 'vehicleCategory', 'preferredDate',
+        'timeSlot', 'notes', 'videoFileName', 'coordinates', 'hasPhoto',
+        'status', 'trackingRef', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidQuoteFields(data) &&
+      data.status == 'À contacter' &&
+      data.trackingRef == '' &&
+      data.createdAt == request.time &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidQuoteUpdate(data) {
+      return isValidQuoteFields(data) &&
+        data.createdAt == existing().createdAt &&
+        data.updatedAt == request.time &&
+        data.reference == existing().reference;
+    }
+
+    function isValidStepTimes(stepTimes) {
+      return stepTimes is map &&
+        stepTimes.keys().hasOnly(['1', '2', '3', '4']) &&
+        (!('1' in stepTimes) || (stepTimes['1'] is string && stepTimes['1'].size() <= 64)) &&
+        (!('2' in stepTimes) || (stepTimes['2'] is string && stepTimes['2'].size() <= 64)) &&
+        (!('3' in stepTimes) || (stepTimes['3'] is string && stepTimes['3'].size() <= 64)) &&
+        (!('4' in stepTimes) || (stepTimes['4'] is string && stepTimes['4'].size() <= 64));
+    }
+
+    function isValidTransport(data) {
+      return data.keys().hasAll([
+        'reference', 'departure', 'destination', 'date', 'timeSlot',
+        'cargo', 'vehicle', 'step', 'status', 'stepTimes', 'lastNote',
+        'updatedAtLabel', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'reference', 'departure', 'destination', 'date', 'timeSlot',
+        'cargo', 'vehicle', 'step', 'status', 'stepTimes', 'lastNote',
+        'updatedAtLabel', 'createdAt', 'updatedAt'
+      ]) &&
+      data.reference is string && data.reference.size() >= 6 && data.reference.size() <= 32 &&
+      data.reference.matches('^AMT-[0-9]{4}-[0-9]{4,6}$') &&
+      data.departure is string && data.departure.size() >= 2 && data.departure.size() <= 160 &&
+      data.destination is string && data.destination.size() >= 2 && data.destination.size() <= 200 &&
+      data.date is string && data.date.size() >= 2 && data.date.size() <= 60 &&
+      data.timeSlot is string && data.timeSlot.size() <= 60 &&
+      data.cargo is string && data.cargo.size() >= 2 && data.cargo.size() <= 120 &&
+      data.vehicle is string && data.vehicle.size() <= 80 &&
+      data.step is int && data.step >= 0 && data.step <= 4 &&
+      data.status is string && data.status in [
+        'Transport confirmé',
+        'Chargement effectué',
+        'En cours de transport',
+        'Livraison effectuée',
+        'Transport annulé'
+      ] &&
+      isValidStepTimes(data.stepTimes) &&
+      data.lastNote is string && data.lastNote.size() <= 500 &&
+      data.updatedAtLabel is string && data.updatedAtLabel.size() <= 64 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidTransportContact(data) {
+      return data.keys().hasAll(['reference', 'clientName', 'phone', 'quoteId', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['reference', 'clientName', 'phone', 'quoteId', 'createdAt', 'updatedAt']) &&
+        data.reference is string && data.reference.size() >= 6 && data.reference.size() <= 32 &&
+        data.reference.matches('^AMT-[0-9]{4}-[0-9]{4,6}$') &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 32 &&
+        data.quoteId is string && data.quoteId.size() <= 64 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'displayName', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'displayName', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSetting(data) {
+      return data.keys().hasOnly(['companyPhone', 'whatsappNumber', 'contactEmail', 'confirmTemplate', 'seeded', 'updatedAt']) &&
+        (!('companyPhone' in data) || (data.companyPhone is string && data.companyPhone.size() <= 32)) &&
+        (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() <= 32)) &&
+        (!('contactEmail' in data) || (data.contactEmail is string && data.contactEmail.size() <= 160)) &&
+        (!('confirmTemplate' in data) || (data.confirmTemplate is string && data.confirmTemplate.size() <= 800)) &&
+        (!('seeded' in data) || data.seeded is bool) &&
+        data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    // /quotes/{quoteId}
+    match /quotes/{quoteId} {
+      allow get: if isValidId(quoteId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(quoteId) && isValidQuoteCreate(incoming());
+      allow update: if isValidId(quoteId) && isAdmin() && isValidQuoteUpdate(incoming()) && (
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'trackingRef', 'vehicleCategory', 'updatedAt'])
+      );
+      allow delete: if isValidId(quoteId) && isAdmin();
+    }
+
+    // /transports/{trackingRef} — Public tracking lookup (no PII), admin management
+    match /transports/{trackingRef} {
+      allow get: if isValidId(trackingRef);
+      allow list: if isAdmin();
+      allow create: if isValidId(trackingRef) && isAdmin() && isValidTransport(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(trackingRef) && isAdmin() && isValidTransport(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().reference == existing().reference &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['step', 'status', 'stepTimes', 'lastNote', 'updatedAtLabel', 'vehicle', 'updatedAt']);
+      allow delete: if isValidId(trackingRef) && isAdmin();
+    }
+
+    // /transportContacts/{trackingRef} — Admin-only PII for shipments
+    match /transportContacts/{trackingRef} {
+      allow get: if isValidId(trackingRef) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(trackingRef) && isAdmin() && isValidTransportContact(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(trackingRef) && isAdmin() && isValidTransportContact(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['clientName', 'phone', 'updatedAt']);
+      allow delete: if isValidId(trackingRef) && isAdmin();
+    }
+
+    // /admins/{adminUid}
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isAdmin() || (isSignedIn() && request.auth.uid == adminUid));
+      allow list: if isAdmin();
+      allow create: if isValidId(adminUid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(adminUid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(adminUid) && isAdmin();
+    }
+
+    // /settings/{settingId}
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidSetting(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+  }
+}

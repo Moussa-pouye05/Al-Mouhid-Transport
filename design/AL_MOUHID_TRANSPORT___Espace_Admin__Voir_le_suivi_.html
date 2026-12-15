@@ -1,0 +1,699 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL MOUHID TRANSPORT — Espace Administrateur (Détail du suivi)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ee3ea91522dbcc42===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#101F38',
+        'brand-gold': '#C49A45',
+        'on-brand-gold': '#101F38',
+        'brand-white': '#FFFFFF',
+        'brand-light-gray': '#F5F6F8',
+        'whatsapp': '#128C7E',
+        'on-whatsapp': '#121212',
+        'light-primary': '#101F38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22304A',
+        'light-on-primary-container': '#D7E2FF',
+        'light-secondary': '#7B5902',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDEA4',
+        'light-on-secondary-container': '#261900',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#101F38',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#101F38',
+        'light-surface-container-low': '#F5F6F8',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E1E2E4',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C5C6CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'card-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface-container-low text-light-on-surface font-body antialiased flex flex-col lg:flex-row">
+
+  <!-- MENU LATÉRAL ADMINISTRATEUR (SIDEBAR) -->
+  <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 bg-brand-navy text-brand-white flex-col justify-between border-r border-brand-white/10 min-h-screen">
+    <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+      <!-- Logo & Titre Admin -->
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-brand-white/15">
+        <div class="bg-brand-white p-1.5 rounded-sm inline-flex items-center justify-center shrink-0">
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzIiIGRhdGEtbmFtZT0iQ2FscXVlIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE3LjI4IDEwLjgxIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTYyMDM3OwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2M0OWE0MzsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9IkNhbHF1ZV8xLTIiIGRhdGEtbmFtZT0iQ2FscXVlIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUuMzIsOC44N2MtLjg1LTEuNC0xLjY0LTIuNzEtMi40My00LjAyLS4wNC4wMS0uMDkuMDItLjEzLjAzLDAsLjE4LDAsLjM2LDAsLjUzLDAsMS41OSwwLDMuMTkuMDEsNC43OCwwLC40NS0uMS42My0uNTUuNjEtLjYxLS4wNC0xLjIzLS4wMi0xLjg1LDAtLjI2LDAtLjM4LS4wOS0uMzgtLjM5QzAsNy4wOCwwLDMuNzUsMCwuNDIsMCwuMDkuMTIsMCwuNCwwYy42OC4wMSwxLjM2LjAzLDIuMDQsMCwuMzgtLjAyLjYuMTUuNzguNDkuNTYsMS4wMiwxLjE0LDIuMDQsMS43MiwzLjA1LjEuMTguMjEuMzUuMzcuNjMuMjctLjc1LjgxLS42MSwxLjMtLjYxLDEuMTUsMCwyLjMuMDEsMy40NiwwLC40LDAsLjU4LjEuNTcuNTgtLjAyLDIuMDMtLjAyLDQuMDYsMCw2LjA5LDAsLjQzLS4xMS42LS41Mi41Ny0uNTgtLjA0LTEuMTctLjAzLTEuNzUsMC0uMzcuMDItLjQ4LS4xMy0uNDgtLjUyLjAxLTEuNTgsMC0zLjE1LDAtNC43MywwLS4yMSwwLS40MiwwLS42MmwtLjEyLS4wN2MtLjgsMS4zLTEuNiwyLjYxLTIuNDYsNC4wMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNC4wMS4xNGMuMjMsMCwuMzUsMCwuNDYsMCw0LjA2LDAsOC4xMiwwLDEyLjE3LDAsLjQ3LDAsLjY5LjExLjYzLjY3LS4wNS40My0uMDMuODgsMCwxLjMxLjAyLjQtLjA5LjU3LS40OS41NS0uNjMtLjAzLTEuMjcuMDEtMS45LS4wMi0uNDMtLjAyLS41Ni4xNy0uNTUuNjIuMDIsMi4yNiwwLDQuNTIuMDIsNi43OCwwLC40OS0uMTMuNjUtLjU4LjYzLS41My0uMDMtMS4wNy0uMDMtMS42MSwwLS40MS4wMi0uNTMtLjE2LS41My0uNTguMDItMi4yMy4wMS00LjQ1LjAyLTYuNjgsMC0uNzUsMC0uNzYtLjcxLS43Ni0xLjY3LDAtMy4zNC0uMDEtNS4wMiwwLS4zNywwLS42LS4xNC0uNzgtLjQ4LS4zNC0uNjUtLjcxLTEuMjktMS4xMi0yLjAzWiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Logo AL MOUHID TRANSPORT" class="h-7 w-auto" data-stitch-original-src="baa7e6c386f45422===../../uploads/logo-mt-marine-5f1722.svg">
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-white leading-none truncate">AL MOUHID</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-gold tracking-wider uppercase mt-0.5">Administration</span>
+        </div>
+      </div>
+
+      <!-- Navigation latérale -->
+      <nav aria-label="Menu administrateur" class="flex flex-col gap-1.5">
+        <a href="TableauDeBord.html" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="DemandesDevis.html" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span>
+          <span>Demandes de devis</span>
+        </a>
+        <a href="GestionSuivi.html" aria-current="page" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left font-label text-label-md bg-brand-gold text-on-brand-gold transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">track_changes</span>
+          <span>Gestion du suivi</span>
+        </a>
+        <button type="button" onclick="showInfoToast(&#39;Rubrique Paramètres — maquette prête pour intégration&#39;)" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Paramètres</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="p-gutter-lg border-t border-brand-white/15">
+      <a id="sidebar-public-link" href="../suivi/SuiviTransport.html?reference=AMT-2026-00125" class="w-full inline-flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded border border-brand-white/25 text-brand-white font-label text-label-md hover:bg-brand-white/10 transition-colors">
+        <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">open_in_new</span>
+        <span>Page publique de suivi</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- HEADER CONTEXTUEL DE PAGE DÉTAIL -->
+    <header class="sticky top-0 z-30 w-full bg-light-surface border-b border-light-outline-variant/60">
+      <div class="px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="toggleMobileSidebar()" aria-label="Ouvrir le menu administrateur" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <a href="GestionSuivi.html" aria-label="Retour à la gestion du suivi" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-wider truncate">
+              Détail d&#39;un suivi de transport
+            </span>
+            <h1 id="detail-ref-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tabular-nums truncate">
+              AMT-2026-00125
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="detail-status-badge" class="inline-flex items-center px-3 py-1.5 rounded-full font-label text-label-md whitespace-nowrap bg-light-secondary-container text-light-on-secondary-container">
+            En cours de transport
+          </span>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Drawer -->
+      <div id="mobile-sidebar" class="hidden lg:hidden border-t border-light-outline-variant/60 bg-brand-navy text-brand-white px-page-margin py-gutter-md">
+        <nav aria-label="Menu administrateur mobile" class="grid grid-cols-2 gap-gutter-sm">
+          <a href="TableauDeBord.html" class="px-3 py-2 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10">Tableau de bord</a>
+          <a href="DemandesDevis.html" class="px-3 py-2 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10">Demandes de devis</a>
+          <a href="GestionSuivi.html" class="px-3 py-2 rounded text-left font-label text-label-md bg-brand-gold text-on-brand-gold">Gestion du suivi</a>
+          <button type="button" onclick="showInfoToast(&#39;Paramètres — maquette prête pour intégration&#39;); toggleMobileSidebar();" class="px-3 py-2 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10">Paramètres</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 p-page-margin pb-24 flex flex-col gap-gutter-lg max-w-[1280px] w-full mx-auto">
+
+      <!-- GRILLE DÉTAIL (2/3 INFORMATIONS + TIMELINE | 1/3 MISE À JOUR + COMMUNICATION) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+
+        <!-- COLONNE GAUCHE (2/3) -->
+        <div class="lg:col-span-2 flex flex-col gap-gutter-lg">
+
+          <!-- Informations du transport -->
+          <section class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                Informations du transport
+              </h2>
+              <span id="detail-updated-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                Dernière mise à jour : 10 déc. 2026 à 11h15
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Client</span>
+                <span id="detail-client-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mamadou Ndiaye</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Téléphone (WhatsApp)</span>
+                <span id="detail-client-phone" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">+221 77 000 01 25</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Lieu de départ</span>
+                <span id="detail-departure" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dakar (Entrepôt Hann Maristes)</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Destination</span>
+                <span id="detail-destination" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Saint-Louis (Quartier Sor)</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Date &amp; créneau prévus</span>
+                <span id="detail-date" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">10 décembre 2026 • 08h00 - 12h00</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Type de chargement</span>
+                <span id="detail-cargo" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Marchandises &amp; palettes</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Timeline interactive des 4 étapes -->
+          <section class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Progression du transport
+                </h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Les 4 étapes visibles en temps réel sur l&#39;espace client.
+                </p>
+              </div>
+              <span id="timeline-progress-pill" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums">
+                Étape 3 / 4
+              </span>
+            </div>
+
+            <!-- Liste des étapes -->
+            <ol id="timeline-list" class="flex flex-col gap-gutter-md" aria-label="Étapes du transport">
+              <!-- Généré dynamiquement par JS -->
+            </ol>
+
+            <!-- Bannière transport annulé (affichée uniquement si step === 0) -->
+            <div id="cancelled-banner" class="hidden p-gutter-md rounded-md bg-light-error/10 border border-light-error/30 flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-error shrink-0" aria-hidden="true">cancel</span>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-error">Transport annulé</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+                  Ce transport a été marqué comme annulé. Le client voit cet état sur la page de suivi.
+                </span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- COLONNE DROITE (1/3) : MISE À JOUR & COMMUNICATION -->
+        <div class="lg:col-span-1 flex flex-col gap-gutter-lg">
+
+          <!-- Carte Mise à jour du statut -->
+          <section class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Mettre à jour le statut
+            </h2>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="status-step-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                Étape actuelle du transport
+              </label>
+              <select id="status-step-select" class="w-full rounded border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-brand-gold focus:ring-brand-gold">
+                <option value="1">1. Transport confirmé</option>
+                <option value="2">2. Chargement effectué</option>
+                <option value="3" selected>3. En cours de transport</option>
+                <option value="4">4. Livraison effectuée</option>
+                <option value="0">Annulé — Transport annulé</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="status-note-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                Note d&#39;étape (optionnelle)
+              </label>
+              <textarea id="status-note-input" rows="2" placeholder="Ex. : Véhicule au péage de Thiès, arrivée estimée à 15h00." class="w-full rounded border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-brand-gold focus:ring-brand-gold"></textarea>
+            </div>
+
+            <button type="button" onclick="saveStatusUpdate()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-brand-gold text-on-brand-gold font-label text-label-md hover:-translate-y-0.5 transition-transform">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span>Enregistrer la modification</span>
+            </button>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Sauvegarde locale navigateur
+              </span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+                <span>Synchronisé</span>
+              </span>
+            </div>
+          </section>
+
+          <!-- Carte Communication client -->
+          <section class="rounded-lg bg-brand-navy text-brand-white p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-gold uppercase tracking-wider">
+                Communication client
+              </span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-brand-white">
+                Notifier par WhatsApp
+              </h2>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-white/80">
+              Envoyez au client la mise à jour de son suivi ou ouvrez directement sa fiche publique.
+            </p>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <button type="button" onclick="simulateWhatsAppNotification()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-whatsapp text-on-whatsapp font-label text-label-md hover:opacity-95 transition-opacity whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span>Notifier sur WhatsApp</span>
+              </button>
+
+              <a id="direct-whatsapp-link" href="https://wa.me/221770000125" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-brand-white/25 text-brand-white font-label text-label-md hover:bg-brand-white/10 transition-colors">
+                <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">open_in_new</span>
+                <span>Ouvrir WhatsApp du client</span>
+              </a>
+            </div>
+
+            <!-- Aperçu du dernier message WhatsApp simulé -->
+            <div id="whatsapp-preview-box" class="hidden p-gutter-md rounded bg-brand-white/10 border border-brand-white/15 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-gold">
+                Message WhatsApp prêt / envoyé (démo) :
+              </span>
+              <p id="whatsapp-preview-text" data-design-text-token="body-sm" class="font-body text-body-sm text-brand-white/90"></p>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-brand-white/15 flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-white/70 uppercase tracking-wider">
+                Pages de suivi client
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+                <a id="client-desktop-link" href="../suivi/SuiviTransport.html?reference=AMT-2026-00125" class="inline-flex items-center justify-between gap-2 px-3 py-2 rounded bg-brand-white/10 hover:bg-brand-white/15 font-label text-label-md text-brand-white transition-colors">
+                  <span>Suivi client (Web)</span>
+                  <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a id="client-mobile-link" href="../suivi-mobile/SuiviTransportMobile.html?reference=AMT-2026-00125" class="inline-flex items-center justify-between gap-2 px-3 py-2 rounded bg-brand-white/10 hover:bg-brand-white/15 font-label text-label-md text-brand-white transition-colors">
+                  <span>Suivi client (Mobile)</span>
+                  <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">smartphone</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="admin-toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-lg bg-brand-navy text-brand-white px-4 py-3 shadow-lg border border-brand-gold/40 flex items-center gap-gutter-sm" role="status" aria-live="polite">
+    <span class="material-symbols-outlined text-title-md text-brand-gold shrink-0" aria-hidden="true">check_circle</span>
+    <span id="admin-toast-text" class="font-body text-body-sm text-brand-white">Modification enregistrée.</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'amt_transports_v1';
+
+    const DEFAULT_TRANSPORTS = [
+      {
+        reference: 'AMT-2026-00125',
+        client: 'Mamadou Ndiaye',
+        phone: '+221 77 000 01 25',
+        departure: 'Dakar (Entrepôt Hann Maristes)',
+        destination: 'Saint-Louis (Quartier Sor)',
+        date: '10 décembre 2026 • 08h00 - 12h00',
+        cargo: 'Marchandises & palettes',
+        step: 3,
+        statusLabel: 'En cours de transport',
+        updatedAt: '10 déc. 2026 à 11h15',
+        stepTimes: {
+          1: '09 déc. 2026 à 16h20',
+          2: '10 déc. 2026 à 08h45',
+          3: '10 déc. 2026 à 11h15',
+          4: ''
+        }
+      },
+      {
+        reference: 'AMT-2026-00126',
+        client: 'Aïssatou Diallo',
+        phone: '+221 77 000 01 26',
+        departure: 'Dakar (Plateau)',
+        destination: 'Ziguinchor',
+        date: '12 décembre 2026 • 07h30 - 10h00',
+        cargo: 'Déménagement résidentiel',
+        step: 1,
+        statusLabel: 'Transport confirmé',
+        updatedAt: '10 déc. 2026 à 09h40',
+        stepTimes: {
+          1: '10 déc. 2026 à 09h40',
+          2: '',
+          3: '',
+          4: ''
+        }
+      },
+      {
+        reference: 'AMT-2026-00124',
+        client: 'Cheikh Mbaye',
+        phone: '+221 77 000 01 24',
+        departure: 'Dakar (Pikine)',
+        destination: 'Kaolack',
+        date: '10 décembre 2026 • 09h00 - 13h00',
+        cargo: 'Colis & matériel pro',
+        step: 2,
+        statusLabel: 'Chargement effectué',
+        updatedAt: '10 déc. 2026 à 10h05',
+        stepTimes: {
+          1: '09 déc. 2026 à 14h10',
+          2: '10 déc. 2026 à 10h05',
+          3: '',
+          4: ''
+        }
+      },
+      {
+        reference: 'AMT-2026-00098',
+        client: 'Fatou Sarr',
+        phone: '+221 77 000 00 98',
+        departure: 'Dakar (Almadies)',
+        destination: 'Thiès',
+        date: '08 décembre 2026 • 10h00 - 14h00',
+        cargo: 'Déménagement complet',
+        step: 4,
+        statusLabel: 'Livraison effectuée',
+        updatedAt: '08 déc. 2026 à 16h30',
+        stepTimes: {
+          1: '07 déc. 2026 à 11h00',
+          2: '08 déc. 2026 à 10h15',
+          3: '08 déc. 2026 à 12h40',
+          4: '08 déc. 2026 à 16h30'
+        }
+      },
+      {
+        reference: 'AMT-2026-00110',
+        client: 'Ousmane Fall',
+        phone: '+221 77 000 01 10',
+        departure: 'Dakar (Liberté 6)',
+        destination: 'Mbour',
+        date: '09 décembre 2026 • 14h00 - 17h00',
+        cargo: 'Livraison express',
+        step: 0,
+        statusLabel: 'Transport annulé',
+        updatedAt: '09 déc. 2026 à 10h00',
+        stepTimes: {
+          1: '08 déc. 2026 à 17h00',
+          2: '',
+          3: '',
+          4: ''
+        }
+      }
+    ];
+
+    const STEP_DEFINITIONS = [
+      { step: 1, title: 'Transport confirmé', desc: 'Réservation validée et équipe affectée.' },
+      { step: 2, title: 'Chargement effectué', desc: 'Biens sécurisés et chargés dans le véhicule.' },
+      { step: 3, title: 'En cours de transport', desc: 'Véhicule en route vers la destination.' },
+      { step: 4, title: 'Livraison effectuée', desc: 'Colis ou déménagement remis au destinataire.' }
+    ];
+
+    function getStatusLabel(step) {
+      if (step === 0) return 'Transport annulé';
+      if (step === 1) return 'Transport confirmé';
+      if (step === 2) return 'Chargement effectué';
+      if (step === 3) return 'En cours de transport';
+      if (step === 4) return 'Livraison effectuée';
+      return 'Transport confirmé';
+    }
+
+    function getStatusBadgeClass(step) {
+      if (step === 0) return 'inline-flex items-center px-3 py-1.5 rounded-full font-label text-label-md whitespace-nowrap bg-light-error/10 text-light-error';
+      if (step === 3) return 'inline-flex items-center px-3 py-1.5 rounded-full font-label text-label-md whitespace-nowrap bg-light-secondary-container text-light-on-secondary-container';
+      if (step === 4) return 'inline-flex items-center px-3 py-1.5 rounded-full font-label text-label-md whitespace-nowrap bg-brand-navy text-brand-white';
+      return 'inline-flex items-center px-3 py-1.5 rounded-full font-label text-label-md whitespace-nowrap bg-light-surface-container text-light-on-surface';
+    }
+
+    function loadTransports() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_TRANSPORTS.map(item => ({ ...item, stepTimes: { ...(item.stepTimes || {}) } }));
+    }
+
+    function saveTransports(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function getReferenceFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('reference') || 'AMT-2026-00125';
+      } catch (e) {
+        return 'AMT-2026-00125';
+      }
+    }
+
+    let currentReference = getReferenceFromUrl();
+    let transports = loadTransports();
+    let currentTransport = transports.find(t => t.reference === currentReference) || transports[0];
+    currentReference = currentTransport.reference;
+
+    function formatNowLabel() {
+      const now = new Date();
+      const months = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = months[now.getMonth()];
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      return `${day} ${month} ${year} à ${hours}h${mins}`;
+    }
+
+    function renderDetail() {
+      document.getElementById('detail-ref-heading').textContent = currentTransport.reference;
+      document.getElementById('detail-client-name').textContent = currentTransport.client;
+      document.getElementById('detail-client-phone').textContent = currentTransport.phone;
+      document.getElementById('detail-departure').textContent = currentTransport.departure;
+      document.getElementById('detail-destination').textContent = currentTransport.destination;
+      document.getElementById('detail-date').textContent = currentTransport.date;
+      document.getElementById('detail-cargo').textContent = currentTransport.cargo || 'Transport standard';
+      document.getElementById('detail-updated-label').textContent = `Dernière mise à jour : ${currentTransport.updatedAt || 'Aujourd\'hui'}`;
+
+      const badge = document.getElementById('detail-status-badge');
+      badge.textContent = getStatusLabel(currentTransport.step);
+      badge.className = getStatusBadgeClass(currentTransport.step);
+
+      document.getElementById('status-step-select').value = String(currentTransport.step);
+
+      const cleanPhone = (currentTransport.phone || '+221770000125').replace(/[^0-9]/g, '');
+      document.getElementById('direct-whatsapp-link').href = `https://wa.me/${cleanPhone}`;
+      document.getElementById('sidebar-public-link').href = `../suivi/SuiviTransport.html?reference=${encodeURIComponent(currentTransport.reference)}`;
+      document.getElementById('client-desktop-link').href = `../suivi/SuiviTransport.html?reference=${encodeURIComponent(currentTransport.reference)}`;
+      document.getElementById('client-mobile-link').href = `../suivi-mobile/SuiviTransportMobile.html?reference=${encodeURIComponent(currentTransport.reference)}`;
+
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const listEl = document.getElementById('timeline-list');
+      const cancelledBanner = document.getElementById('cancelled-banner');
+      const progressPill = document.getElementById('timeline-progress-pill');
+      const currentStep = currentTransport.step;
+      const stepTimes = currentTransport.stepTimes || {};
+
+      if (currentStep === 0) {
+        cancelledBanner.classList.remove('hidden');
+        progressPill.textContent = 'Annulé';
+        progressPill.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-error/10 text-light-error font-label text-label-sm';
+      } else {
+        cancelledBanner.classList.add('hidden');
+        progressPill.textContent = `Étape ${currentStep} / 4`;
+        progressPill.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums';
+      }
+
+      listEl.innerHTML = STEP_DEFINITIONS.map((def, idx) => {
+        const isCompleted = currentStep > 0 && (def.step < currentStep || (currentStep === 4 && def.step === 4));
+        const isActive = currentStep > 0 && currentStep < 4 && def.step === currentStep;
+        const isLast = idx === STEP_DEFINITIONS.length - 1;
+        const timestamp = stepTimes[def.step] || '';
+
+        let circleClass = 'w-9 h-9 rounded-full border-2 border-light-outline-variant bg-light-surface text-light-on-surface-variant inline-flex items-center justify-center shrink-0 font-label text-label-md';
+        let circleContent = `<span>${def.step}</span>`;
+        let cardClass = 'flex-1 p-gutter-md rounded-md border border-light-outline-variant/60 bg-light-surface-container-low/50 flex flex-col gap-1';
+        let statePill = '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">À venir</span>';
+
+        if (isCompleted) {
+          circleClass = 'w-9 h-9 rounded-full bg-brand-navy text-brand-white inline-flex items-center justify-center shrink-0';
+          circleContent = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>';
+          cardClass = 'flex-1 p-gutter-md rounded-md border border-light-outline-variant bg-light-surface flex flex-col gap-1';
+          statePill = '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-navy/10 text-brand-navy font-label text-label-sm">Terminé</span>';
+        } else if (isActive) {
+          circleClass = 'w-9 h-9 rounded-full bg-brand-gold text-on-brand-gold inline-flex items-center justify-center shrink-0 ring-4 ring-brand-gold/20';
+          circleContent = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>';
+          cardClass = 'flex-1 p-gutter-md rounded-md border border-brand-gold bg-light-secondary-container/30 flex flex-col gap-1';
+          statePill = '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-brand-gold text-on-brand-gold font-label text-label-sm">En cours</span>';
+        }
+
+        return `
+          <li class="flex items-stretch gap-gutter-md">
+            <div class="flex flex-col items-center">
+              <div class="${circleClass}">${circleContent}</div>
+              ${!isLast ? '<div class="w-0.5 flex-1 bg-light-outline-variant/60 my-1"></div>' : ''}
+            </div>
+            <div class="${cardClass}">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface">${def.title}</span>
+                ${statePill}
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">${def.desc}</p>
+              ${timestamp ? `<span class="font-label text-label-sm text-light-secondary tabular-nums mt-0.5">Horodatage : ${timestamp}</span>` : ''}
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function saveStatusUpdate() {
+      const nextStep = parseInt(document.getElementById('status-step-select').value, 10);
+      const note = document.getElementById('status-note-input').value.trim();
+      const nowStr = formatNowLabel();
+
+      currentTransport.step = nextStep;
+      currentTransport.statusLabel = getStatusLabel(nextStep);
+      currentTransport.updatedAt = nowStr;
+      if (!currentTransport.stepTimes) currentTransport.stepTimes = {};
+      if (nextStep > 0) {
+        currentTransport.stepTimes[nextStep] = nowStr;
+      }
+      if (note) {
+        currentTransport.lastNote = note;
+      }
+
+      const idx = transports.findIndex(t => t.reference === currentTransport.reference);
+      if (idx >= 0) {
+        transports[idx] = currentTransport;
+      } else {
+        transports.unshift(currentTransport);
+      }
+      saveTransports(transports);
+      renderDetail();
+      showInfoToast(`Statut mis à jour : ${currentTransport.statusLabel}`);
+    }
+
+    function simulateWhatsAppNotification() {
+      const statusText = getStatusLabel(currentTransport.step);
+      const msg = `Bonjour ${currentTransport.client}, votre transport AL MOUHID TRANSPORT (${currentTransport.reference}) est actuellement au statut : « ${statusText} ». Suivez votre trajet en direct ici : SuiviTransport.html?reference=${currentTransport.reference}`;
+      document.getElementById('whatsapp-preview-text').textContent = msg;
+      document.getElementById('whatsapp-preview-box').classList.remove('hidden');
+      showInfoToast('Message WhatsApp généré (mode démonstration)');
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('mobile-sidebar').classList.toggle('hidden');
+    }
+
+    let toastTimer;
+    function showInfoToast(message) {
+      const toast = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    renderDetail();
+  </script>
+
+
+</body></html>

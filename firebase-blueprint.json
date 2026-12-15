@@ -1,0 +1,347 @@
+{
+  "entities": {
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Demande de devis soumise par un client via la page publique ou le formulaire modal.",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^DEV-[0-9]{4}-[0-9]{4,6}$",
+          "description": "Référence lisible de la demande de devis (ex. DEV-2026-0045)."
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Nom complet du client ou de l'entreprise."
+        },
+        "countryCode": {
+          "type": "string",
+          "maxLength": 8,
+          "pattern": "^\\+[0-9]{1,5}$",
+          "description": "Indicatif téléphonique international."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Numéro de téléphone ou WhatsApp du client."
+        },
+        "departure": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Lieu de départ du transport."
+        },
+        "destinations": {
+          "type": "array",
+          "description": "Liste bornée (1 à 10) des adresses de destination."
+        },
+        "cargoType": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Nature du chargement (Déménagement, Meubles, Marchandises, etc.)."
+        },
+        "vehicleCategory": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Catégorie de véhicule souhaitée ou affectée."
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Date souhaitée pour le transport."
+        },
+        "timeSlot": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Créneau horaire souhaité."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Précisions complémentaires sur le chargement."
+        },
+        "videoFileName": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Nom du fichier vidéo joint à titre indicatif."
+        },
+        "coordinates": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Coordonnées GPS optionnelles du point de départ."
+        },
+        "hasPhoto": {
+          "type": "boolean",
+          "description": "Indique si un média (photo ou vidéo) accompagne la demande."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["À contacter", "Devis envoyé", "Accepté", "Annulé"],
+          "description": "Statut administratif de la demande de devis."
+        },
+        "trackingRef": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Numéro de suivi généré lorsque le devis est accepté (vide si non accepté)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": [
+        "reference",
+        "clientName",
+        "countryCode",
+        "phone",
+        "departure",
+        "destinations",
+        "cargoType",
+        "vehicleCategory",
+        "preferredDate",
+        "timeSlot",
+        "notes",
+        "videoFileName",
+        "coordinates",
+        "hasPhoto",
+        "status",
+        "trackingRef",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransportPublic": {
+      "title": "TransportPublic",
+      "description": "Fiche publique de suivi d'un transport (sans PII client) consultable via la référence unique.",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^AMT-[0-9]{4}-[0-9]{4,6}$",
+          "description": "Numéro de suivi unique (ex. AMT-2026-00125)."
+        },
+        "departure": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Ville ou lieu de départ."
+        },
+        "destination": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Ville ou lieu de destination."
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Date prévue du transport."
+        },
+        "timeSlot": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Créneau horaire prévu."
+        },
+        "cargo": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Nature du chargement."
+        },
+        "vehicle": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Véhicule affecté au transport."
+        },
+        "step": {
+          "type": "integer",
+          "description": "Étape actuelle (1..4) ou 0 si annulé."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Transport confirmé",
+            "Chargement effectué",
+            "En cours de transport",
+            "Livraison effectuée",
+            "Transport annulé"
+          ],
+          "description": "Libellé textuel du statut actuel."
+        },
+        "stepTimes": {
+          "type": "object",
+          "description": "Horodatages lisibles pour les étapes 1 à 4."
+        },
+        "lastNote": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Note d'étape optionnelle."
+        },
+        "updatedAtLabel": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Date lisible de dernière mise à jour."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de mise à jour."
+        }
+      },
+      "required": [
+        "reference",
+        "departure",
+        "destination",
+        "date",
+        "timeSlot",
+        "cargo",
+        "vehicle",
+        "step",
+        "status",
+        "stepTimes",
+        "lastNote",
+        "updatedAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransportContact": {
+      "title": "TransportContact",
+      "description": "Données de contact privées (PII) associées à un transport confirmé, réservées aux administrateurs.",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^AMT-[0-9]{4}-[0-9]{4,6}$",
+          "description": "Référence du transport associé."
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Nom du client."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Téléphone WhatsApp du client."
+        },
+        "quoteId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Référence du devis d'origine (le cas échéant)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de mise à jour."
+        }
+      },
+      "required": [
+        "reference",
+        "clientName",
+        "phone",
+        "quoteId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Document d'habilitation administrateur indexé par UID Firebase.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Adresse email de l'administrateur."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Nom affiché de l'administrateur."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date d'ajout."
+        }
+      },
+      "required": ["email", "displayName", "createdAt"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Paramètres généraux de l'espace administrateur et état d'initialisation.",
+      "type": "object",
+      "properties": {
+        "companyPhone": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Téléphone principal."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Numéro WhatsApp officiel."
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Email de contact officiel."
+        },
+        "confirmTemplate": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Modèle de message WhatsApp de confirmation."
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Indique si les données initiales ont déjà été créées."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Dernière mise à jour."
+        }
+      },
+      "required": ["updatedAt"]
+    }
+  },
+  "firestore": {
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Demandes de devis soumises par les clients et traitées par l'administration."
+    },
+    "/transports/{trackingRef}": {
+      "schema": { "$ref": "#/entities/TransportPublic" },
+      "description": "Suivis publics de transport (sans PII) consultables individuellement par référence."
+    },
+    "/transportContacts/{trackingRef}": {
+      "schema": { "$ref": "#/entities/TransportContact" },
+      "description": "Coordonnées clients privées liées à chaque transport (accès admin uniquement)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Liste des administrateurs autorisés."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSetting" },
+      "description": "Paramètres applicatifs de l'espace administrateur."
+    }
+  }
+}

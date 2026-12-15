@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL MOUHID TRANSPORT — Espace Administrateur (Tableau de bord)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ee3ea91522dbcc42===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#101F38',
+        'brand-gold': '#C49A45',
+        'on-brand-gold': '#101F38',
+        'brand-white': '#FFFFFF',
+        'brand-light-gray': '#F5F6F8',
+        'whatsapp': '#128C7E',
+        'on-whatsapp': '#121212',
+        'light-primary': '#101F38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22304A',
+        'light-on-primary-container': '#D7E2FF',
+        'light-secondary': '#7B5902',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDEA4',
+        'light-on-secondary-container': '#261900',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#101F38',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#101F38',
+        'light-surface-container-low': '#F5F6F8',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E1E2E4',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C5C6CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'card-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen bg-light-surface-container-low text-light-on-surface font-body antialiased flex flex-col lg:flex-row"><div id="uuidMachine">7ad150fc-4141-42a0-a9d9-a916c090d099</div>
+
+
+  <!-- MENU LATÉRAL ADMINISTRATEUR (SIDEBAR) -->
+  <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 bg-brand-navy text-brand-white flex-col justify-between border-r border-brand-white/10 min-h-screen">
+    <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+      <!-- Logo & Titre Admin -->
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-brand-white/15">
+        <div class="bg-brand-white p-1.5 rounded-sm inline-flex items-center justify-center shrink-0">
+          <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzIiIGRhdGEtbmFtZT0iQ2FscXVlIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE3LjI4IDEwLjgxIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTYyMDM3OwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2M0OWE0MzsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9IkNhbHF1ZV8xLTIiIGRhdGEtbmFtZT0iQ2FscXVlIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUuMzIsOC44N2MtLjg1LTEuNC0xLjY0LTIuNzEtMi40My00LjAyLS4wNC4wMS0uMDkuMDItLjEzLjAzLDAsLjE4LDAsLjM2LDAsLjUzLDAsMS41OSwwLDMuMTkuMDEsNC43OCwwLC40NS0uMS42My0uNTUuNjEtLjYxLS4wNC0xLjIzLS4wMi0xLjg1LDAtLjI2LDAtLjM4LS4wOS0uMzgtLjM5QzAsNy4wOCwwLDMuNzUsMCwuNDIsMCwuMDkuMTIsMCwuNCwwYy42OC4wMSwxLjM2LjAzLDIuMDQsMCwuMzgtLjAyLjYuMTUuNzguNDkuNTYsMS4wMiwxLjE0LDIuMDQsMS43MiwzLjA1LjEuMTguMjEuMzUuMzcuNjMuMjctLjc1LjgxLS42MSwxLjMtLjYxLDEuMTUsMCwyLjMuMDEsMy40NiwwLC40LDAsLjU4LjEuNTcuNTgtLjAyLDIuMDMtLjAyLDQuMDYsMCw2LjA5LDAsLjQzLS4xMS42LS41Mi41Ny0uNTgtLjA0LTEuMTctLjAzLTEuNzUsMC0uMzcuMDItLjQ4LS4xMy0uNDgtLjUyLjAxLTEuNTgsMC0zLjE1LDAtNC43MywwLS4yMSwwLS40MiwwLS42MmwtLjEyLS4wN2MtLjgsMS4zLTEuNiwyLjYxLTIuNDYsNC4wMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNC4wMS4xNGMuMjMsMCwuMzUsMCwuNDYsMCw0LjA2LDAsOC4xMiwwLDEyLjE3LDAsLjQ3LDAsLjY5LjExLjYzLjY3LS4wNS40My0uMDMuODgsMCwxLjMxLjAyLjQtLjA5LjU3LS40OS41NS0uNjMtLjAzLTEuMjcuMDEtMS45LS4wMi0uNDMtLjAyLS41Ni4xNy0uNTUuNjIuMDIsMi4yNiwwLDQuNTIuMDIsNi43OCwwLC40OS0uMTMuNjUtLjU4LjYzLS41My0uMDMtMS4wNy0uMDMtMS42MSwwLS40MS4wMi0uNTMtLjE2LS41My0uNTguMDItMi4yMy4wMS00LjQ1LjAyLTYuNjgsMC0uNzUsMC0uNzYtLjcxLS43Ni0xLjY3LDAtMy4zNC0uMDEtNS4wMiwwLS4zNywwLS42LS4xNC0uNzgtLjQ4LS4zNC0uNjUtLjcxLTEuMjktMS4xMi0yLjAzWiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Logo AL MOUHID TRANSPORT" class="h-7 w-auto" data-stitch-original-src="baa7e6c386f45422===../../uploads/logo-mt-marine-5f1722.svg">
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-white leading-none truncate">AL MOUHID</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-gold tracking-wider uppercase mt-0.5">Administration</span>
+        </div>
+      </div>
+
+      <!-- Navigation latérale -->
+      <nav aria-label="Menu administrateur" class="flex flex-col gap-1.5">
+        <a href="TableauDeBord.html" aria-current="page" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left font-label text-label-md bg-brand-gold text-on-brand-gold transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="DemandesDevis.html" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span>
+          <span>Demandes de devis</span>
+        </a>
+        <a href="GestionSuivi.html" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">track_changes</span>
+          <span>Gestion du suivi</span>
+        </a>
+        <button type="button" onclick="showInfoToast(&#39;Rubrique Paramètres — maquette prête pour intégration&#39;)" class="w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Paramètres</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="p-gutter-lg border-t border-brand-white/15">
+      <a href="../suivi/SuiviTransport.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-3 py-2.5 rounded border border-brand-white/25 text-brand-white font-label text-label-md hover:bg-brand-white/10 transition-colors">
+        <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">open_in_new</span>
+        <span>Page publique de suivi</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- HEADER TOPBAR -->
+    <header class="sticky top-0 z-30 w-full bg-light-surface border-b border-light-outline-variant/60">
+      <div class="px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="toggleMobileSidebar()" aria-label="Ouvrir le menu administrateur" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase tracking-wider truncate">
+              Espace Administrateur — Données fictives de démonstration
+            </span>
+            <h1 id="topbar-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface truncate">
+              Tableau de bord
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../suivi/SuiviTransport.html?reference=AMT-2026-00125" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-md">Aperçu page client</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Drawer -->
+      <div id="mobile-sidebar" class="hidden lg:hidden border-t border-light-outline-variant/60 bg-brand-navy text-brand-white px-page-margin py-gutter-md">
+        <nav aria-label="Menu administrateur mobile" class="grid grid-cols-2 gap-gutter-sm">
+          <a href="TableauDeBord.html" class="px-3 py-2 rounded text-left font-label text-label-md bg-brand-gold text-on-brand-gold">Tableau de bord</a>
+          <a href="DemandesDevis.html" class="px-3 py-2 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10">Demandes de devis</a>
+          <a href="GestionSuivi.html" class="px-3 py-2 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10">Gestion du suivi</a>
+          <button type="button" onclick="showInfoToast(&#39;Paramètres&#39;); toggleMobileSidebar();" class="px-3 py-2 rounded text-left font-label text-label-md text-light-on-primary-container hover:bg-brand-white/10">Paramètres</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 p-page-margin pb-24 flex flex-col gap-gutter-lg max-w-[1280px] w-full mx-auto">
+
+      <!-- 1. SYNTHÈSE EN 3 INDICATEURS CLÉS -->
+      <section aria-label="Indicateurs clés des demandes de devis" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Demandes de devis</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface shrink-0 whitespace-nowrap">Total</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-total-quotes" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">5</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Demandes reçues</span>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-light-surface border border-brand-gold p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Non confirmés</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-brand-gold text-on-brand-gold shrink-0 whitespace-nowrap">En attente</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-unconfirmed-quotes" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">À valider avec le client</span>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirmés</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-brand-navy text-brand-white shrink-0 whitespace-nowrap">Validés</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-confirmed-quotes" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Transports confirmés</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TABLEAU PRINCIPAL : DERNIÈRES DEMANDES DE DEVIS -->
+      <section class="rounded-lg bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+              Dernières demandes de devis
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Consultez les demandes reçues, vérifiez les photos jointes et contactez le client
+            </p>
+          </div>
+          <a href="DemandesDevis.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-brand-gold text-on-brand-gold font-label text-label-md hover:-translate-y-0.5 transition-transform whitespace-nowrap">
+            <span>Toutes les demandes</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+                <th class="py-3 px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">Client &amp; Téléphone</th>
+                <th class="py-3 px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">Trajet</th>
+                <th class="py-3 px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">Service</th>
+                <th class="py-3 px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">Date</th>
+                <th class="py-3 px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-center whitespace-nowrap">Photo</th>
+                <th class="py-3 px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap">Statut</th>
+                <th class="py-3 px-2 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dash-quotes-tbody" class="divide-y divide-light-outline-variant/40"><tr class="hover:bg-light-surface-container-low/60 transition-colors"><td class="py-3 px-2 whitespace-nowrap"><div class="flex flex-col"><span class="font-label text-label-md text-light-on-surface">Ibrahima Sène</span><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+221 77 412 88 90</span></div></td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface whitespace-nowrap">Dakar → Touba</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Marchandises</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">14 déc. 2026</td><td class="py-3 px-2 text-center whitespace-nowrap"><span title="Photo jointe" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container text-light-secondary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span></span></td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm bg-brand-gold text-on-brand-gold">Non confirmé</span></td><td class="py-3 px-2 text-right whitespace-nowrap"><div class="inline-flex items-center gap-1.5"><a href="DetailDevis.html?id=DEV-2026-0041" aria-label="Voir les détails de Ibrahima Sène" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:border-brand-gold hover:bg-light-surface-container-low transition-colors"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">visibility</span><span>Détails</span></a><a href="https://wa.me/221774128890" target="_blank" rel="noopener noreferrer" aria-label="Contacter Ibrahima Sène sur WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span></a></div></td></tr><tr class="hover:bg-light-surface-container-low/60 transition-colors"><td class="py-3 px-2 whitespace-nowrap"><div class="flex flex-col"><span class="font-label text-label-md text-light-on-surface">Mariama Gueye</span><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+221 76 530 14 22</span></div></td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface whitespace-nowrap">Rufisque → Thiès</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Déménagement</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">15 déc. 2026</td><td class="py-3 px-2 text-center whitespace-nowrap"><span title="Photo jointe" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container text-light-secondary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span></span></td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm bg-brand-gold text-on-brand-gold">Non confirmé</span></td><td class="py-3 px-2 text-right whitespace-nowrap"><div class="inline-flex items-center gap-1.5"><a href="DetailDevis.html?id=DEV-2026-0040" aria-label="Voir les détails de Mariama Gueye" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:border-brand-gold hover:bg-light-surface-container-low transition-colors"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">visibility</span><span>Détails</span></a><a href="https://wa.me/221765301422" target="_blank" rel="noopener noreferrer" aria-label="Contacter Mariama Gueye sur WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span></a></div></td></tr><tr class="hover:bg-light-surface-container-low/60 transition-colors"><td class="py-3 px-2 whitespace-nowrap"><div class="flex flex-col"><span class="font-label text-label-md text-light-on-surface">Teranga Logistique</span><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+221 77 819 05 40</span></div></td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface whitespace-nowrap">Dakar → Kaolack</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Pro</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">16 déc. 2026</td><td class="py-3 px-2 text-center whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface-variant">—</span></td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm bg-brand-gold text-on-brand-gold">Non confirmé</span></td><td class="py-3 px-2 text-right whitespace-nowrap"><div class="inline-flex items-center gap-1.5"><a href="DetailDevis.html?id=DEV-2026-0039" aria-label="Voir les détails de Teranga Logistique" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:border-brand-gold hover:bg-light-surface-container-low transition-colors"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">visibility</span><span>Détails</span></a><a href="https://wa.me/221778190540" target="_blank" rel="noopener noreferrer" aria-label="Contacter Teranga Logistique sur WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span></a></div></td></tr><tr class="hover:bg-light-surface-container-low/60 transition-colors"><td class="py-3 px-2 whitespace-nowrap"><div class="flex flex-col"><span class="font-label text-label-md text-light-on-surface">Abdoulaye Ba</span><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+221 78 220 33 11</span></div></td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface whitespace-nowrap">Dakar → Mbour</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Livraison</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">17 déc. 2026</td><td class="py-3 px-2 text-center whitespace-nowrap"><span title="Photo jointe" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container text-light-secondary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span></span></td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm bg-brand-navy text-brand-white">Confirmé</span></td><td class="py-3 px-2 text-right whitespace-nowrap"><div class="inline-flex items-center gap-1.5"><a href="DetailDevis.html?id=DEV-2026-0038" aria-label="Voir les détails de Abdoulaye Ba" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:border-brand-gold hover:bg-light-surface-container-low transition-colors"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">visibility</span><span>Détails</span></a><a href="https://wa.me/221782203311" target="_blank" rel="noopener noreferrer" aria-label="Contacter Abdoulaye Ba sur WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span></a></div></td></tr><tr class="hover:bg-light-surface-container-low/60 transition-colors"><td class="py-3 px-2 whitespace-nowrap"><div class="flex flex-col"><span class="font-label text-label-md text-light-on-surface">Aïssatou Diallo</span><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+221 77 000 01 26</span></div></td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface whitespace-nowrap">Dakar → Ziguinchor</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Marchandises</td><td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">12 déc. 2026</td><td class="py-3 px-2 text-center whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface-variant">—</span></td><td class="py-3 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm bg-brand-navy text-brand-white">Confirmé</span></td><td class="py-3 px-2 text-right whitespace-nowrap"><div class="inline-flex items-center gap-1.5"><a href="DetailDevis.html?id=DEV-2026-0037" aria-label="Voir les détails de Aïssatou Diallo" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:border-brand-gold hover:bg-light-surface-container-low transition-colors"><span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">visibility</span><span>Détails</span></a><a href="https://wa.me/221770000126" target="_blank" rel="noopener noreferrer" aria-label="Contacter Aïssatou Diallo sur WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span></a></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. LISTE COMPACTE : SUIVI DES TRANSPORTS RÉCENTS -->
+      <section class="rounded-lg bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+              Suivi des transports récents
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Mettez à jour l&#39;état des transports confirmés directement depuis le tableau de bord
+            </p>
+          </div>
+          <a href="GestionSuivi.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors whitespace-nowrap">
+            <span>Gestion du suivi</span>
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div id="dash-transports-list" class="divide-y divide-light-outline-variant/40"><div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md hover:bg-light-surface-container-low/60 transition-colors"><div class="flex flex-col gap-0.5 min-w-0"><span class="font-label text-label-lg text-light-on-surface">Mamadou Ndiaye — Dakar → Saint-Louis</span><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Prévu le 10 déc. 2026 • Réf. AMT-2026-00125</span></div><div class="flex items-center gap-gutter-sm shrink-0"><select aria-label="Statut de Mamadou Ndiaye" onchange="updateTransportStatus(0, this.value)" class="rounded border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-brand-gold focus:ring-brand-gold"><option value="Planifié">Planifié</option><option value="En cours" selected>En cours</option><option value="Livré">Livré</option></select></div></div><div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md hover:bg-light-surface-container-low/60 transition-colors"><div class="flex flex-col gap-0.5 min-w-0"><span class="font-label text-label-lg text-light-on-surface">Aïssatou Diallo — Dakar → Ziguinchor</span><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Prévu le 12 déc. 2026 • Réf. AMT-2026-00126</span></div><div class="flex items-center gap-gutter-sm shrink-0"><select aria-label="Statut de Aïssatou Diallo" onchange="updateTransportStatus(1, this.value)" class="rounded border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-brand-gold focus:ring-brand-gold"><option value="Planifié" selected>Planifié</option><option value="En cours">En cours</option><option value="Livré">Livré</option></select></div></div><div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md hover:bg-light-surface-container-low/60 transition-colors"><div class="flex flex-col gap-0.5 min-w-0"><span class="font-label text-label-lg text-light-on-surface">Fatou Sarr — Dakar → Thiès</span><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Prévu le 08 déc. 2026 • Réf. AMT-2026-00098</span></div><div class="flex items-center gap-gutter-sm shrink-0"><select aria-label="Statut de Fatou Sarr" onchange="updateTransportStatus(2, this.value)" class="rounded border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-brand-gold focus:ring-brand-gold"><option value="Planifié">Planifié</option><option value="En cours">En cours</option><option value="Livré" selected>Livré</option></select></div></div></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST DE NOTIFICATION -->
+  <div id="admin-toast" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-lg bg-brand-navy text-brand-white border border-brand-gold/40 shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">info</span>
+    <span id="admin-toast-text" data-design-text-token="label-md" class="font-label text-label-md">Information</span>
+  </div>
+
+  <script>
+    var QUOTES_KEY = 'amt_dashboard_quotes_v1';
+    var TRANSPORTS_KEY = 'amt_dashboard_transports_v1';
+
+    var defaultQuotes = [
+      {
+        id: 'DEV-2026-0041',
+        clientName: 'Ibrahima Sène',
+        phone: '+221 77 412 88 90',
+        departure: 'Dakar',
+        destination: 'Touba',
+        serviceType: 'Marchandises',
+        date: '14 déc. 2026',
+        hasPhoto: true,
+        status: 'Non confirmé'
+      },
+      {
+        id: 'DEV-2026-0040',
+        clientName: 'Mariama Gueye',
+        phone: '+221 76 530 14 22',
+        departure: 'Rufisque',
+        destination: 'Thiès',
+        serviceType: 'Déménagement',
+        date: '15 déc. 2026',
+        hasPhoto: true,
+        status: 'Non confirmé'
+      },
+      {
+        id: 'DEV-2026-0039',
+        clientName: 'Teranga Logistique',
+        phone: '+221 77 819 05 40',
+        departure: 'Dakar',
+        destination: 'Kaolack',
+        serviceType: 'Pro',
+        date: '16 déc. 2026',
+        hasPhoto: false,
+        status: 'Non confirmé'
+      },
+      {
+        id: 'DEV-2026-0038',
+        clientName: 'Abdoulaye Ba',
+        phone: '+221 78 220 33 11',
+        departure: 'Dakar',
+        destination: 'Mbour',
+        serviceType: 'Livraison',
+        date: '17 déc. 2026',
+        hasPhoto: true,
+        status: 'Confirmé'
+      },
+      {
+        id: 'DEV-2026-0037',
+        clientName: 'Aïssatou Diallo',
+        phone: '+221 77 000 01 26',
+        departure: 'Dakar',
+        destination: 'Ziguinchor',
+        serviceType: 'Marchandises',
+        date: '12 déc. 2026',
+        hasPhoto: false,
+        status: 'Confirmé'
+      }
+    ];
+
+    var defaultTransports = [
+      {
+        ref: 'AMT-2026-00125',
+        clientName: 'Mamadou Ndiaye',
+        departure: 'Dakar',
+        destination: 'Saint-Louis',
+        date: '10 déc. 2026',
+        status: 'En cours'
+      },
+      {
+        ref: 'AMT-2026-00126',
+        clientName: 'Aïssatou Diallo',
+        departure: 'Dakar',
+        destination: 'Ziguinchor',
+        date: '12 déc. 2026',
+        status: 'Planifié'
+      },
+      {
+        ref: 'AMT-2026-00098',
+        clientName: 'Fatou Sarr',
+        departure: 'Dakar',
+        destination: 'Thiès',
+        date: '08 déc. 2026',
+        status: 'Livré'
+      }
+    ];
+
+    function loadData(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(fallback));
+    }
+
+    function saveData(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    var quotesList = loadData(QUOTES_KEY, defaultQuotes);
+    var transportsList = loadData(TRANSPORTS_KEY, defaultTransports);
+
+    function renderDashboard() {
+      var total = quotesList.length;
+      var unconfirmed = quotesList.filter(function(q) { return q.status === 'Non confirmé'; }).length;
+      var confirmed = quotesList.filter(function(q) { return q.status === 'Confirmé'; }).length;
+
+      document.getElementById('kpi-total-quotes').textContent = total;
+      document.getElementById('kpi-unconfirmed-quotes').textContent = unconfirmed;
+      document.getElementById('kpi-confirmed-quotes').textContent = confirmed;
+
+      var tbody = document.getElementById('dash-quotes-tbody');
+      tbody.innerHTML = '';
+      quotesList.forEach(function(q) {
+        var waNumber = q.phone.replace(/\D/g, '');
+        var isConfirmed = q.status === 'Confirmé';
+        var pillClass = isConfirmed
+          ? 'bg-brand-navy text-brand-white'
+          : 'bg-brand-gold text-on-brand-gold';
+        var photoCell = q.hasPhoto
+          ? '<span title="Photo jointe" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container text-light-secondary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span></span>'
+          : '<span class="font-body text-body-sm text-light-on-surface-variant">—</span>';
+
+        var tr = document.createElement('tr');
+        tr.className = 'hover:bg-light-surface-container-low/60 transition-colors';
+        tr.innerHTML =
+          '<td class="py-3 px-2 whitespace-nowrap">' +
+            '<div class="flex flex-col">' +
+              '<span class="font-label text-label-md text-light-on-surface">' + q.clientName + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' + q.phone + '</span>' +
+            '</div>' +
+          '</td>' +
+          '<td class="py-3 px-2 font-body text-body-sm text-light-on-surface whitespace-nowrap">' + q.departure + ' → ' + q.destination + '</td>' +
+          '<td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">' + q.serviceType + '</td>' +
+          '<td class="py-3 px-2 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">' + q.date + '</td>' +
+          '<td class="py-3 px-2 text-center whitespace-nowrap">' + photoCell + '</td>' +
+          '<td class="py-3 px-2 whitespace-nowrap">' +
+            '<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm ' + pillClass + '">' + q.status + '</span>' +
+          '</td>' +
+          '<td class="py-3 px-2 text-right whitespace-nowrap">' +
+            '<div class="inline-flex items-center gap-1.5">' +
+              '<a href="DetailDevis.html?id=' + encodeURIComponent(q.id) + '" aria-label="Voir les détails de ' + q.clientName + '" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:border-brand-gold hover:bg-light-surface-container-low transition-colors">' +
+                '<span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">visibility</span>' +
+                '<span>Détails</span>' +
+              '</a>' +
+              '<a href="https://wa.me/' + waNumber + '" target="_blank" rel="noopener noreferrer" aria-label="Contacter ' + q.clientName + ' sur WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded bg-whatsapp text-on-whatsapp hover:opacity-90 transition-opacity">' +
+                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>' +
+              '</a>' +
+            '</div>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+
+      var listEl = document.getElementById('dash-transports-list');
+      listEl.innerHTML = '';
+      transportsList.forEach(function(t, idx) {
+        var row = document.createElement('div');
+        row.className = 'px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md hover:bg-light-surface-container-low/60 transition-colors';
+        row.innerHTML =
+          '<div class="flex flex-col gap-0.5 min-w-0">' +
+            '<span class="font-label text-label-lg text-light-on-surface">' + t.clientName + ' — ' + t.departure + ' → ' + t.destination + '</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Prévu le ' + t.date + ' • Réf. ' + t.ref + '</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-gutter-sm shrink-0">' +
+            '<select aria-label="Statut de ' + t.clientName + '" onchange="updateTransportStatus(' + idx + ', this.value)" class="rounded border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-brand-gold focus:ring-brand-gold">' +
+              '<option value="Planifié"' + (t.status === 'Planifié' ? ' selected' : '') + '>Planifié</option>' +
+              '<option value="En cours"' + (t.status === 'En cours' ? ' selected' : '') + '>En cours</option>' +
+              '<option value="Livré"' + (t.status === 'Livré' ? ' selected' : '') + '>Livré</option>' +
+            '</select>' +
+          '</div>';
+        listEl.appendChild(row);
+      });
+    }
+
+    function updateTransportStatus(index, newStatus) {
+      if (!transportsList[index]) return;
+      transportsList[index].status = newStatus;
+      saveData(TRANSPORTS_KEY, transportsList);
+      showInfoToast('Transport ' + transportsList[index].ref + ' : ' + newStatus);
+    }
+
+    function toggleMobileSidebar() {
+      var el = document.getElementById('mobile-sidebar');
+      el.classList.toggle('hidden');
+    }
+
+    var toastTimer = null;
+    function showInfoToast(msg) {
+      var toast = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    renderDashboard();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL MOUHID TRANSPORT — Demande de devis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ee3ea91522dbcc42===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#101F38',
+        'brand-gold': '#C49A45',
+        'on-brand-gold': '#101F38',
+        'brand-white': '#FFFFFF',
+        'brand-light-gray': '#F5F6F8',
+        'whatsapp': '#128C7E',
+        'on-whatsapp': '#121212',
+        'light-primary': '#101F38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22304A',
+        'light-on-primary-container': '#D7E2FF',
+        'light-secondary': '#7B5902',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDEA4',
+        'light-on-secondary-container': '#261900',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#101F38',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#101F38',
+        'light-surface-container-low': '#F5F6F8',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E1E2E4',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C5C6CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'card-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
+
+  <!-- SECTION 1 : HEADER -->
+  <header class="sticky top-0 z-40 w-full bg-light-surface border-b border-light-outline-variant/60">
+    <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Logo MT + Nom -->
+      <a href="../accueil/Accueil.html#accueil" class="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzIiIGRhdGEtbmFtZT0iQ2FscXVlIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE3LjI4IDEwLjgxIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTYyMDM3OwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2M0OWE0MzsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9IkNhbHF1ZV8xLTIiIGRhdGEtbmFtZT0iQ2FscXVlIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUuMzIsOC44N2MtLjg1LTEuNC0xLjY0LTIuNzEtMi40My00LjAyLS4wNC4wMS0uMDkuMDItLjEzLjAzLDAsLjE4LDAsLjM2LDAsLjUzLDAsMS41OSwwLDMuMTkuMDEsNC43OCwwLC40NS0uMS42My0uNTUuNjEtLjYxLS4wNC0xLjIzLS4wMi0xLjg1LDAtLjI2LDAtLjM4LS4wOS0uMzgtLjM5QzAsNy4wOCwwLDMuNzUsMCwuNDIsMCwuMDkuMTIsMCwuNCwwYy42OC4wMSwxLjM2LjAzLDIuMDQsMCwuMzgtLjAyLjYuMTUuNzguNDkuNTYsMS4wMiwxLjE0LDIuMDQsMS43MiwzLjA1LjEuMTguMjEuMzUuMzcuNjMuMjctLjc1LjgxLS42MSwxLjMtLjYxLDEuMTUsMCwyLjMuMDEsMy40NiwwLC40LDAsLjU4LjEuNTcuNTgtLjAyLDIuMDMtLjAyLDQuMDYsMCw2LjA5LDAsLjQzLS4xMS42LS41Mi41Ny0uNTgtLjA0LTEuMTctLjAzLTEuNzUsMC0uMzcuMDItLjQ4LS4xMy0uNDgtLjUyLjAxLTEuNTgsMC0zLjE1LDAtNC43MywwLS4yMSwwLS40MiwwLS42MmwtLjEyLS4wN2MtLjgsMS4zLTEuNiwyLjYxLTIuNDYsNC4wMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNC4wMS4xNGMuMjMsMCwuMzUsMCwuNDYsMCw0LjA2LDAsOC4xMiwwLDEyLjE3LDAsLjQ3LDAsLjY5LjExLjYzLjY3LS4wNS40My0uMDMuODgsMCwxLjMxLjAyLjQtLjA5LjU3LS40OS41NS0uNjMtLjAzLTEuMjcuMDEtMS45LS4wMi0uNDMtLjAyLS41Ni4xNy0uNTUuNjIuMDIsMi4yNiwwLDQuNTIuMDIsNi43OCwwLC40OS0uMTMuNjUtLjU4LjYzLS41My0uMDMtMS4wNy0uMDMtMS42MSwwLS40MS4wMi0uNTMtLjE2LS41My0uNTguMDItMi4yMy4wMS00LjQ1LjAyLTYuNjgsMC0uNzUsMC0uNzYtLjcxLS43Ni0xLjY3LDAtMy4zNC0uMDEtNS4wMiwwLS4zNywwLS42LS4xNC0uNzgtLjQ4LS4zNC0uNjUtLjcxLTEuMjktMS4xMi0yLjAzWiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Logo AL MOUHID TRANSPORT" class="h-8 w-auto" data-stitch-original-src="baa7e6c386f45422===../../uploads/logo-mt-marine-5f1722.svg">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-navy tracking-tight leading-none">AL MOUHID</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tracking-widest uppercase">TRANSPORT</span>
+        </div>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../accueil/Accueil.html#accueil" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">Accueil</a>
+        <a href="../accueil/Accueil.html#vehicules" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">Nos véhicules</a>
+        <a href="../accueil/Accueil.html#a-propos" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">À propos</a>
+        <a href="../accueil/Accueil.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">Contact</a>
+      </nav>
+
+      <!-- Actions Header -->
+      <div class="flex items-center gap-gutter-sm">
+        <a href="tel:+221771110168" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="tabular-nums">77 111 01 68</span>
+        </a>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="#devis-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 whitespace-nowrap">
+          <span data-design-text-token="label-lg">Demander un devis</span>
+        </a>
+
+        <!-- COMPONENT: button-icon (Mobile Menu Toggle) -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Mobile -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-light-outline-variant/60 bg-light-surface px-page-margin py-gutter-lg">
+      <nav aria-label="Navigation mobile" class="flex flex-col gap-gutter-md">
+        <a href="../accueil/Accueil.html#accueil" onclick="closeMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1">Accueil</a>
+        <a href="../accueil/Accueil.html#vehicules" onclick="closeMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1">Nos véhicules</a>
+        <a href="../accueil/Accueil.html#a-propos" onclick="closeMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1">À propos</a>
+        <a href="../accueil/Accueil.html#contact" onclick="closeMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1">Contact</a>
+        <a href="tel:+221771110168" class="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="tabular-nums">77 111 01 68</span>
+        </a>
+        <a href="#devis-form" onclick="closeMobileMenu()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Demander un devis</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-light-surface-container-low">
+    <!-- SECTION 2 : EN-TÊTE DE PAGE -->
+    <section class="w-full bg-brand-navy py-section-sm lg:py-section-md border-b border-brand-white/10">
+      <div class="max-w-[1280px] mx-auto px-page-margin">
+        <div class="max-w-3xl mx-auto flex flex-col gap-gutter-md">
+          <a href="../accueil/Accueil.html" class="inline-flex items-center gap-1.5 text-light-on-primary-container hover:text-brand-gold transition-colors w-fit font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Retour à l&#39;accueil</span>
+          </a>
+          <div class="w-12 h-1 bg-brand-gold rounded-full" aria-hidden="true"></div>
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-brand-white">
+            Demander un devis
+          </h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-pretty">
+            Renseignez les informations essentielles de votre transport en quelques instants. Notre équipe vous recontacte rapidement avec une proposition adaptée.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : FORMULAIRE DE DEMANDE DE DEVIS -->
+    <section class="w-full py-section-sm lg:py-section-md">
+      <div class="max-w-[1280px] mx-auto px-page-margin">
+        <div class="max-w-3xl mx-auto flex flex-col gap-gutter-lg">
+
+          <!-- Carte Formulaire -->
+          <div id="devis-card" class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <form id="devis-form" onsubmit="handleDevisSubmit(event)" class="flex flex-col gap-gutter-xl">
+
+              <!-- PARTIE 1 : INFORMATIONS ESSENTIELLES -->
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant/60">
+                  <div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                      Informations essentielles
+                    </h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">
+                      Les champs marqués d&#39;un astérisque (<span class="text-light-error font-semibold">*</span>) sont obligatoires.
+                    </p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60">
+                    Étape rapide
+                  </span>
+                </div>
+
+                <!-- 1. Téléphone avec indicatif +221 -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="devis-phone" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                    Téléphone <span class="text-light-error" aria-hidden="true">*</span>
+                  </label>
+                  <div class="flex items-stretch rounded border border-light-outline-variant bg-light-surface focus-within:border-brand-navy focus-within:ring-1 focus-within:ring-brand-navy overflow-hidden">
+                    <label for="devis-country-code" class="sr-only">Indicatif pays</label>
+                    <select id="devis-country-code" name="countryCode" class="border-0 border-r border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-lg py-3 pl-3 pr-8 focus:ring-0 tabular-nums">
+                      <option value="+221" selected>SN +221</option>
+                      <option value="+225">CI +225</option>
+                      <option value="+223">ML +223</option>
+                      <option value="+222">MR +222</option>
+                      <option value="+33">FR +33</option>
+                    </select>
+                    <input id="devis-phone" name="phone" type="tel" required autocomplete="tel-national" placeholder="77 111 01 68" class="flex-1 min-w-0 border-0 bg-light-surface text-light-on-surface font-body text-body-md py-3 px-3.5 focus:ring-0 tabular-nums placeholder:text-light-on-surface-variant/60">
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Numéro sur lequel vous joindre par appel ou WhatsApp.
+                  </p>
+                </div>
+
+                <!-- 2. Lieu de départ -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="devis-departure" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                    Lieu de départ <span class="text-light-error" aria-hidden="true">*</span>
+                  </label>
+                  <div class="relative">
+                    <span class="material-symbols-outlined text-title-md text-light-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">trip_origin</span>
+                    <input id="devis-departure" name="departure" type="text" required placeholder="Ex. Parcelles Assainies Unité 10, Dakar" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md py-3 pl-10 pr-3.5 focus:border-brand-navy focus:ring-brand-navy placeholder:text-light-on-surface-variant/60">
+                  </div>
+                </div>
+
+                <!-- 3. Destination(s) -->
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <label for="devis-destination-1" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                      Destination(s) <span class="text-light-error" aria-hidden="true">*</span>
+                    </label>
+                    <button type="button" onclick="addDestinationField()" class="inline-flex items-center gap-1 font-label text-label-md text-light-secondary hover:text-brand-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm px-1">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                      <span data-design-text-token="label-md">Ajouter une destination</span>
+                    </button>
+                  </div>
+                  <div id="destinations-container" class="flex flex-col gap-gutter-sm">
+                    <div class="relative flex items-center gap-gutter-sm">
+                      <div class="relative flex-1">
+                        <span class="material-symbols-outlined text-title-md text-brand-navy absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">location_on</span>
+                        <input id="devis-destination-1" name="destinations[]" type="text" required placeholder="Ex. Thiès, Quartier Randoulène" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md py-3 pl-10 pr-3.5 focus:border-brand-navy focus:ring-brand-navy placeholder:text-light-on-surface-variant/60">
+                      </div>
+                    </div>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Vous pouvez indiquer une ou plusieurs adresses de livraison.
+                  </p>
+                </div>
+
+                <!-- 4. Type de chargement -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="devis-cargo-type" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                    Type de chargement <span class="text-light-error" aria-hidden="true">*</span>
+                  </label>
+                  <select id="devis-cargo-type" name="cargoType" required class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md py-3 pl-3.5 pr-10 focus:border-brand-navy focus:ring-brand-navy">
+                    <option value disabled selected>Sélectionnez la nature de vos biens</option>
+                    <option value="Déménagement">Déménagement</option>
+                    <option value="Meubles">Meubles</option>
+                    <option value="Cartons">Cartons</option>
+                    <option value="Marchandises">Marchandises</option>
+                    <option value="Matériel">Matériel</option>
+                    <option value="Livraison">Livraison</option>
+                    <option value="Équipements">Équipements</option>
+                    <option value="Autres">Autres</option>
+                  </select>
+                </div>
+
+                <!-- 5. Date et heure souhaitées -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="devis-date" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                      Date souhaitée <span class="text-light-error" aria-hidden="true">*</span>
+                    </label>
+                    <input id="devis-date" name="date" type="date" required class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md py-3 px-3.5 focus:border-brand-navy focus:ring-brand-navy">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="devis-time-slot" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                      Créneau horaire souhaité <span class="text-light-error" aria-hidden="true">*</span>
+                    </label>
+                    <select id="devis-time-slot" name="timeSlot" required class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md py-3 px-3.5 focus:border-brand-navy focus:ring-brand-navy">
+                      <option value disabled selected>Choisir un créneau</option>
+                      <option value="Matin (08h - 12h)">Matin (08h - 12h)</option>
+                      <option value="Après-midi (12h - 16h)">Après-midi (12h - 16h)</option>
+                      <option value="Fin de journée (16h - 19h)">Fin de journée (16h - 19h)</option>
+                      <option value="Flexible dans la journée">Flexible dans la journée</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PARTIE 2 : SECTION REPLIABLE (FACULTATIVE) -->
+              <div class="rounded-md border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+                <button id="optional-toggle-btn" type="button" aria-expanded="false" aria-controls="optional-details-panel" onclick="toggleOptionalSection()" class="w-full flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md text-left hover:bg-light-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">add_box</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                      Ajouter des informations complémentaires (facultatif)
+                    </span>
+                  </div>
+                  <span id="optional-chevron" class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </button>
+
+                <div id="optional-details-panel" class="hidden border-t border-light-outline-variant/60 bg-light-surface p-gutter-lg flex flex-col gap-gutter-lg">
+                  <!-- Vidéo du chargement -->
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <label for="devis-video" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                        Vidéo du chargement
+                      </label>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Facultatif</span>
+                    </div>
+                    <label for="devis-video" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm p-gutter-md rounded border border-dashed border-light-outline-variant bg-light-surface-container-low hover:border-brand-navy transition-colors cursor-pointer">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="material-symbols-outlined text-title-lg text-brand-navy" aria-hidden="true">videocam</span>
+                        <div class="flex flex-col">
+                          <span id="video-file-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                            Joindre une courte vidéo de vos biens
+                          </span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                            Aide notre équipe à évaluer le volume et la nature du chargement.
+                          </span>
+                        </div>
+                      </div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface shrink-0">
+                        Choisir un fichier
+                      </span>
+                    </label>
+                    <input id="devis-video" name="video" type="file" accept="video/*" class="sr-only" onchange="handleVideoSelect(this)">
+                  </div>
+
+                  <!-- Description -->
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <label for="devis-description" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                        Description
+                      </label>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Facultatif</span>
+                    </div>
+                    <textarea id="devis-description" name="description" rows="3" placeholder="Ex. Canapé 3 places, réfrigérateur, 15 cartons. Appartement au 2e étage sans ascenseur, besoin d&#39;emballage." class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md py-3 px-3.5 focus:border-brand-navy focus:ring-brand-navy placeholder:text-light-on-surface-variant/60"></textarea>
+                  </div>
+
+                  <!-- Partager ma position -->
+                  <div class="flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+                        Localisation du point de départ
+                      </span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Facultatif</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm">
+                      <button type="button" onclick="shareGeolocation()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy w-fit">
+                        <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">my_location</span>
+                        <span data-design-text-token="label-lg">Partager ma position</span>
+                      </button>
+                      <span id="location-status" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                        Facilite le repérage exact du lieu de chargement.
+                      </span>
+                    </div>
+                    <input id="devis-coordinates" name="coordinates" type="hidden" value>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BOUTON D'ENVOI PRINCIPAL -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Réponse rapide par téléphone ou WhatsApp.
+                </p>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 whitespace-nowrap">
+                  <span data-design-text-token="label-lg">Envoyer ma demande de devis</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- ÉTAT DE CONFIRMATION APRÈS ENVOI -->
+            <div id="devis-confirmation" class="hidden flex flex-col gap-gutter-lg py-gutter-md" role="status" aria-live="polite">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-12 h-12 rounded-full bg-light-surface-container-low border border-brand-gold flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">check_circle</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                    Votre demande de devis a bien été envoyée
+                  </h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Merci. L&#39;équipe AL MOUHID TRANSPORT étudie votre besoin et vous recontacte très rapidement au numéro indiqué.
+                  </p>
+                </div>
+              </div>
+
+              <div id="confirmation-summary" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <!-- Rempli dynamiquement -->
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+                <button type="button" onclick="resetDevisForm()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+                  <span data-design-text-token="label-lg">Faire une autre demande</span>
+                </button>
+                <a href="https://wa.me/221771110168" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-brand-gold text-on-brand-gold font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg">Échanger sur WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bandeau d'assistance directe -->
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0" aria-hidden="true">support_agent</span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Besoin d&#39;une réponse immédiate ?
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Appelez-nous directement ou écrivez-nous sur WhatsApp.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="tel:+221771110168" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+                <span data-design-text-token="label-md" class="tabular-nums">77 111 01 68</span>
+              </a>
+              <a href="https://wa.me/221771110168" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-brand-navy text-brand-white font-label text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 8 : FOOTER -->
+  <footer id="contact" class="w-full bg-brand-navy border-t border-brand-white/15 text-brand-white py-section-sm lg:py-section-md">
+    <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <!-- Colonne 1 : Logo AMT & Slogan -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="bg-brand-white p-2 rounded-sm inline-flex items-center justify-center">
+              <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzIiIGRhdGEtbmFtZT0iQ2FscXVlIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE3LjI4IDEwLjgxIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTYyMDM3OwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2M0OWE0MzsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9IkNhbHF1ZV8xLTIiIGRhdGEtbmFtZT0iQ2FscXVlIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUuMzIsOC44N2MtLjg1LTEuNC0xLjY0LTIuNzEtMi40My00LjAyLS4wNC4wMS0uMDkuMDItLjEzLjAzLDAsLjE4LDAsLjM2LDAsLjUzLDAsMS41OSwwLDMuMTkuMDEsNC43OCwwLC40NS0uMS42My0uNTUuNjEtLjYxLS4wNC0xLjIzLS4wMi0xLjg1LDAtLjI2LDAtLjM4LS4wOS0uMzgtLjM5QzAsNy4wOCwwLDMuNzUsMCwuNDIsMCwuMDkuMTIsMCwuNCwwYy42OC4wMSwxLjM2LjAzLDIuMDQsMCwuMzgtLjAyLjYuMTUuNzguNDkuNTYsMS4wMiwxLjE0LDIuMDQsMS43MiwzLjA1LjEuMTguMjEuMzUuMzcuNjMuMjctLjc1LjgxLS42MSwxLjMtLjYxLDEuMTUsMCwyLjMuMDEsMy40NiwwLC40LDAsLjU4LjEuNTcuNTgtLjAyLDIuMDMtLjAyLDQuMDYsMCw2LjA5LDAsLjQzLS4xMS42LS41Mi41Ny0uNTgtLjA0LTEuMTctLjAzLTEuNzUsMC0uMzcuMDItLjQ4LS4xMy0uNDgtLjUyLjAxLTEuNTgsMC0zLjE1LDAtNC43MywwLS4yMSwwLS40MiwwLS42MmwtLjEyLS4wN2MtLjgsMS4zLTEuNiwyLjYxLTIuNDYsNC4wMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNC4wMS4xNGMuMjMsMCwuMzUsMCwuNDYsMCw0LjA2LDAsOC4xMiwwLDEyLjE3LDAsLjQ3LDAsLjY5LjExLjYzLjY3LS4wNS40My0uMDMuODgsMCwxLjMxLjAyLjQtLjA5LjU3LS40OS41NS0uNjMtLjAzLTEuMjcuMDEtMS45LS4wMi0uNDMtLjAyLS41Ni4xNy0uNTUuNjIuMDIsMi4yNiwwLDQuNTIuMDIsNi43OCwwLC40OS0uMTMuNjUtLjU4LjYzLS41My0uMDMtMS4wNy0uMDMtMS42MSwwLS40MS4wMi0uNTMtLjE2LS41My0uNTguMDItMi4yMy4wMS00LjQ1LjAyLTYuNjgsMC0uNzUsMC0uNzYtLjcxLS43Ni0xLjY3LDAtMy4zNC0uMDEtNS4wMiwwLS4zNywwLS42LS4xNC0uNzgtLjQ4LS4zNC0uNjUtLjcxLTEuMjktMS4xMi0yLjAzWiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Logo AMT — AL MOUHID TRANSPORT" class="h-7 w-auto" data-stitch-original-src="baa7e6c386f45422===../../uploads/logo-mt-marine-5f1722.svg">
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-white leading-none">AL MOUHID TRANSPORT</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-gold mt-1">AMT</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container italic">
+            « Vos biens, notre engagement »
+          </p>
+        </div>
+
+        <!-- Colonne 2 : Navigation -->
+        <div class="flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-white">Navigation</h3>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li><a href="../accueil/Accueil.html#accueil" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-brand-gold transition-colors">Accueil</a></li>
+            <li><a href="../accueil/Accueil.html#vehicules" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-brand-gold transition-colors">Nos véhicules</a></li>
+            <li><a href="../accueil/Accueil.html#a-propos" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-brand-gold transition-colors">À propos</a></li>
+            <li><a href="../accueil/Accueil.html#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-brand-gold transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 3 : Coordonnées & WhatsApp -->
+        <div class="flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-white">Coordonnées</h3>
+          <div class="flex flex-col gap-gutter-sm text-light-on-primary-container">
+            <a href="tel:+221771110168" class="flex items-center gap-gutter-sm hover:text-brand-gold transition-colors">
+              <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">call</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">+221 77 111 01 68</span>
+            </a>
+            <a href="mailto:modoupouye0168@gmail.com" class="flex items-center gap-gutter-sm hover:text-brand-gold transition-colors">
+              <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">mail</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">modoupouye0168@gmail.com</span>
+            </a>
+            <a href="https://wa.me/221771110168" target="_blank" rel="noopener noreferrer" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-brand-gold text-on-brand-gold font-label text-label-md w-fit transition-transform duration-state-change hover:-translate-y-0.5">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">Contacter sur WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne 4 : Zone d'intervention -->
+        <div class="flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-white">Zone d&#39;intervention</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container text-pretty">
+            Interventions sur l&#39;ensemble du Sénégal : Dakar, Thiès, Saint-Louis, Kaolack, Tambacounda, Ziguinchor et toutes les régions.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-brand-white/10 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-light-on-primary-container">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">© AL MOUHID TRANSPORT — Tous droits réservés.</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Transport de marchandises, déménagement et livraison au Sénégal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('mobile-menu-icon');
+      var btn = document.querySelector('button[aria-controls="mobile-nav"]');
+      var isHidden = nav.classList.contains('hidden');
+      if (isHidden) {
+        nav.classList.remove('hidden');
+        icon.textContent = 'close';
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      } else {
+        nav.classList.add('hidden');
+        icon.textContent = 'menu';
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function closeMobileMenu() {
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('mobile-menu-icon');
+      var btn = document.querySelector('button[aria-controls="mobile-nav"]');
+      nav.classList.add('hidden');
+      icon.textContent = 'menu';
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    var destinationCount = 1;
+    function addDestinationField() {
+      destinationCount += 1;
+      var container = document.getElementById('destinations-container');
+      var row = document.createElement('div');
+      row.className = 'relative flex items-center gap-gutter-sm';
+
+      var inputWrap = document.createElement('div');
+      inputWrap.className = 'relative flex-1';
+
+      var icon = document.createElement('span');
+      icon.className = 'material-symbols-outlined text-title-md text-brand-navy absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = 'location_on';
+
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.name = 'destinations[]';
+      input.id = 'devis-destination-' + destinationCount;
+      input.placeholder = 'Destination supplémentaire (ex. Mbour)';
+      input.className = 'w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md py-3 pl-10 pr-3.5 focus:border-brand-navy focus:ring-brand-navy placeholder:text-light-on-surface-variant/60';
+
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.setAttribute('aria-label', 'Supprimer cette destination');
+      removeBtn.className = 'inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container-low shrink-0 transition-colors';
+      removeBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>';
+      removeBtn.onclick = function() {
+        container.removeChild(row);
+      };
+
+      inputWrap.appendChild(icon);
+      inputWrap.appendChild(input);
+      row.appendChild(inputWrap);
+      row.appendChild(removeBtn);
+      container.appendChild(row);
+      input.focus();
+    }
+
+    function toggleOptionalSection() {
+      var panel = document.getElementById('optional-details-panel');
+      var btn = document.getElementById('optional-toggle-btn');
+      var chevron = document.getElementById('optional-chevron');
+      var isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        panel.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function handleVideoSelect(input) {
+      var label = document.getElementById('video-file-label');
+      if (input.files && input.files.length > 0) {
+        label.textContent = 'Vidéo sélectionnée : ' + input.files[0].name;
+      } else {
+        label.textContent = 'Joindre une courte vidéo de vos biens';
+      }
+    }
+
+    function shareGeolocation() {
+      var statusEl = document.getElementById('location-status');
+      var coordsInput = document.getElementById('devis-coordinates');
+      if (!navigator.geolocation) {
+        statusEl.textContent = 'La géolocalisation n’est pas disponible sur cet appareil.';
+        return;
+      }
+      statusEl.textContent = 'Recherche de votre position en cours...';
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          var lat = pos.coords.latitude.toFixed(5);
+          var lng = pos.coords.longitude.toFixed(5);
+          coordsInput.value = lat + ', ' + lng;
+          statusEl.textContent = 'Position enregistrée (' + lat + ', ' + lng + ').';
+          statusEl.className = 'font-body text-body-sm text-light-secondary';
+        },
+        function() {
+          statusEl.textContent = 'Impossible d’accéder à votre position. Vous pouvez simplement préciser votre adresse dans le lieu de départ.';
+        },
+        { timeout: 8000 }
+      );
+    }
+
+    function handleDevisSubmit(e) {
+      e.preventDefault();
+      var form = document.getElementById('devis-form');
+      var confirmation = document.getElementById('devis-confirmation');
+      var summary = document.getElementById('confirmation-summary');
+
+      var countryCode = document.getElementById('devis-country-code').value;
+      var phone = document.getElementById('devis-phone').value.trim();
+      var departure = document.getElementById('devis-departure').value.trim();
+      var destInputs = document.querySelectorAll('input[name="destinations[]"]');
+      var destinations = [];
+      destInputs.forEach(function(inp) {
+        if (inp.value.trim()) destinations.push(inp.value.trim());
+      });
+      var cargoType = document.getElementById('devis-cargo-type').value;
+      var date = document.getElementById('devis-date').value;
+      var timeSlot = document.getElementById('devis-time-slot').value;
+
+      var items = [
+        { label: 'Téléphone', value: countryCode + ' ' + phone },
+        { label: 'Type de chargement', value: cargoType },
+        { label: 'Lieu de départ', value: departure },
+        { label: 'Destination(s)', value: destinations.join(' → ') },
+        { label: 'Date souhaitée', value: date },
+        { label: 'Créneau horaire', value: timeSlot }
+      ];
+
+      summary.innerHTML = '';
+      items.forEach(function(item) {
+        var box = document.createElement('div');
+        box.className = 'flex flex-col gap-0.5';
+        var lbl = document.createElement('span');
+        lbl.className = 'font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider';
+        lbl.textContent = item.label;
+        var val = document.createElement('span');
+        val.className = 'font-body text-body-md text-light-on-surface font-medium';
+        val.textContent = item.value;
+        box.appendChild(lbl);
+        box.appendChild(val);
+        summary.appendChild(box);
+      });
+
+      form.classList.add('hidden');
+      confirmation.classList.remove('hidden');
+      confirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetDevisForm() {
+      var form = document.getElementById('devis-form');
+      var confirmation = document.getElementById('devis-confirmation');
+      form.reset();
+      document.getElementById('video-file-label').textContent = 'Joindre une courte vidéo de vos biens';
+      document.getElementById('location-status').textContent = 'Facilite le repérage exact du lieu de chargement.';
+      document.getElementById('location-status').className = 'font-body text-body-sm text-light-on-surface-variant';
+      confirmation.classList.add('hidden');
+      form.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

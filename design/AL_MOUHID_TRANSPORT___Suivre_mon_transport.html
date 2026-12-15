@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL MOUHID TRANSPORT — Suivre mon transport</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ee3ea91522dbcc42===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#101F38',
+        'brand-gold': '#C49A45',
+        'on-brand-gold': '#101F38',
+        'brand-white': '#FFFFFF',
+        'brand-light-gray': '#F5F6F8',
+        'whatsapp': '#128C7E',
+        'on-whatsapp': '#121212',
+        'light-primary': '#101F38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22304A',
+        'light-on-primary-container': '#D7E2FF',
+        'light-secondary': '#7B5902',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDEA4',
+        'light-on-secondary-container': '#261900',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#101F38',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#101F38',
+        'light-surface-container-low': '#F5F6F8',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E1E2E4',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C5C6CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'card-hover': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
+
+  <!-- SECTION 1 : HEADER -->
+  <header class="sticky top-0 z-40 w-full bg-light-surface border-b border-light-outline-variant/60">
+    <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Logo MT + Nom -->
+      <a href="../accueil/Accueil.html#accueil" class="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzIiIGRhdGEtbmFtZT0iQ2FscXVlIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE3LjI4IDEwLjgxIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTYyMDM3OwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2M0OWE0MzsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9IkNhbHF1ZV8xLTIiIGRhdGEtbmFtZT0iQ2FscXVlIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUuMzIsOC44N2MtLjg1LTEuNC0xLjY0LTIuNzEtMi40My00LjAyLS4wNC4wMS0uMDkuMDItLjEzLjAzLDAsLjE4LDAsLjM2LDAsLjUzLDAsMS41OSwwLDMuMTkuMDEsNC43OCwwLC40NS0uMS42My0uNTUuNjEtLjYxLS4wNC0xLjIzLS4wMi0xLjg1LDAtLjI2LDAtLjM4LS4wOS0uMzgtLjM5QzAsNy4wOCwwLDMuNzUsMCwuNDIsMCwuMDkuMTIsMCwuNCwwYy42OC4wMSwxLjM2LjAzLDIuMDQsMCwuMzgtLjAyLjYuMTUuNzguNDkuNTYsMS4wMiwxLjE0LDIuMDQsMS43MiwzLjA1LjEuMTguMjEuMzUuMzcuNjMuMjctLjc1LjgxLS42MSwxLjMtLjYxLDEuMTUsMCwyLjMuMDEsMy40NiwwLC40LDAsLjU4LjEuNTcuNTgtLjAyLDIuMDMtLjAyLDQuMDYsMCw2LjA5LDAsLjQzLS4xMS42LS41Mi41Ny0uNTgtLjA0LTEuMTctLjAzLTEuNzUsMC0uMzcuMDItLjQ4LS4xMy0uNDgtLjUyLjAxLTEuNTgsMC0zLjE1LDAtNC43MywwLS4yMSwwLS40MiwwLS42MmwtLjEyLS4wN2MtLjgsMS4zLTEuNiwyLjYxLTIuNDYsNC4wMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNC4wMS4xNGMuMjMsMCwuMzUsMCwuNDYsMCw0LjA2LDAsOC4xMiwwLDEyLjE3LDAsLjQ3LDAsLjY5LjExLjYzLjY3LS4wNS40My0uMDMuODgsMCwxLjMxLjAyLjQtLjA5LjU3LS40OS41NS0uNjMtLjAzLTEuMjcuMDEtMS45LS4wMi0uNDMtLjAyLS41Ni4xNy0uNTUuNjIuMDIsMi4yNiwwLDQuNTIuMDIsNi43OCwwLC40OS0uMTMuNjUtLjU4LjYzLS41My0uMDMtMS4wNy0uMDMtMS42MSwwLS40MS4wMi0uNTMtLjE2LS41My0uNTguMDItMi4yMy4wMS00LjQ1LjAyLTYuNjgsMC0uNzUsMC0uNzYtLjcxLS43Ni0xLjY3LDAtMy4zNC0uMDEtNS4wMiwwLS4zNywwLS42LS4xNC0uNzgtLjQ4LS4zNC0uNjUtLjcxLTEuMjktMS4xMi0yLjAzWiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Logo AL MOUHID TRANSPORT" class="h-8 w-auto" data-stitch-original-src="baa7e6c386f45422===../../uploads/logo-mt-marine-5f1722.svg">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-navy tracking-tight leading-none">AL MOUHID</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tracking-widest uppercase">TRANSPORT</span>
+        </div>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../accueil/Accueil.html#accueil" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">Accueil</a>
+        <a href="../accueil/Accueil.html#vehicules" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">Nos véhicules</a>
+        <a href="../accueil/Accueil.html#a-propos" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">À propos</a>
+        <a href="../accueil/Accueil.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">Contact</a>
+      </nav>
+
+      <!-- Actions Header -->
+      <div class="flex items-center gap-gutter-sm">
+        <a href="tel:+221771110168" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="tabular-nums">77 111 01 68</span>
+        </a>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="../devis/DemandeDevis.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 whitespace-nowrap">
+          <span data-design-text-token="label-lg">Demander un devis</span>
+        </a>
+
+        <!-- COMPONENT: button-icon (Mobile Menu Toggle) -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Mobile -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-light-outline-variant/60 bg-light-surface px-page-margin py-gutter-lg">
+      <nav aria-label="Navigation mobile" class="flex flex-col gap-gutter-md">
+        <a href="../accueil/Accueil.html#accueil" onclick="closeMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1">Accueil</a>
+        <a href="../accueil/Accueil.html#vehicules" onclick="closeMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1">Nos véhicules</a>
+        <a href="../accueil/Accueil.html#a-propos" onclick="closeMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1">À propos</a>
+        <a href="../accueil/Accueil.html#contact" onclick="closeMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1">Contact</a>
+        <a href="tel:+221771110168" class="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="tabular-nums">77 111 01 68</span>
+        </a>
+        <a href="../devis/DemandeDevis.html" onclick="closeMobileMenu()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Demander un devis</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-light-surface-container-low">
+    <!-- SECTION 2 : EN-TÊTE ET RECHERCHE DE SUIVI -->
+    <section class="w-full bg-brand-navy py-section-sm lg:py-section-md border-b border-brand-white/10">
+      <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <a href="../accueil/Accueil.html" class="inline-flex items-center gap-1.5 text-light-on-primary-container hover:text-brand-gold transition-colors w-fit font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Retour à l&#39;accueil</span>
+          </a>
+          <div class="w-12 h-1 bg-brand-gold rounded-full" aria-hidden="true"></div>
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-brand-white text-balance">
+            Suivez votre transport en toute simplicité.
+          </h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-pretty">
+            Renseignez votre numéro de suivi pour consulter l&#39;avancement de votre transport.
+          </p>
+        </div>
+
+        <!-- Barre de recherche de référence -->
+        <form id="tracking-search-form" onsubmit="handleTrackingLookup(event)" class="max-w-3xl flex flex-col gap-gutter-sm">
+          <label for="tracking-ref-input" data-design-text-token="label-md" class="font-label text-label-md text-brand-white">
+            Numéro de suivi
+          </label>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-title-md text-light-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">local_shipping</span>
+              <input id="tracking-ref-input" type="text" value placeholder="Exemple : AMT-2026-00125" class="w-full rounded border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg py-3 pl-10 pr-3.5 focus:border-brand-gold focus:ring-brand-gold tabular-nums uppercase">
+            </div>
+            <!-- COMPONENT: button-gold -->
+            <button data-component-id="button-gold" data-component-type="button" data-component-variant="secondary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-brand-gold text-on-brand-gold font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg">Consulter mon suivi</span>
+            </button>
+          </div>
+          <p id="prefill-notice" class="hidden font-body text-body-sm text-brand-gold flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">link</span>
+            <span data-design-text-token="body-sm">Numéro prérempli depuis votre lien WhatsApp (modifiable) — cliquez sur « Consulter mon suivi ».</span>
+          </p>
+        </form>
+
+        <!-- Barre de démonstration (données fictives) -->
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t border-brand-white/10">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Démonstration (données fictives) :</span>
+          <button type="button" onclick="simulateDirectAccess()" class="px-3 py-1.5 rounded-sm bg-brand-white/10 text-brand-white hover:bg-brand-white/20 font-label text-label-sm transition-colors">
+            Accès direct (vide)
+          </button>
+          <button type="button" onclick="simulateWhatsappLink(&#39;AMT-2026-00125&#39;)" class="px-3 py-1.5 rounded-sm bg-brand-gold text-on-brand-gold font-label text-label-sm tabular-nums transition-colors">
+            Lien WhatsApp (?reference=AMT-2026-00125)
+          </button>
+          <button type="button" onclick="selectShipment(&#39;AMT-2026-00125&#39;)" data-ref-btn="AMT-2026-00125" class="px-3 py-1.5 rounded-sm bg-brand-white/10 text-brand-white hover:bg-brand-white/20 font-label text-label-sm tabular-nums transition-colors">
+            Résultat : En cours
+          </button>
+          <button type="button" onclick="selectShipment(&#39;AMT-2026-00098&#39;)" data-ref-btn="AMT-2026-00098" class="px-3 py-1.5 rounded-sm bg-brand-white/10 text-brand-white hover:bg-brand-white/20 font-label text-label-sm tabular-nums transition-colors">
+            Résultat : Livré
+          </button>
+          <button type="button" onclick="selectShipment(&#39;AMT-2026-00110&#39;)" data-ref-btn="AMT-2026-00110" class="px-3 py-1.5 rounded-sm bg-brand-white/10 text-brand-white hover:bg-brand-white/20 font-label text-label-sm tabular-nums transition-colors">
+            Résultat : Annulé
+          </button>
+          <button type="button" onclick="selectShipment(&#39;AMT-00000&#39;)" data-ref-btn="AMT-00000" class="px-3 py-1.5 rounded-sm bg-brand-white/10 text-brand-white hover:bg-brand-white/20 font-label text-label-sm tabular-nums transition-colors">
+            Numéro introuvable
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : RÉSULTAT DU SUIVI PAR ÉTAPES -->
+    <section class="w-full py-section-sm lg:py-section-md">
+      <div class="max-w-[1280px] mx-auto px-page-margin">
+
+        <!-- État initial : Accès direct sans numéro prérempli -->
+        <div id="tracking-empty-state" class="max-w-3xl mx-auto rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-light-surface-container-low border border-light-outline-variant text-brand-navy flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">package_2</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                En attente de votre numéro de suivi
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Ce service est réservé aux transports confirmés par AL MOUHID TRANSPORT. Saisissez la référence reçue par WhatsApp dans le champ ci-dessus puis cliquez sur « Consulter mon suivi ».
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- État : Numéro de suivi introuvable -->
+        <div id="tracking-error" class="hidden max-w-3xl mx-auto rounded-lg bg-light-surface border border-light-error/40 p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-md" role="alert">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-light-error/10 text-light-error flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">error</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Numéro de suivi introuvable
+              </h2>
+              <p id="tracking-error-msg" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Aucun transport ne correspond à ce numéro de suivi. Vérifiez votre référence et réessayez.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="simulateWhatsappLink(&#39;AMT-2026-00125&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Tester avec AMT-2026-00125</span>
+            </button>
+            <a href="tel:+221771110168" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg" class="tabular-nums">77 111 01 68</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Résultat valide : Fiche récapitulative + Chronologie en 4 étapes -->
+        <div id="tracking-result-grid" class="hidden max-w-4xl mx-auto flex flex-col gap-gutter-lg">
+
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+            <!-- En-tête Statut -->
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant/60">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                  Fiche de suivi — Données de démonstration fictives
+                </span>
+                <h2 id="ship-route-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                  Dakar → Saint-Louis
+                </h2>
+              </div>
+              <span id="ship-status-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <span id="ship-status-dot" class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                <span id="ship-status-text" data-design-text-token="label-md">En cours de transport</span>
+              </span>
+            </div>
+
+            <!-- 5 champs récapitulatifs demandés -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+              <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Numéro de suivi</span>
+                <span id="ship-info-ref" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">AMT-2026-00125</span>
+              </div>
+              <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ville de départ</span>
+                <span id="ship-info-departure" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dakar</span>
+              </div>
+              <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ville de destination</span>
+                <span id="ship-info-destination" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Saint-Louis</span>
+              </div>
+              <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Date prévue du transport</span>
+                <span id="ship-info-date" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">10 décembre 2026</span>
+              </div>
+              <div class="sm:col-span-2 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Statut actuel</span>
+                <span id="ship-info-status" data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">En cours de transport</span>
+              </div>
+            </div>
+
+            <!-- Message d'annulation (affiché uniquement si statut = Transport annulé) -->
+            <div id="ship-cancelled-banner" class="hidden p-gutter-md rounded-md bg-light-error/10 border border-light-error/30 flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-error shrink-0" aria-hidden="true">cancel</span>
+              <div class="flex flex-col gap-1">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Transport annulé</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Ce transport a été annulé. Pour toute question ou pour reprogrammer un enlèvement, contactez notre équipe au 77 111 01 68.
+                </p>
+              </div>
+            </div>
+
+            <!-- Chronologie visuelle des 4 étapes -->
+            <div id="ship-timeline-section" class="flex flex-col gap-gutter-md pt-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                Chronologie du transport
+              </h3>
+              <ol id="ship-timeline" class="flex flex-col gap-gutter-md">
+                <!-- Rempli dynamiquement par renderTimeline() -->
+              </ol>
+            </div>
+          </div>
+
+          <!-- Bandeau d'assistance client -->
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0" aria-hidden="true">support_agent</span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Contacter le suivi client
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Une question sur votre transport ? Joignez notre équipe par téléphone ou WhatsApp.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="tel:+221771110168" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+                <span data-design-text-token="label-md" class="tabular-nums">77 111 01 68</span>
+              </a>
+              <a href="https://wa.me/221771110168" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-brand-navy text-brand-white font-label text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md">WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 8 : FOOTER -->
+  <footer id="contact" class="w-full bg-brand-navy border-t border-brand-white/15 text-brand-white py-section-sm lg:py-section-md">
+    <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <!-- Colonne 1 : Logo AMT & Slogan -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="bg-brand-white p-2 rounded-sm inline-flex items-center justify-center">
+              <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzIiIGRhdGEtbmFtZT0iQ2FscXVlIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE3LjI4IDEwLjgxIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTYyMDM3OwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2M0OWE0MzsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9IkNhbHF1ZV8xLTIiIGRhdGEtbmFtZT0iQ2FscXVlIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUuMzIsOC44N2MtLjg1LTEuNC0xLjY0LTIuNzEtMi40My00LjAyLS4wNC4wMS0uMDkuMDItLjEzLjAzLDAsLjE4LDAsLjM2LDAsLjUzLDAsMS41OSwwLDMuMTkuMDEsNC43OCwwLC40NS0uMS42My0uNTUuNjEtLjYxLS4wNC0xLjIzLS4wMi0xLjg1LDAtLjI2LDAtLjM4LS4wOS0uMzgtLjM5QzAsNy4wOCwwLDMuNzUsMCwuNDIsMCwuMDkuMTIsMCwuNCwwYy42OC4wMSwxLjM2LjAzLDIuMDQsMCwuMzgtLjAyLjYuMTUuNzguNDkuNTYsMS4wMiwxLjE0LDIuMDQsMS43MiwzLjA1LjEuMTguMjEuMzUuMzcuNjMuMjctLjc1LjgxLS42MSwxLjMtLjYxLDEuMTUsMCwyLjMuMDEsMy40NiwwLC40LDAsLjU4LjEuNTcuNTgtLjAyLDIuMDMtLjAyLDQuMDYsMCw2LjA5LDAsLjQzLS4xMS42LS41Mi41Ny0uNTgtLjA0LTEuMTctLjAzLTEuNzUsMC0uMzcuMDItLjQ4LS4xMy0uNDgtLjUyLjAxLTEuNTgsMC0zLjE1LDAtNC43MywwLS4yMSwwLS40MiwwLS42MmwtLjEyLS4wN2MtLjgsMS4zLTEuNiwyLjYxLTIuNDYsNC4wMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNC4wMS4xNGMuMjMsMCwuMzUsMCwuNDYsMCw0LjA2LDAsOC4xMiwwLDEyLjE3LDAsLjQ3LDAsLjY5LjExLjYzLjY3LS4wNS40My0uMDMuODgsMCwxLjMxLjAyLjQtLjA5LjU3LS40OS41NS0uNjMtLjAzLTEuMjcuMDEtMS45LS4wMi0uNDMtLjAyLS41Ni4xNy0uNTUuNjIuMDIsMi4yNiwwLDQuNTIuMDIsNi43OCwwLC40OS0uMTMuNjUtLjU4LjYzLS41My0uMDMtMS4wNy0uMDMtMS42MSwwLS40MS4wMi0uNTMtLjE2LS41My0uNTguMDItMi4yMy4wMS00LjQ1LjAyLTYuNjgsMC0uNzUsMC0uNzYtLjcxLS43Ni0xLjY3LDAtMy4zNC0uMDEtNS4wMiwwLS4zNywwLS42LS4xNC0uNzgtLjQ4LS4zNC0uNjUtLjcxLTEuMjktMS4xMi0yLjAzWiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Logo AMT — AL MOUHID TRANSPORT" class="h-7 w-auto" data-stitch-original-src="baa7e6c386f45422===../../uploads/logo-mt-marine-5f1722.svg">
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-white leading-none">AL MOUHID TRANSPORT</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-gold mt-1">AMT</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container italic">
+            « Vos biens, notre engagement »
+          </p>
+        </div>
+
+        <!-- Colonne 2 : Navigation -->
+        <div class="flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-white">Navigation</h3>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li><a href="../accueil/Accueil.html#accueil" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-brand-gold transition-colors">Accueil</a></li>
+            <li><a href="../accueil/Accueil.html#vehicules" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-brand-gold transition-colors">Nos véhicules</a></li>
+            <li><a href="../accueil/Accueil.html#a-propos" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-brand-gold transition-colors">À propos</a></li>
+            <li><a href="../accueil/Accueil.html#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-brand-gold transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 3 : Coordonnées & WhatsApp -->
+        <div class="flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-white">Coordonnées</h3>
+          <div class="flex flex-col gap-gutter-sm text-light-on-primary-container">
+            <a href="tel:+221771110168" class="flex items-center gap-gutter-sm hover:text-brand-gold transition-colors">
+              <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">call</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">+221 77 111 01 68</span>
+            </a>
+            <a href="mailto:modoupouye0168@gmail.com" class="flex items-center gap-gutter-sm hover:text-brand-gold transition-colors">
+              <span class="material-symbols-outlined text-title-md text-brand-gold" aria-hidden="true">mail</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">modoupouye0168@gmail.com</span>
+            </a>
+            <a href="https://wa.me/221771110168" target="_blank" rel="noopener noreferrer" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-brand-gold text-on-brand-gold font-label text-label-md w-fit transition-transform duration-state-change hover:-translate-y-0.5">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md">Contacter sur WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne 4 : Zone d'intervention -->
+        <div class="flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-white">Zone d&#39;intervention</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container text-pretty">
+            Interventions sur l&#39;ensemble du Sénégal : Dakar, Thiès, Saint-Louis, Kaolack, Tambacounda, Ziguinchor et toutes les régions.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-brand-white/10 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-light-on-primary-container">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">© AL MOUHID TRANSPORT — Tous droits réservés.</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Transport de marchandises, déménagement et livraison au Sénégal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var defaultShipments = {
+      'AMT-2026-00125': {
+        departure: 'Dakar',
+        destination: 'Saint-Louis',
+        date: '10 décembre 2026',
+        status: 'En cours de transport',
+        step: 3
+      },
+      'AMT-2026-00098': {
+        departure: 'Dakar',
+        destination: 'Thiès',
+        date: '08 décembre 2026',
+        status: 'Livraison effectuée',
+        step: 4
+      },
+      'AMT-2026-00110': {
+        departure: 'Dakar',
+        destination: 'Kaolack',
+        date: '09 décembre 2026',
+        status: 'Transport annulé',
+        step: 0
+      }
+    };
+
+    function getShipments() {
+      try {
+        var raw = localStorage.getItem('amt_transports_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            return Object.assign({}, defaultShipments, parsed);
+          }
+        }
+      } catch (e) {}
+      return defaultShipments;
+    }
+
+    var timelineSteps = [
+      {
+        num: 1,
+        title: 'Étape 1 – Transport confirmé',
+        desc: 'La réservation a été validée par Al Mouhid Transport.',
+        icon: 'verified'
+      },
+      {
+        num: 2,
+        title: 'Étape 2 – Chargement effectué',
+        desc: 'Les marchandises ont été récupérées et chargées dans le véhicule.',
+        icon: 'inventory_2'
+      },
+      {
+        num: 3,
+        title: 'Étape 3 – En cours de transport',
+        desc: 'Le véhicule a quitté le lieu de départ et se dirige vers la destination.',
+        icon: 'local_shipping'
+      },
+      {
+        num: 4,
+        title: 'Étape 4 – Livraison effectuée',
+        desc: 'Les marchandises ont été remises au client.',
+        icon: 'task_alt'
+      }
+    ];
+
+    function renderTimeline(activeStep, isDelivered) {
+      var list = document.getElementById('ship-timeline');
+      list.innerHTML = '';
+
+      timelineSteps.forEach(function(step, idx) {
+        var isCompleted = isDelivered ? true : step.num < activeStep;
+        var isCurrent = !isDelivered && step.num === activeStep;
+        var li = document.createElement('li');
+
+        var badgeClasses = 'w-9 h-9 rounded-full flex items-center justify-center shrink-0 ';
+        var rowClasses = 'flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-gutter-sm ';
+        var statusText = 'En attente';
+        var statusClasses = 'font-label text-label-md text-light-on-surface-variant shrink-0';
+        var titleClasses = 'font-label text-label-lg text-light-on-surface-variant';
+        var descClasses = 'font-body text-body-sm text-light-on-surface-variant';
+        var iconName = step.icon;
+
+        if (idx < timelineSteps.length - 1 && !isCurrent) {
+          rowClasses += 'border-b border-light-outline-variant/40';
+        }
+
+        if (isCompleted) {
+          badgeClasses += 'bg-brand-gold text-on-brand-gold';
+          iconName = 'check';
+          titleClasses = 'font-label text-label-lg text-light-on-surface';
+          statusText = 'Terminé';
+          statusClasses = 'font-label text-label-md text-light-secondary shrink-0';
+        } else if (isCurrent) {
+          badgeClasses += 'bg-brand-navy text-brand-white';
+          titleClasses = 'font-label text-label-lg text-light-on-surface font-semibold';
+          descClasses = 'font-body text-body-sm text-light-on-surface';
+          statusText = 'Étape actuelle';
+          statusClasses = 'font-label text-label-md px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0 w-fit';
+        } else {
+          badgeClasses += 'bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant';
+        }
+
+        li.className = isCurrent
+          ? 'flex items-start gap-gutter-md p-3.5 rounded-md bg-light-surface-container-low border border-brand-gold'
+          : 'flex items-start gap-gutter-md px-1';
+
+        li.innerHTML =
+          '<span class="' + badgeClasses + '">' +
+            '<span class="material-symbols-outlined text-title-md" aria-hidden="true">' + iconName + '</span>' +
+          '</span>' +
+          '<div class="' + rowClasses + '">' +
+            '<div>' +
+              '<p data-design-text-token="label-lg" class="' + titleClasses + '">' + step.title + '</p>' +
+              '<p data-design-text-token="body-sm" class="' + descClasses + '">' + step.desc + '</p>' +
+            '</div>' +
+            '<span data-design-text-token="label-md" class="' + statusClasses + '">' + statusText + '</span>' +
+          '</div>';
+
+        list.appendChild(li);
+      });
+    }
+
+    function updateRefButtons(activeRef) {
+      var btns = document.querySelectorAll('[data-ref-btn]');
+      btns.forEach(function(btn) {
+        if (btn.getAttribute('data-ref-btn') === activeRef) {
+          btn.className = 'px-3 py-1.5 rounded-sm bg-brand-gold text-on-brand-gold font-label text-label-sm tabular-nums transition-colors';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-sm bg-brand-white/10 text-brand-white hover:bg-brand-white/20 font-label text-label-sm tabular-nums transition-colors';
+        }
+      });
+    }
+
+    function simulateDirectAccess() {
+      document.getElementById('tracking-ref-input').value = '';
+      document.getElementById('prefill-notice').classList.add('hidden');
+      document.getElementById('tracking-error').classList.add('hidden');
+      document.getElementById('tracking-result-grid').classList.add('hidden');
+      document.getElementById('tracking-empty-state').classList.remove('hidden');
+      updateRefButtons('');
+    }
+
+    function simulateWhatsappLink(ref) {
+      var normalizedRef = (ref || '').trim().toUpperCase();
+      var input = document.getElementById('tracking-ref-input');
+      if (input) {
+        input.value = normalizedRef;
+        input.focus();
+      }
+      document.getElementById('prefill-notice').classList.remove('hidden');
+      document.getElementById('tracking-error').classList.add('hidden');
+      document.getElementById('tracking-result-grid').classList.add('hidden');
+      document.getElementById('tracking-empty-state').classList.remove('hidden');
+      updateRefButtons('');
+    }
+
+    function showNotFound(ref) {
+      var input = document.getElementById('tracking-ref-input');
+      if (input && ref) input.value = ref;
+
+      document.getElementById('tracking-empty-state').classList.add('hidden');
+      document.getElementById('tracking-result-grid').classList.add('hidden');
+      document.getElementById('tracking-error').classList.remove('hidden');
+      document.getElementById('tracking-error-msg').textContent =
+        'Aucun transport ne correspond à ce numéro de suivi. Vérifiez votre référence et réessayez.';
+      updateRefButtons(ref);
+    }
+
+    function selectShipment(ref) {
+      var normalizedRef = (ref || '').trim().toUpperCase();
+      var catalog = getShipments();
+      var data = catalog[normalizedRef];
+      if (!data) {
+        showNotFound(normalizedRef);
+        return;
+      }
+
+      document.getElementById('prefill-notice').classList.add('hidden');
+      document.getElementById('tracking-empty-state').classList.add('hidden');
+      document.getElementById('tracking-error').classList.add('hidden');
+      document.getElementById('tracking-result-grid').classList.remove('hidden');
+
+      var input = document.getElementById('tracking-ref-input');
+      if (input) input.value = normalizedRef;
+
+      document.getElementById('ship-route-title').textContent = data.departure + ' → ' + data.destination;
+      document.getElementById('ship-info-ref').textContent = normalizedRef;
+      document.getElementById('ship-info-departure').textContent = data.departure;
+      document.getElementById('ship-info-destination').textContent = data.destination;
+      document.getElementById('ship-info-date').textContent = data.date;
+      document.getElementById('ship-info-status').textContent = data.status;
+      document.getElementById('ship-status-text').textContent = data.status;
+
+      var badge = document.getElementById('ship-status-badge');
+      var dot = document.getElementById('ship-status-dot');
+      var cancelledBanner = document.getElementById('ship-cancelled-banner');
+      var timelineSection = document.getElementById('ship-timeline-section');
+
+      if (data.status === 'Livraison effectuée' || data.step === 4) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-navy text-brand-white font-label text-label-md';
+        dot.className = 'w-2 h-2 rounded-full bg-brand-gold';
+        cancelledBanner.classList.add('hidden');
+        timelineSection.classList.remove('hidden');
+        renderTimeline(4, true);
+      } else if (data.status === 'Transport annulé' || data.step === 0) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-error/10 text-light-error font-label text-label-md';
+        dot.className = 'w-2 h-2 rounded-full bg-light-error';
+        cancelledBanner.classList.remove('hidden');
+        timelineSection.classList.add('hidden');
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md';
+        dot.className = 'w-2 h-2 rounded-full bg-light-secondary';
+        cancelledBanner.classList.add('hidden');
+        timelineSection.classList.remove('hidden');
+        renderTimeline(data.step, false);
+      }
+
+      updateRefButtons(normalizedRef);
+    }
+
+    function handleTrackingLookup(e) {
+      e.preventDefault();
+      var val = document.getElementById('tracking-ref-input').value.trim().toUpperCase();
+      document.getElementById('prefill-notice').classList.add('hidden');
+      selectShipment(val);
+    }
+
+    function initTrackingFromUrl() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var refParam = params.get('reference');
+        if (refParam && refParam.trim() !== '') {
+          document.getElementById('tracking-ref-input').value = refParam.trim().toUpperCase();
+          document.getElementById('prefill-notice').classList.remove('hidden');
+        } else {
+          document.getElementById('tracking-ref-input').value = '';
+          document.getElementById('prefill-notice').classList.add('hidden');
+        }
+      } catch (err) {
+        document.getElementById('tracking-ref-input').value = '';
+      }
+    }
+
+    initTrackingFromUrl();
+
+    function toggleMobileMenu() {
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('mobile-menu-icon');
+      var btn = document.querySelector('button[aria-controls="mobile-nav"]');
+      var isHidden = nav.classList.contains('hidden');
+      if (isHidden) {
+        nav.classList.remove('hidden');
+        icon.textContent = 'close';
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      } else {
+        nav.classList.add('hidden');
+        icon.textContent = 'menu';
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function closeMobileMenu() {
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('mobile-menu-icon');
+      var btn = document.querySelector('button[aria-controls="mobile-nav"]');
+      nav.classList.add('hidden');
+      icon.textContent = 'menu';
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  </script>
+
+
+</body></html>

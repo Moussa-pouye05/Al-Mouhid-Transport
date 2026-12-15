@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /kallahmou
+Disallow: /kallahmou/
+Disallow: /devis/confirmation
+
+Sitemap: https://almouhidtransport.vercel.app/sitemap.xml
