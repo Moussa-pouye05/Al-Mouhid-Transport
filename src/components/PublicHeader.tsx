@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
-import { BRAND_CONTACT } from '../data/catalog';
+import { Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface PublicHeaderProps {
@@ -126,14 +125,6 @@ export function PublicHeader({
 
         {/* Zone 3 : Actions Header */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <a
-            href={BRAND_CONTACT.phoneHref}
-            className="hidden md:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-[15px] font-semibold transition-colors hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy whitespace-nowrap shrink-0"
-          >
-            <Phone className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
-            <span className="tabular-nums">{BRAND_CONTACT.phoneDisplay}</span>
-          </a>
-
           <button
             type="button"
             onClick={handleQuoteAction}
@@ -212,17 +203,10 @@ export function PublicHeader({
             >
               Contact
             </a>
-            <a
-              href={BRAND_CONTACT.phoneHref}
-              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-[15px] font-semibold"
-            >
-              <Phone className="w-4 h-4 text-light-secondary" aria-hidden="true" />
-              <span className="tabular-nums">{BRAND_CONTACT.phoneDisplay}</span>
-            </a>
             <button
               type="button"
               onClick={handleQuoteAction}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-[15px] font-semibold"
+              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-[15px] font-semibold"
             >
               Demander un devis
             </button>

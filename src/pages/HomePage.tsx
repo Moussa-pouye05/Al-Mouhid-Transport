@@ -127,46 +127,64 @@ export function HomePage({ onNavigate }: HomePageProps) {
         />
 
         <div className="relative z-10 max-w-[1280px] mx-auto px-6 w-full">
-          <div className="max-w-2xl flex flex-col gap-6">
-            <div className="w-12 h-1 bg-brand-gold" aria-hidden="true" />
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[52px] lg:leading-[60px] tracking-tight text-brand-white text-balance">
-              Partout au Sénégal, vos bagages voyagent en sécurité
+          <div className="max-w-3xl mx-auto flex flex-col items-center text-center gap-5 sm:gap-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-gold/45 bg-brand-navy/65 backdrop-blur-sm text-brand-white font-hero text-xs sm:text-sm font-medium tracking-wide">
+              <Truck className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
+              <span>Service professionnel 7j/7</span>
+            </div>
+
+            <h1 className="font-hero font-extrabold text-3xl sm:text-5xl lg:text-[54px] lg:leading-[1.12] tracking-tight text-brand-white text-balance drop-shadow-[0_2px_12px_rgba(16,31,56,0.65)]">
+              Partout au Sénégal, vos bagages voyagent{' '}
+              <span className="text-brand-gold">en sécurité</span>
             </h1>
-            <p className="font-body text-lg text-brand-white/95 text-pretty max-w-prose">
-              AL MOUHID TRANSPORT assure le transport de bagages (taxi bagage), le déménagement de
-              meubles, la livraison de marchandises et l&apos;emballage soigné à Dakar et dans
-              toutes les régions du Sénégal.
+
+            <p className="font-hero text-base sm:text-lg text-brand-white/90 text-pretty max-w-2xl leading-relaxed drop-shadow-[0_1px_8px_rgba(16,31,56,0.75)]">
+              Plus de 10 ans d&apos;expérience — Service fiable, rapide et professionnel partout au
+              Sénégal et au-delà.
             </p>
 
             {/* Boutons d'action */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
-              <a
-                href={BRAND_CONTACT.phoneHref}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-brand-white text-brand-navy font-label text-[15px] font-semibold transition-colors hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold whitespace-nowrap"
-              >
-                <Phone className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
-                <span className="tabular-nums">{BRAND_CONTACT.phoneDisplay}</span>
-              </a>
-
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3.5 pt-2 w-full">
               <button
                 type="button"
                 onClick={() => onNavigate('/devis')}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-brand-gold text-on-brand-gold font-label text-[15px] font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-brand-gold text-on-brand-gold font-hero text-[15px] font-bold shadow-lg shadow-brand-gold/20 transition-all hover:brightness-105 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white whitespace-nowrap cursor-pointer"
               >
+                <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Demander un devis</span>
               </button>
 
               <a
-                href="#vehicules"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('vehicules')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded border border-brand-white/40 bg-brand-navy/45 text-brand-white font-label text-[15px] font-semibold transition-colors hover:bg-brand-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold whitespace-nowrap"
+                href={BRAND_CONTACT.phoneHref}
+                aria-label={`Appeler maintenant au ${BRAND_CONTACT.phoneDisplay}`}
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg border border-brand-white/35 bg-brand-navy/55 backdrop-blur-sm text-brand-white font-hero text-[15px] font-semibold transition-colors hover:bg-brand-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold whitespace-nowrap"
               >
-                <span>Découvrir nos véhicules</span>
+                <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Appeler maintenant</span>
+              </a>
+
+              <a
+                href={BRAND_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-whatsapp text-on-whatsapp font-hero text-[15px] font-bold shadow-lg shadow-black/20 transition-all hover:opacity-95 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>WhatsApp</span>
               </a>
             </div>
+
+            <a
+              href="#vehicules"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('vehicules')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              aria-label="Découvrir notre flotte de véhicules"
+              className="mt-3 inline-flex items-center justify-center w-6 h-10 rounded-full border border-brand-white/40 text-brand-white/75 hover:border-brand-gold hover:text-brand-gold transition-colors"
+            >
+              <span className="w-1 h-2 rounded-full bg-current -translate-y-1.5" />
+            </a>
           </div>
         </div>
       </section>

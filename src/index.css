@@ -31,11 +31,12 @@
   --color-light-error: #BA1A1A;
   --color-light-on-error: #FFFFFF;
 
-  --font-display: "Alata", system-ui, sans-serif;
-  --font-headline: "Alata", system-ui, sans-serif;
-  --font-title: "Instrument Sans", system-ui, sans-serif;
-  --font-body: "Instrument Sans", system-ui, sans-serif;
-  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-headline: "Montserrat", system-ui, sans-serif;
+  --font-hero: "Montserrat", system-ui, sans-serif;
+  --font-title: "Montserrat", system-ui, sans-serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+  --font-label: "Montserrat", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -44,6 +45,11 @@
     font-family: var(--font-body);
     color: var(--color-light-on-surface);
     background-color: var(--color-light-surface);
+  }
+
+  .font-headline,
+  .font-display {
+    font-weight: 700;
   }
 }
 

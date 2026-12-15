@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { PublicFooter } from './components/PublicFooter';
 import { PublicHeader } from './components/PublicHeader';
 import { SeoHead } from './components/SeoHead';
@@ -172,6 +173,7 @@ export default function App() {
       </main>
 
       <PublicFooter onNavigate={navigate} />
+      <FloatingWhatsAppButton />
     </div>
   );
 }
