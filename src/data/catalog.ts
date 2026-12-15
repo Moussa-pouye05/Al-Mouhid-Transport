@@ -8,8 +8,12 @@ export const BRAND_CONTACT = {
   email: 'modoupouye0168@gmail.com',
 };
 
+export const HERO_VIDEO_SRC =
+  '/assets/aistudio/gemini_generated_video_25508c98_b4387a8b.mp4';
+
 export const IMAGES = {
   heroFleet: '/assets/images/flotte-al-mouhid-transport-senegal.webp',
+  heroVideoPoster: '/assets/images/hero-transport-video-poster.webp',
   van3m: '/assets/images/fourgon-utilitaire-3m-dakar.webp',
   van7m: '/assets/images/fourgon-utilitaire-7m-demenagement-senegal.webp',
   truck10m: '/assets/images/camion-10m-transport-marchandises-senegal.webp',

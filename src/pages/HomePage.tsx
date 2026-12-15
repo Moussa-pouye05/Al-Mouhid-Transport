@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -19,6 +19,7 @@ import {
   BRAND_CONTACT,
   COVERAGE_CITIES,
   FLEET_VEHICLES,
+  HERO_VIDEO_SRC,
   IMAGES,
   SEO_FAQ_ITEMS,
   SEO_SERVICES,
@@ -39,6 +40,40 @@ const SERVICE_ICONS = {
 export function HomePage({ onNavigate }: HomePageProps) {
   const [selectedCity, setSelectedCity] = useState<string>('Dakar');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [skipVideoPlayback, setSkipVideoPlayback] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const navConn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    return Boolean(reducedMotion || navConn?.saveData);
+  });
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const navConn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const syncPreference = () => {
+      setSkipVideoPlayback(Boolean(mq.matches || navConn?.saveData));
+    };
+    syncPreference();
+    mq.addEventListener?.('change', syncPreference);
+    return () => mq.removeEventListener?.('change', syncPreference);
+  }, []);
+
+  useEffect(() => {
+    if (skipVideoPlayback || videoFailed) return;
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    videoEl.muted = true;
+    const playAttempt = videoEl.play();
+    if (playAttempt && typeof playAttempt.catch === 'function') {
+      playAttempt.catch(() => {
+        // Fallback élégant sur l'image poster si la lecture automatique est bloquée
+      });
+    }
+  }, [skipVideoPlayback, videoFailed]);
 
   return (
     <div className="flex-1 flex flex-col">
@@ -47,15 +82,47 @@ export function HomePage({ onNavigate }: HomePageProps) {
         id="accueil"
         className="relative w-full overflow-hidden bg-brand-navy py-16 lg:py-24 min-h-[540px] lg:min-h-[600px] flex items-center"
       >
+        {/* Image poster / secours affichée immédiatement pour le chargement et en cas d'échec ou d'animation réduite */}
         <img
-          src={IMAGES.heroFleet}
-          alt="Flotte de véhicules AL MOUHID TRANSPORT pour transport de bagages, déménagement et marchandises au Sénégal"
+          src={IMAGES.heroVideoPoster}
+          alt="Véhicule utilitaire AL MOUHID TRANSPORT en circulation pour le transport de bagages, déménagement et marchandises au Sénégal"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-[72%_center] md:object-[76%_center] lg:object-[78%_center] scale-[1.12] md:scale-[1.06] lg:scale-100"
+        />
+
+        {/* Vidéo d'arrière-plan en lecture automatique, muette et en boucle */}
+        {!skipVideoPlayback && !videoFailed && (
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster={IMAGES.heroVideoPoster}
+            disablePictureInPicture
+            aria-hidden="true"
+            tabIndex={-1}
+            onLoadedData={() => setVideoReady(true)}
+            onCanPlay={() => setVideoReady(true)}
+            onPlaying={() => setVideoReady(true)}
+            onError={() => setVideoFailed(true)}
+            className={`pointer-events-none absolute inset-0 w-full h-full object-cover object-[72%_center] md:object-[76%_center] lg:object-[78%_center] scale-[1.12] md:scale-[1.06] lg:scale-100 transition-opacity duration-500 ${
+              videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <source src={HERO_VIDEO_SRC} type="video/mp4" />
+          </video>
+        )}
+
+        {/* Superposition sombre directionnelle : gauche dense pour le texte, droite transparente pour faire ressortir le véhicule */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-navy/90 via-brand-navy/65 to-brand-navy/10 md:from-brand-navy/92 md:via-brand-navy/50 md:to-transparent lg:from-brand-navy/92 lg:via-brand-navy/45 lg:to-transparent"
+          aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-brand-navy/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-brand-navy/95 lg:via-brand-navy/85 lg:to-brand-navy/45"
+          className="pointer-events-none absolute inset-0 lg:hidden bg-gradient-to-b from-brand-navy/20 via-transparent to-brand-navy/30"
           aria-hidden="true"
         />
 
