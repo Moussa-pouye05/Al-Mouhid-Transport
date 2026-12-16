@@ -139,7 +139,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </h1>
 
             <p className="font-hero text-base sm:text-lg text-brand-white/90 text-pretty max-w-2xl leading-relaxed drop-shadow-[0_1px_8px_rgba(16,31,56,0.75)]">
-              Plus de 10 ans d&apos;expérience — Service fiable, rapide et professionnel partout au
+              Plus de 10 ans d&apos;expérience - Service fiable, rapide et professionnel partout au
               Sénégal et au-delà.
             </p>
 

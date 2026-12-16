@@ -164,13 +164,167 @@ export const SEO_FAQ_ITEMS: FaqEntry[] = [
   },
 ];
 
+export interface SenegalLocality {
+  name: string;
+  region: string;
+  lat: number;
+  lng: number;
+  isHub?: boolean;
+  isDakarMetro?: boolean;
+  summary: string;
+}
+
+export const SENEGAL_MAP_LOCALITIES: SenegalLocality[] = [
+  {
+    name: 'Dakar',
+    region: 'Région de Dakar',
+    lat: 14.7167,
+    lng: -17.4677,
+    isHub: true,
+    isDakarMetro: true,
+    summary:
+      'Point de départ principal d’Al Mouhid Transport. Prise en charge à Dakar et départs vers les autres régions du Sénégal sur demande.',
+  },
+  {
+    name: 'Pikine',
+    region: 'Région de Dakar',
+    lat: 14.7549,
+    lng: -17.3907,
+    isDakarMetro: true,
+    summary:
+      'Agglomération de Dakar. Interventions pour transport de bagages, déménagement et marchandises sur demande.',
+  },
+  {
+    name: 'Guédiawaye',
+    region: 'Région de Dakar',
+    lat: 14.7761,
+    lng: -17.3956,
+    isDakarMetro: true,
+    summary:
+      'Agglomération de Dakar. Prise en charge de bagages, meubles et livraisons au départ ou à destination de Guédiawaye.',
+  },
+  {
+    name: 'Rufisque',
+    region: 'Région de Dakar',
+    lat: 14.7158,
+    lng: -17.2733,
+    isDakarMetro: true,
+    summary:
+      'Département de Rufisque. Interventions pour déménagements, colis volumineux et liaisons interrégionales.',
+  },
+  {
+    name: 'Thiès',
+    region: 'Région de Thiès',
+    lat: 14.791,
+    lng: -16.9359,
+    summary:
+      'Transport de bagages, déménagement et livraison de marchandises au départ de Dakar ou de Thiès, selon les demandes.',
+  },
+  {
+    name: 'Saint-Louis',
+    region: 'Région de Saint-Louis',
+    lat: 16.0179,
+    lng: -16.4896,
+    summary:
+      'Liaisons routières depuis Dakar vers Saint-Louis et le nord du Sénégal pour vos bagages, meubles et marchandises.',
+  },
+  {
+    name: 'Louga',
+    region: 'Région de Louga',
+    lat: 15.6144,
+    lng: -16.2286,
+    summary:
+      'Interventions sur demande pour le transport de biens, bagages et marchandises entre Dakar et la région de Louga.',
+  },
+  {
+    name: 'Diourbel',
+    region: 'Région de Diourbel',
+    lat: 14.655,
+    lng: -16.2314,
+    summary:
+      'Transport de biens, déménagement et livraisons vers Diourbel, Touba et les localités environnantes sur demande.',
+  },
+  {
+    name: 'Kaolack',
+    region: 'Région de Kaolack',
+    lat: 14.1652,
+    lng: -16.0758,
+    summary:
+      'Desserte de Kaolack et du bassin arachidier pour vos transports de marchandises, déménagements et bagages.',
+  },
+  {
+    name: 'Fatick',
+    region: 'Région de Fatick',
+    lat: 14.339,
+    lng: -16.4111,
+    summary:
+      'Transport de bagages, équipements et déménagements à destination de Fatick et sa région, sur demande.',
+  },
+  {
+    name: 'Kaffrine',
+    region: 'Région de Kaffrine',
+    lat: 14.1059,
+    lng: -15.5508,
+    summary:
+      'Acheminement de marchandises, matériel et bagages vers Kaffrine depuis Dakar, sur devis.',
+  },
+  {
+    name: 'Tambacounda',
+    region: 'Région de Tambacounda',
+    lat: 13.7707,
+    lng: -13.6673,
+    summary:
+      'Transport longue distance de marchandises, déménagements et biens vers Tambacounda et le Sénégal oriental.',
+  },
+  {
+    name: 'Kolda',
+    region: 'Région de Kolda',
+    lat: 12.8839,
+    lng: -14.9413,
+    summary:
+      'Transport sécurisé de bagages, mobilier et marchandises à destination de Kolda et de la Haute-Casamance.',
+  },
+  {
+    name: 'Ziguinchor',
+    region: 'Région de Ziguinchor',
+    lat: 12.5681,
+    lng: -16.2719,
+    summary:
+      'Déménagements, transport de bagages et livraison de marchandises vers Ziguinchor et la Casamance sur demande.',
+  },
+  {
+    name: 'Sédhiou',
+    region: 'Région de Sédhiou',
+    lat: 12.7081,
+    lng: -15.5569,
+    summary:
+      'Transport de biens, colis volumineux et marchandises vers Sédhiou, organisé au départ de Dakar sur demande.',
+  },
+  {
+    name: 'Kédougou',
+    region: 'Région de Kédougou',
+    lat: 12.5556,
+    lng: -12.1808,
+    summary:
+      'Transport d’équipements, marchandises et biens personnels vers Kédougou et le sud-est du Sénégal, sur devis.',
+  },
+  {
+    name: 'Matam',
+    region: 'Région de Matam',
+    lat: 15.6559,
+    lng: -13.2554,
+    summary:
+      'Transport de bagages, matériel et marchandises vers Matam et la vallée du fleuve Sénégal, sur demande.',
+  },
+];
+
 export const COVERAGE_CITIES = [
-  { name: 'Dakar', region: 'Hub principal · Départs quotidiens', x: 64, y: 185 },
-  { name: 'Thiès', region: 'Axe Ouest · 70 km', x: 108, y: 175 },
-  { name: 'Saint-Louis', region: 'Axe Nord · 265 km', x: 122, y: 74 },
-  { name: 'Kaolack', region: 'Carrefour Centre · 190 km', x: 188, y: 245 },
-  { name: 'Tambacounda', region: 'Axe Est · 465 km', x: 356, y: 274 },
-  { name: 'Ziguinchor', region: 'Casamance · 450 km', x: 158, y: 365 },
+  { name: 'Dakar', region: 'Point de départ principal', lat: 14.7167, lng: -17.4677 },
+  { name: 'Thiès', region: 'Région de Thiès', lat: 14.791, lng: -16.9359 },
+  { name: 'Saint-Louis', region: 'Région de Saint-Louis', lat: 16.0179, lng: -16.4896 },
+  { name: 'Kaolack', region: 'Région de Kaolack', lat: 14.1652, lng: -16.0758 },
+  { name: 'Tambacounda', region: 'Région de Tambacounda', lat: 13.7707, lng: -13.6673 },
+  { name: 'Ziguinchor', region: 'Région de Ziguinchor', lat: 12.5681, lng: -16.2719 },
 ];
 
 export const DEMO_QUOTES_SEED: QuoteRequest[] = [

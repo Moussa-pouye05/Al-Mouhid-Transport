@@ -1,174 +1,349 @@
-import { useState } from 'react';
-import { COVERAGE_CITIES } from '../data/catalog';
+import { useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { LocateFixed, MapPin, RotateCcw } from 'lucide-react';
+import { SENEGAL_MAP_LOCALITIES, type SenegalLocality } from '../data/catalog';
 
 interface SenegalCoverageMapProps {
   selectedCity?: string | null;
   onSelectCity?: (city: string) => void;
 }
 
+// Emprise géographique réelle du Sénégal (WGS84)
+const SENEGAL_BOUNDS: L.LatLngBoundsExpression = [
+  [12.22, -17.68],
+  [16.72, -11.28],
+];
+
+// Emprise resserrée sur la presqu'île du Cap-Vert (Dakar, Pikine, Guédiawaye, Rufisque)
+const GRAND_DAKAR_BOUNDS: L.LatLngBoundsExpression = [
+  [14.66, -17.52],
+  [14.81, -17.22],
+];
+
+// Limites maximales de déplacement pour garder la carte centrée autour du Sénégal
+const SENEGAL_MAX_BOUNDS: L.LatLngBoundsExpression = [
+  [10.2, -19.8],
+  [18.8, -9.0],
+];
+
+function createMarkerIcon(locality: SenegalLocality, isSelected: boolean): L.DivIcon {
+  if (locality.isHub) {
+    return L.divIcon({
+      className: 'amt-marker-wrapper',
+      html: '<div class="amt-marker-hub"><span class="amt-marker-hub-ring"></span><span class="amt-marker-hub-dot"></span></div>',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
+      popupAnchor: [0, -14],
+    });
+  }
+
+  const selectedClass = isSelected ? ' amt-marker-city--selected' : '';
+  return L.divIcon({
+    className: 'amt-marker-wrapper',
+    html: `<div class="amt-marker-city${selectedClass}"></div>`,
+    iconSize: [14, 14],
+    iconAnchor: [7, 7],
+    popupAnchor: [0, -10],
+  });
+}
+
+function buildPopupElement(locality: SenegalLocality): HTMLElement {
+  const container = document.createElement('div');
+
+  const header = document.createElement('div');
+  header.className = 'amt-popup-header';
+
+  const badge = document.createElement('span');
+  badge.className = 'amt-popup-badge';
+  badge.textContent = locality.isHub
+    ? 'Point de départ principal'
+    : locality.isDakarMetro
+      ? 'Agglomération de Dakar'
+      : 'Intervention sur demande';
+
+  const title = document.createElement('p');
+  title.className = 'amt-popup-title';
+  title.textContent = locality.name;
+
+  const region = document.createElement('p');
+  region.className = 'amt-popup-region';
+  region.textContent = locality.region;
+
+  header.appendChild(badge);
+  header.appendChild(title);
+  header.appendChild(region);
+
+  const body = document.createElement('p');
+  body.className = 'amt-popup-body';
+  body.textContent = locality.summary;
+
+  container.appendChild(header);
+  container.appendChild(body);
+  return container;
+}
+
 export function SenegalCoverageMap({
   selectedCity,
   onSelectCity,
 }: SenegalCoverageMapProps) {
-  const [hoveredCity, setHoveredCity] = useState<string | null>(null);
-  const activeCity = selectedCity || hoveredCity || 'Dakar';
-  const activeMeta =
-    COVERAGE_CITIES.find((c) => c.name === activeCity) || COVERAGE_CITIES[0];
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapInstanceRef = useRef<L.Map | null>(null);
+  const markersRef = useRef<Map<string, L.Marker>>(new Map());
+  const onSelectCityRef = useRef(onSelectCity);
+  const selectedCityRef = useRef(selectedCity);
+  const hasMountedSelectionRef = useRef(false);
+  const skipNextFlyToRef = useRef(false);
 
-  const dakar = COVERAGE_CITIES[0];
+  const [activeLocalityName, setActiveLocalityName] = useState<string>(selectedCity || 'Dakar');
+  const [tileErrorCount, setTileErrorCount] = useState<number>(0);
+
+  useEffect(() => {
+    onSelectCityRef.current = onSelectCity;
+  }, [onSelectCity]);
+
+  useEffect(() => {
+    selectedCityRef.current = selectedCity;
+  }, [selectedCity]);
+
+  // Initialisation de la carte Leaflet + OpenStreetMap
+  useEffect(() => {
+    const container = mapContainerRef.current;
+    if (!container || mapInstanceRef.current) return;
+
+    const map = L.map(container, {
+      center: [14.4974, -14.4524],
+      zoom: 6,
+      minZoom: 5,
+      maxZoom: 15,
+      maxBounds: SENEGAL_MAX_BOUNDS,
+      maxBoundsViscosity: 0.75,
+      scrollWheelZoom: false,
+      zoomControl: true,
+    });
+
+    const tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+    });
+
+    tileLayer.on('tileerror', () => {
+      setTileErrorCount((prev) => prev + 1);
+    });
+    tileLayer.on('tileload', () => {
+      setTileErrorCount(0);
+    });
+
+    tileLayer.addTo(map);
+
+    // Cadrage initial affichant l'ensemble du territoire sénégalais
+    map.fitBounds(SENEGAL_BOUNDS, { padding: [24, 24] });
+
+    const markersMap = new Map<string, L.Marker>();
+
+    for (const locality of SENEGAL_MAP_LOCALITIES) {
+      const marker = L.marker([locality.lat, locality.lng], {
+        icon: createMarkerIcon(locality, locality.name === 'Dakar'),
+        title: `${locality.name} — ${locality.region}`,
+        zIndexOffset: locality.isHub ? 600 : locality.isDakarMetro ? 250 : 100,
+      });
+
+      marker.bindPopup(buildPopupElement(locality), {
+        className: 'amt-leaflet-popup',
+        maxWidth: 265,
+        closeButton: true,
+      });
+
+      if (locality.isHub) {
+        marker.bindTooltip('Dakar (Départ)', {
+          permanent: true,
+          direction: 'bottom',
+          offset: [0, 14],
+          className: 'amt-leaflet-tooltip',
+        });
+      } else {
+        marker.bindTooltip(locality.name, {
+          direction: 'top',
+          offset: [0, -10],
+          className: 'amt-leaflet-tooltip',
+        });
+      }
+
+      marker.on('click', () => {
+        if (selectedCityRef.current !== locality.name) {
+          skipNextFlyToRef.current = true;
+        }
+        setActiveLocalityName(locality.name);
+        onSelectCityRef.current?.(locality.name);
+      });
+
+      marker.addTo(map);
+      markersMap.set(locality.name, marker);
+    }
+
+    mapInstanceRef.current = map;
+    markersRef.current = markersMap;
+
+    // Recalcul automatique des dimensions de tuiles sur mobile, tablette et ordinateur
+    const resizeObserver = new ResizeObserver(() => {
+      map.invalidateSize();
+    });
+    resizeObserver.observe(container);
+
+    const invalidateTimer = window.setTimeout(() => {
+      map.invalidateSize();
+      map.fitBounds(SENEGAL_BOUNDS, { padding: [24, 24] });
+    }, 150);
+
+    return () => {
+      window.clearTimeout(invalidateTimer);
+      resizeObserver.disconnect();
+      markersMap.clear();
+      map.remove();
+      mapInstanceRef.current = null;
+    };
+  }, []);
+
+  // Synchronisation lorsque l'utilisateur sélectionne une ville depuis la liste ou la carte
+  useEffect(() => {
+    const targetName = selectedCity || 'Dakar';
+    setActiveLocalityName(targetName);
+
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    // Mise à jour visuelle des icônes sélectionnées
+    for (const locality of SENEGAL_MAP_LOCALITIES) {
+      const marker = markersRef.current.get(locality.name);
+      if (marker) {
+        marker.setIcon(createMarkerIcon(locality, locality.name === targetName));
+      }
+    }
+
+    // Au premier chargement, conserver le cadrage global sur tout le Sénégal
+    if (!hasMountedSelectionRef.current) {
+      hasMountedSelectionRef.current = true;
+      return;
+    }
+
+    if (skipNextFlyToRef.current) {
+      skipNextFlyToRef.current = false;
+      return;
+    }
+
+    const locality = SENEGAL_MAP_LOCALITIES.find((c) => c.name === targetName);
+    const marker = markersRef.current.get(targetName);
+    if (!locality || !marker) return;
+
+    const targetZoom = locality.isDakarMetro ? Math.max(map.getZoom(), 11) : Math.max(map.getZoom(), 8);
+    map.flyTo([locality.lat, locality.lng], targetZoom, {
+      duration: 0.65,
+    });
+    marker.openPopup();
+  }, [selectedCity]);
+
+  const handleResetSenegalView = () => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+    map.closePopup();
+    map.fitBounds(SENEGAL_BOUNDS, { padding: [24, 24], animate: true });
+  };
+
+  const handleFocusGrandDakar = () => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+    if (selectedCityRef.current !== 'Dakar') {
+      skipNextFlyToRef.current = true;
+    }
+    map.fitBounds(GRAND_DAKAR_BOUNDS, { padding: [28, 28], animate: true });
+    setActiveLocalityName('Dakar');
+    onSelectCity?.('Dakar');
+    markersRef.current.get('Dakar')?.openPopup();
+  };
+
+  const activeMeta =
+    SENEGAL_MAP_LOCALITIES.find((c) => c.name === activeLocalityName) || SENEGAL_MAP_LOCALITIES[0];
 
   return (
-    <div className="relative rounded-lg overflow-hidden bg-brand-navy border border-brand-navy/20 p-5 sm:p-7 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <div className="rounded-lg overflow-hidden bg-brand-navy border border-brand-navy/25 shadow-md">
+      {/* En-tête de la carte */}
+      <div className="px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-brand-gold/25">
         <div className="flex flex-col">
-          <span className="font-label text-xs uppercase tracking-widest text-brand-gold">
-            Réseau national AMT
+          <span className="font-label text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
+            Carte réelle · OpenStreetMap
           </span>
-          <span className="font-headline text-lg text-brand-white">
-            Couverture routière du Sénégal
+          <span className="font-headline text-base sm:text-lg text-brand-white leading-snug">
+            Sénégal — {activeMeta.name}
           </span>
         </div>
-        <div className="px-3 py-1.5 rounded bg-brand-white/10 border border-brand-white/15">
-          <span className="font-label text-xs text-brand-white">
-            {activeMeta.name} — <span className="text-brand-gold">{activeMeta.region}</span>
-          </span>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleFocusGrandDakar}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-brand-gold/15 border border-brand-gold/45 text-brand-white font-label text-xs font-semibold hover:bg-brand-gold hover:text-on-brand-gold transition-colors cursor-pointer"
+          >
+            <LocateFixed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Grand Dakar</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleResetSenegalView}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-brand-white/10 border border-brand-white/20 text-brand-white font-label text-xs font-semibold hover:bg-brand-white/20 transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Vue Sénégal</span>
+          </button>
         </div>
       </div>
 
-      <svg
-        viewBox="0 0 540 430"
-        className="w-full h-auto block select-none"
-        role="img"
-        aria-label="Carte de la couverture nationale au Sénégal : Dakar, Thiès, Saint-Louis, Kaolack, Tambacounda et Ziguinchor"
-      >
-        <defs>
-          <radialGradient id="senegalBgGlow" cx="35%" cy="45%" r="70%">
-            <stop offset="0%" stopColor="#1D3358" />
-            <stop offset="100%" stopColor="#101F38" />
-          </radialGradient>
-        </defs>
-
-        <rect width="540" height="430" rx="10" fill="url(#senegalBgGlow)" />
-
-        {/* Subtle latitude/longitude grid */}
-        <g stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="1">
-          <line x1="0" y1="105" x2="540" y2="105" />
-          <line x1="0" y1="215" x2="540" y2="215" />
-          <line x1="0" y1="325" x2="540" y2="325" />
-          <line x1="135" y1="0" x2="135" y2="430" />
-          <line x1="270" y1="0" x2="270" y2="430" />
-          <line x1="405" y1="0" x2="405" y2="430" />
-        </g>
-
-        {/* Stylized Senegal Territory Silhouette */}
-        <path
-          d="M122,42 L188,36 L252,58 L334,114 L416,170 L468,244 L452,320 L402,380 L306,368 L224,352 L205,378 L120,382 L94,354 L126,336 L124,296 L92,238 L52,190 L76,144 L104,96 Z"
-          fill="#22304A"
-          stroke="#C49A45"
-          strokeWidth="2"
-          strokeOpacity="0.7"
-          strokeLinejoin="round"
+      {/* Conteneur Leaflet (z-0 isolate empêche les calques Leaflet de passer au-dessus du header sticky) */}
+      <div className="relative z-0 isolate w-full h-[380px] sm:h-[440px] lg:h-[480px]">
+        <div
+          ref={mapContainerRef}
+          className="amt-leaflet-map w-full h-full"
+          role="region"
+          aria-label="Carte géographique interactive du Sénégal avec Dakar et les principales villes desservies par Al Mouhid Transport"
         />
 
-        {/* Gambia river cutout indicator */}
-        <path
-          d="M108,292 Q196,296 276,292"
-          fill="none"
-          stroke="#101F38"
-          strokeWidth="12"
-          strokeLinecap="round"
-        />
-        <path
-          d="M108,292 Q196,296 276,292"
-          fill="none"
-          stroke="#C49A45"
-          strokeOpacity="0.35"
-          strokeWidth="1.5"
-          strokeDasharray="4 4"
-        />
+        {tileErrorCount >= 4 && (
+          <div className="pointer-events-none absolute bottom-10 left-3 right-3 z-[500] rounded bg-brand-navy/90 border border-brand-gold/50 px-3 py-2 text-xs text-brand-white">
+            Le chargement des tuiles OpenStreetMap prend plus de temps que prévu. Vérifiez votre
+            connexion Internet ou rechargez la page.
+          </div>
+        )}
+      </div>
 
-        {/* Routes connecting Dakar hub to major regions */}
-        <g fill="none" strokeLinecap="round">
-          {COVERAGE_CITIES.slice(1).map((city) => {
-            const isHighlighted = activeCity === city.name;
-            const midX = (dakar.x + city.x) / 2;
-            const midY = (dakar.y + city.y) / 2 - 18;
-            return (
-              <path
-                key={`route-${city.name}`}
-                d={`M ${dakar.x} ${dakar.y} Q ${midX} ${midY} ${city.x} ${city.y}`}
-                stroke="#C49A45"
-                strokeWidth={isHighlighted ? 2.75 : 1.75}
-                strokeOpacity={isHighlighted ? 1 : 0.55}
-                strokeDasharray={isHighlighted ? undefined : '5 4'}
-              />
-            );
-          })}
-        </g>
+      {/* Légende Al Mouhid Transport */}
+      <div className="px-4 sm:px-5 py-3.5 bg-brand-navy border-t border-brand-gold/25 flex flex-col gap-2.5">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-brand-white">
+          <div className="inline-flex items-center gap-2">
+            <span
+              className="inline-block w-3.5 h-3.5 rounded-full bg-brand-gold border-2 border-brand-white shadow-sm shrink-0"
+              aria-hidden="true"
+            />
+            <span className="font-semibold">Dakar — Point de départ principal</span>
+          </div>
+          <div className="inline-flex items-center gap-2">
+            <span
+              className="inline-block w-3 h-3 rounded-full bg-brand-navy border-2 border-brand-gold shadow-sm shrink-0"
+              aria-hidden="true"
+            />
+            <span className="text-light-on-primary-container font-medium">
+              Principales villes et localités du Sénégal
+            </span>
+          </div>
+        </div>
 
-        {/* City Markers */}
-        {COVERAGE_CITIES.map((city) => {
-          const isDakar = city.name === 'Dakar';
-          const isActive = activeCity === city.name;
-          return (
-            <g
-              key={city.name}
-              transform={`translate(${city.x}, ${city.y})`}
-              className="cursor-pointer"
-              onMouseEnter={() => setHoveredCity(city.name)}
-              onMouseLeave={() => setHoveredCity(null)}
-              onClick={() => onSelectCity?.(city.name)}
-            >
-              <circle
-                r={isDakar ? 14 : isActive ? 12 : 9}
-                fill="#C49A45"
-                fillOpacity={isActive || isDakar ? 0.25 : 0.14}
-              />
-              <circle
-                r={isDakar ? 6 : 5}
-                fill={isActive || isDakar ? '#C49A45' : '#FFFFFF'}
-                stroke="#101F38"
-                strokeWidth="2"
-              />
-              <rect
-                x={isDakar ? -28 : 11}
-                y={isDakar ? -30 : -11}
-                width={city.name.length * 7.2 + 16}
-                height="22"
-                rx="4"
-                fill={isActive ? '#C49A45' : '#101F38'}
-                fillOpacity={isActive ? 1 : 0.92}
-                stroke="#C49A45"
-                strokeOpacity={isActive ? 1 : 0.45}
-                strokeWidth="1"
-              />
-              <text
-                x={isDakar ? -20 : 19}
-                y={isDakar ? -15 : 4}
-                fill={isActive ? '#101F38' : '#FFFFFF'}
-                fontSize="11.5"
-                fontWeight="600"
-                fontFamily="Instrument Sans, sans-serif"
-              >
-                {city.name}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* Atlantic coast water label */}
-        <text
-          x="22"
-          y="398"
-          fill="#D7E2FF"
-          fillOpacity="0.45"
-          fontSize="11"
-          fontStyle="italic"
-          fontFamily="Instrument Sans, sans-serif"
-        >
-          Océan Atlantique · Axe Dakar → Toutes régions
-        </text>
-      </svg>
+        <p className="flex items-start gap-2 font-body text-xs text-light-on-primary-container leading-relaxed">
+          <MapPin className="w-3.5 h-3.5 text-brand-gold shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            Al Mouhid Transport intervient à Dakar et dans les autres régions du Sénégal, selon les
+            demandes. Cliquez sur un marqueur pour afficher les informations de la localité.
+          </span>
+        </p>
+      </div>
     </div>
   );
 }
