@@ -102,6 +102,87 @@ export function generateTrackingReference(): string {
   return `AMT-2026-${num}`;
 }
 
+export const MAX_QUOTE_VIDEO_BYTES = 12 * 1024 * 1024; // 12 Mo max (24 segments de 500 Ko)
+const VIDEO_CHUNK_RAW_BYTES = 500_000;
+const MAX_VIDEO_CHUNKS = 24;
+
+function uint8ToBase64(bytes: Uint8Array): string {
+  const blockSize = 0x8000;
+  const parts: string[] = [];
+  for (let i = 0; i < bytes.length; i += blockSize) {
+    const slice = bytes.subarray(i, Math.min(i + blockSize, bytes.length));
+    parts.push(String.fromCharCode(...slice));
+  }
+  return btoa(parts.join(''));
+}
+
+function base64ToUint8(base64: string): Uint8Array<ArrayBuffer> {
+  const binary = atob(base64);
+  const buffer = new ArrayBuffer(binary.length);
+  const bytes = new Uint8Array(buffer);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+function normalizeVideoMimeType(file: File): string {
+  const raw = (file.type || '').trim();
+  const baseMime = raw.split(';')[0].trim().toLowerCase();
+  if (/^video\/[a-zA-Z0-9.+-]+$/.test(baseMime) && baseMime.length <= 80) {
+    return baseMime;
+  }
+  const lowerName = file.name.toLowerCase();
+  if (lowerName.endsWith('.mp4') || lowerName.endsWith('.m4v')) return 'video/mp4';
+  if (lowerName.endsWith('.mov')) return 'video/quicktime';
+  if (lowerName.endsWith('.3gp')) return 'video/3gpp';
+  return 'video/webm';
+}
+
+async function uploadQuoteVideoChunks(
+  quoteId: string,
+  file: File,
+  onProgress?: (uploaded: number, total: number) => void
+): Promise<void> {
+  if (file.size <= 0) return;
+  if (file.size > MAX_QUOTE_VIDEO_BYTES) {
+    throw new Error(
+      'La vidéo dépasse la taille maximale autorisée (12 Mo). Enregistrez une vidéo plus courte.'
+    );
+  }
+
+  const buffer = await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+  const totalChunks = Math.ceil(bytes.length / VIDEO_CHUNK_RAW_BYTES);
+  if (totalChunks < 1 || totalChunks > MAX_VIDEO_CHUNKS) {
+    throw new Error(
+      'La vidéo est trop volumineuse pour être envoyée. Limitez la durée ou la taille à 12 Mo.'
+    );
+  }
+
+  const mimeType = normalizeVideoMimeType(file);
+
+  for (let index = 0; index < totalChunks; index += 1) {
+    const start = index * VIDEO_CHUNK_RAW_BYTES;
+    const end = Math.min(start + VIDEO_CHUNK_RAW_BYTES, bytes.length);
+    const chunkBase64 = uint8ToBase64(bytes.subarray(start, end));
+    const chunkId = `chunk_${String(index).padStart(3, '0')}`;
+
+    try {
+      await setDoc(doc(db, 'quotes', quoteId, 'videoChunks', chunkId), {
+        index,
+        totalChunks,
+        mimeType,
+        data: chunkBase64,
+        createdAt: serverTimestamp(),
+      });
+      onProgress?.(index + 1, totalChunks);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, `quotes/${quoteId}/videoChunks/${chunkId}`);
+    }
+  }
+}
+
 export interface CreateQuoteInput {
   clientName: string;
   countryCode: string;
@@ -114,6 +195,8 @@ export interface CreateQuoteInput {
   timeSlot: string;
   notes?: string;
   videoFileName?: string;
+  videoFile?: File | null;
+  onVideoProgress?: (uploaded: number, total: number) => void;
   coordinates?: string;
 }
 
@@ -136,6 +219,17 @@ export async function submitPublicQuote(input: CreateQuoteInput): Promise<QuoteR
     throw new Error('Veuillez saisir un numéro de téléphone valide.');
   }
 
+  if (input.videoFile && input.videoFile.size > MAX_QUOTE_VIDEO_BYTES) {
+    throw new Error(
+      'La vidéo dépasse la taille maximale autorisée (12 Mo). Enregistrez une vidéo plus courte.'
+    );
+  }
+
+  const resolvedVideoName = clampStr(
+    input.videoFileName || input.videoFile?.name || '',
+    180
+  );
+
   const payload = {
     reference,
     clientName: clampStr(input.clientName || 'Client particulier', 120),
@@ -148,9 +242,9 @@ export async function submitPublicQuote(input: CreateQuoteInput): Promise<QuoteR
     preferredDate: clampStr(input.preferredDate || new Date().toISOString().slice(0, 10), 40),
     timeSlot: clampStr(input.timeSlot || 'Flexible dans la journée', 60),
     notes: clampStr(input.notes || '', 1500),
-    videoFileName: clampStr(input.videoFileName || '', 180),
+    videoFileName: resolvedVideoName,
     coordinates: clampStr(input.coordinates || '', 64),
-    hasPhoto: Boolean(input.videoFileName && input.videoFileName.trim().length > 0),
+    hasPhoto: Boolean(resolvedVideoName.length > 0 || input.videoFile),
     status: 'À contacter' as QuoteStatus,
     trackingRef: '',
     createdAt: serverTimestamp(),
@@ -161,6 +255,10 @@ export async function submitPublicQuote(input: CreateQuoteInput): Promise<QuoteR
     await setDoc(doc(db, 'quotes', reference), payload);
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, `quotes/${reference}`);
+  }
+
+  if (input.videoFile) {
+    await uploadQuoteVideoChunks(reference, input.videoFile, input.onVideoProgress);
   }
 
   const createdQuote: QuoteRequest = {
@@ -311,6 +409,52 @@ export async function fetchAdminQuoteById(quoteId: string): Promise<QuoteRequest
     };
   } catch (error) {
     handleFirestoreError(error, OperationType.GET, `quotes/${quoteId}`);
+  }
+}
+
+export interface QuoteVideoMedia {
+  blobUrl: string;
+  mimeType: string;
+  sizeBytes: number;
+}
+
+export async function fetchAdminQuoteVideo(quoteId: string): Promise<QuoteVideoMedia | null> {
+  try {
+    const q = query(
+      collection(db, 'quotes', quoteId, 'videoChunks'),
+      orderBy('index', 'asc'),
+      limit(MAX_VIDEO_CHUNKS)
+    );
+    const snap = await getDocs(q);
+    if (snap.empty) return null;
+
+    const parts: Uint8Array<ArrayBuffer>[] = [];
+    let mimeType = 'video/webm';
+    let sizeBytes = 0;
+
+    snap.docs.forEach((docSnap) => {
+      const d = docSnap.data();
+      if (typeof d.mimeType === 'string' && d.mimeType.startsWith('video/')) {
+        mimeType = d.mimeType;
+      }
+      if (typeof d.data === 'string' && d.data.length > 0) {
+        const bytes = base64ToUint8(d.data);
+        sizeBytes += bytes.byteLength;
+        parts.push(bytes);
+      }
+    });
+
+    if (parts.length === 0) return null;
+
+    const blob = new Blob(parts, { type: mimeType });
+    const blobUrl = URL.createObjectURL(blob);
+    return {
+      blobUrl,
+      mimeType,
+      sizeBytes,
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, `quotes/${quoteId}/videoChunks`);
   }
 }
 

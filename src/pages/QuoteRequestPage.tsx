@@ -39,6 +39,8 @@ export function QuoteRequestPage({
 
   const [optionalOpen, setOptionalOpen] = useState(false);
   const [videoFileName, setVideoFileName] = useState('');
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<string | null>(null);
   const [coordinates, setCoordinates] = useState('');
   const [locationStatus, setLocationStatus] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -87,6 +89,7 @@ export function QuoteRequestPage({
     e.preventDefault();
     setErrorMsg(null);
     setSubmitting(true);
+    setUploadProgress(videoFile ? 'Envoi de la demande…' : null);
     try {
       const created = await submitPublicQuote({
         clientName: 'Client particulier',
@@ -100,6 +103,10 @@ export function QuoteRequestPage({
         timeSlot,
         notes,
         videoFileName,
+        videoFile,
+        onVideoProgress: (uploaded, total) => {
+          setUploadProgress(`Envoi de la vidéo (${uploaded}/${total})…`);
+        },
         coordinates,
       });
       onQuoteSubmitted(created);
@@ -112,6 +119,7 @@ export function QuoteRequestPage({
       );
     } finally {
       setSubmitting(false);
+      setUploadProgress(null);
     }
   };
 
@@ -421,40 +429,47 @@ export function QuoteRequestPage({
                     />
                   </button>
 
-                  {optionalOpen && (
-                    <div className="border-t border-light-outline-variant/60 bg-light-surface p-4 sm:p-5 flex flex-col gap-5">
-                      {/* Vidéo du chargement : caméra plein écran ou import */}
-                      <BaggageVideoRecorder
-                        videoFileName={videoFileName}
-                        onVideoChange={(video) => setVideoFileName(video ? video.fileName : '')}
-                      />
+                  <div
+                    className={
+                      optionalOpen
+                        ? 'border-t border-light-outline-variant/60 bg-light-surface p-4 sm:p-5 flex flex-col gap-5'
+                        : 'hidden'
+                    }
+                  >
+                    {/* Vidéo du chargement : caméra plein écran ou import */}
+                    <BaggageVideoRecorder
+                      videoFileName={videoFileName}
+                      onVideoChange={(video) => {
+                        setVideoFileName(video ? video.fileName : '');
+                        setVideoFile(video ? video.file : null);
+                      }}
+                    />
 
-                      {/* Partager ma position */}
-                      <div className="flex flex-col gap-2 pt-4 border-t border-light-outline-variant/50">
-                        <span className="font-label text-sm font-semibold text-light-on-surface">
-                          Position GPS
-                        </span>
-                        <div className="flex flex-wrap items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={shareGeolocation}
-                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-sm font-semibold hover:bg-light-surface-container-low w-fit cursor-pointer"
-                          >
-                            <LocateFixed
-                              className="w-4 h-4 text-light-secondary"
-                              aria-hidden="true"
-                            />
-                            <span>Partager ma position</span>
-                          </button>
-                          {locationStatus && (
-                            <span className="font-body text-xs sm:text-sm text-light-on-surface-variant">
-                              {locationStatus}
-                            </span>
-                          )}
-                        </div>
+                    {/* Partager ma position */}
+                    <div className="flex flex-col gap-2 pt-4 border-t border-light-outline-variant/50">
+                      <span className="font-label text-sm font-semibold text-light-on-surface">
+                        Position GPS
+                      </span>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={shareGeolocation}
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-sm font-semibold hover:bg-light-surface-container-low w-fit cursor-pointer"
+                        >
+                          <LocateFixed
+                            className="w-4 h-4 text-light-secondary"
+                            aria-hidden="true"
+                          />
+                          <span>Partager ma position</span>
+                        </button>
+                        {locationStatus && (
+                          <span className="font-body text-xs sm:text-sm text-light-on-surface-variant">
+                            {locationStatus}
+                          </span>
+                        )}
                       </div>
                     </div>
-                  )}
+                  </div>
                 </div>
 
                 {errorMsg && (
@@ -474,7 +489,9 @@ export function QuoteRequestPage({
                     className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded bg-light-primary text-light-on-primary font-label text-[15px] font-semibold transition-colors hover:bg-light-primary-container disabled:opacity-60 whitespace-nowrap cursor-pointer"
                   >
                     <span>
-                      {submitting ? 'Envoi en cours…' : 'Envoyer ma demande'}
+                      {submitting
+                        ? uploadProgress || 'Envoi en cours…'
+                        : 'Envoyer ma demande'}
                     </span>
                   </button>
                 </div>

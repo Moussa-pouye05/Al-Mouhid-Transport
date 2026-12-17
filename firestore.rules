@@ -15,6 +15,10 @@ service cloud.firestore {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function isValidChunkId(id) {
+      return id is string && id.size() == 9 && id.matches('^chunk_[0-9]{3}$');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -89,6 +93,26 @@ service cloud.firestore {
         data.createdAt == existing().createdAt &&
         data.updatedAt == request.time &&
         data.reference == existing().reference;
+    }
+
+    function isValidVideoChunkCreate(data) {
+      return data.keys().hasAll(['index', 'totalChunks', 'mimeType', 'data', 'createdAt']) &&
+        data.keys().hasOnly(['index', 'totalChunks', 'mimeType', 'data', 'createdAt']) &&
+        data.index is int && data.index >= 0 && data.index <= 23 &&
+        data.totalChunks is int && data.totalChunks >= 1 && data.totalChunks <= 24 &&
+        data.index < data.totalChunks &&
+        data.mimeType is string && data.mimeType.size() >= 6 && data.mimeType.size() <= 80 &&
+        data.mimeType.matches('^video/[a-zA-Z0-9.+\\-; =]+$') &&
+        data.data is string && data.data.size() >= 1 && data.data.size() <= 720000 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    function isQuoteAcceptingVideo(quoteId) {
+      let parentQuote = get(/databases/$(database)/documents/quotes/$(quoteId)).data;
+      return parentQuote.hasPhoto == true &&
+        parentQuote.status == 'À contacter' &&
+        request.time < parentQuote.createdAt + duration.value(15, 'm');
     }
 
     function isValidStepTimes(stepTimes) {
@@ -177,6 +201,18 @@ service cloud.firestore {
         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'trackingRef', 'vehicleCategory', 'updatedAt'])
       );
       allow delete: if isValidId(quoteId) && isAdmin();
+
+      // /quotes/{quoteId}/videoChunks/{chunkId}
+      match /videoChunks/{chunkId} {
+        allow get: if isValidId(quoteId) && isValidChunkId(chunkId) && isAdmin();
+        allow list: if isAdmin();
+        allow create: if isValidId(quoteId) && isValidChunkId(chunkId) &&
+          isValidVideoChunkCreate(incoming()) &&
+          exists(/databases/$(database)/documents/quotes/$(quoteId)) &&
+          isQuoteAcceptingVideo(quoteId);
+        allow update: if false;
+        allow delete: if isValidId(quoteId) && isValidChunkId(chunkId) && isAdmin();
+      }
     }
 
     // /transports/{trackingRef} — Public tracking lookup (no PII), admin management

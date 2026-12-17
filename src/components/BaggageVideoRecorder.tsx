@@ -10,8 +10,10 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { MAX_QUOTE_VIDEO_BYTES } from '../services/transportService';
 
-const MAX_DURATION_SECONDS = 60;
+const MAX_DURATION_SECONDS = 180;
+const RECORDING_SAFE_BYTE_LIMIT = MAX_QUOTE_VIDEO_BYTES - 350_000;
 
 export interface RecordedBaggageVideo {
   fileName: string;
@@ -73,6 +75,7 @@ export function BaggageVideoRecorder({
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+  const recordedBytesRef = useRef<number>(0);
   const timerRef = useRef<number | null>(null);
   const elapsedRef = useRef<number>(0);
   const previewUrlRef = useRef<string | null>(null);
@@ -166,8 +169,8 @@ export function BaggageVideoRecorder({
           stream = await navigator.mediaDevices.getUserMedia({
             video: {
               facingMode: { ideal: targetFacing },
-              width: { ideal: 1280 },
-              height: { ideal: 720 },
+              width: { ideal: 640 },
+              height: { ideal: 480 },
             },
             audio: true,
           });
@@ -175,8 +178,8 @@ export function BaggageVideoRecorder({
           stream = await navigator.mediaDevices.getUserMedia({
             video: {
               facingMode: { ideal: targetFacing },
-              width: { ideal: 1280 },
-              height: { ideal: 720 },
+              width: { ideal: 640 },
+              height: { ideal: 480 },
             },
             audio: false,
           });
@@ -218,6 +221,7 @@ export function BaggageVideoRecorder({
 
     setCameraError(null);
     chunksRef.current = [];
+    recordedBytesRef.current = 0;
     elapsedRef.current = 0;
     setElapsedSec(0);
 
@@ -225,15 +229,35 @@ export function BaggageVideoRecorder({
     let recorder: MediaRecorder;
     try {
       recorder = mimeType
-        ? new MediaRecorder(stream, { mimeType })
-        : new MediaRecorder(stream);
+        ? new MediaRecorder(stream, {
+            mimeType,
+            videoBitsPerSecond: 380_000,
+            audioBitsPerSecond: 40_000,
+          })
+        : new MediaRecorder(stream, {
+            videoBitsPerSecond: 380_000,
+            audioBitsPerSecond: 40_000,
+          });
     } catch {
-      recorder = new MediaRecorder(stream);
+      try {
+        recorder = mimeType
+          ? new MediaRecorder(stream, { mimeType })
+          : new MediaRecorder(stream);
+      } catch {
+        recorder = new MediaRecorder(stream);
+      }
     }
 
     recorder.ondataavailable = (event) => {
       if (event.data && event.data.size > 0) {
         chunksRef.current.push(event.data);
+        recordedBytesRef.current += event.data.size;
+        if (
+          recordedBytesRef.current >= RECORDING_SAFE_BYTE_LIMIT &&
+          recorder.state === 'recording'
+        ) {
+          stopRecording();
+        }
       }
     };
 
@@ -245,6 +269,14 @@ export function BaggageVideoRecorder({
 
       if (blob.size === 0) {
         setCameraError('Vidéo vide. Veuillez réessayer.');
+        setMode('idle');
+        return;
+      }
+
+      if (blob.size > MAX_QUOTE_VIDEO_BYTES) {
+        setCameraError(
+          'La vidéo dépasse 12 Mo. Enregistrez une vidéo un peu plus courte.'
+        );
         setMode('idle');
         return;
       }
@@ -319,6 +351,14 @@ export function BaggageVideoRecorder({
 
   const handleFilePicked = (file: File | undefined, source: 'camera' | 'file') => {
     if (!file) return;
+    if (file.size > MAX_QUOTE_VIDEO_BYTES) {
+      setCameraError(
+        `Cette vidéo (${formatSize(file.size)}) dépasse la limite de 12 Mo. Filmez une courte vidéo ou choisissez un fichier plus léger.`
+      );
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      if (nativeCameraInputRef.current) nativeCameraInputRef.current.value = '';
+      return;
+    }
     setCameraError(null);
     stopTimer();
     stopStream();
@@ -355,7 +395,7 @@ export function BaggageVideoRecorder({
         <span className="font-label text-sm font-semibold text-light-on-surface">
           Vidéo des bagages
         </span>
-        <span className="font-label text-xs text-light-on-surface-variant">Max {MAX_DURATION_SECONDS} s</span>
+        <span className="font-label text-xs text-light-on-surface-variant">Max 3 min</span>
       </div>
 
       {/* Inputs cachés pour import de fichier ou caméra native mobile */}
@@ -518,7 +558,10 @@ export function BaggageVideoRecorder({
                 {recordedVideo.fileName}
               </span>
               <span className="font-label text-xs text-light-on-surface-variant tabular-nums shrink-0">
-                ({recordedVideo.durationSec ? `${recordedVideo.durationSec} s · ` : ''}
+                (
+                {recordedVideo.durationSec
+                  ? `${recordedVideo.durationSec >= 60 ? formatDuration(recordedVideo.durationSec) : `${recordedVideo.durationSec} s`} · `
+                  : ''}
                 {formatSize(recordedVideo.file.size)})
               </span>
             </div>

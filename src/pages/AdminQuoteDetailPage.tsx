@@ -3,7 +3,9 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Download,
   ExternalLink,
+  Loader2,
   MapPin,
   MessageCircle,
   Package,
@@ -17,8 +19,10 @@ import { FLEET_VEHICLES } from '../data/catalog';
 import {
   acceptQuoteAndCreateTransport,
   fetchAdminQuoteById,
+  fetchAdminQuoteVideo,
   formatFrenchDate,
   updateAdminQuoteStatus,
+  type QuoteVideoMedia,
 } from '../services/transportService';
 import type { QuoteRequest, QuoteStatus } from '../types/transport';
 
@@ -33,6 +37,9 @@ export function AdminQuoteDetailPage({ quoteId, onNavigate }: AdminQuoteDetailPa
   const [selectedVehicle, setSelectedVehicle] = useState('Fourgon utilitaire de 5 mètres');
   const [busy, setBusy] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [videoMedia, setVideoMedia] = useState<QuoteVideoMedia | null>(null);
+  const [videoLoading, setVideoLoading] = useState(false);
+  const [videoError, setVideoError] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -52,6 +59,45 @@ export function AdminQuoteDetailPage({ quoteId, onNavigate }: AdminQuoteDetailPa
       mounted = false;
     };
   }, [quoteId]);
+
+  useEffect(() => {
+    let active = true;
+    let currentBlobUrl: string | null = null;
+
+    setVideoMedia(null);
+    setVideoError(null);
+
+    if (!quote || (!quote.videoFileName && !quote.hasPhoto)) {
+      setVideoLoading(false);
+      return;
+    }
+
+    setVideoLoading(true);
+    fetchAdminQuoteVideo(quote.id)
+      .then((media) => {
+        if (!active) {
+          if (media?.blobUrl) URL.revokeObjectURL(media.blobUrl);
+          return;
+        }
+        currentBlobUrl = media?.blobUrl ?? null;
+        setVideoMedia(media);
+      })
+      .catch(() => {
+        if (active) {
+          setVideoError('Impossible de charger la vidéo pour le moment.');
+        }
+      })
+      .finally(() => {
+        if (active) setVideoLoading(false);
+      });
+
+    return () => {
+      active = false;
+      if (currentBlobUrl) {
+        URL.revokeObjectURL(currentBlobUrl);
+      }
+    };
+  }, [quote?.id, quote?.videoFileName, quote?.hasPhoto]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -248,6 +294,62 @@ export function AdminQuoteDetailPage({ quoteId, onNavigate }: AdminQuoteDetailPa
                   </div>
                 </div>
               </div>
+
+              {/* Lecteur vidéo intégré pour l'administrateur */}
+              {(quote.videoFileName || quote.hasPhoto) && (
+                <div className="rounded-lg overflow-hidden border border-brand-gold/50 bg-light-surface-container-low">
+                  {videoLoading ? (
+                    <div className="p-6 flex items-center justify-center gap-2.5 text-sm text-light-on-surface-variant">
+                      <Loader2 className="w-4 h-4 animate-spin text-light-secondary" aria-hidden="true" />
+                      <span className="font-label font-medium">
+                        Chargement de la vidéo du client…
+                      </span>
+                    </div>
+                  ) : videoError ? (
+                    <div className="p-4 text-sm text-light-error bg-light-error/5">
+                      {videoError}
+                    </div>
+                  ) : videoMedia ? (
+                    <>
+                      <div className="bg-black w-full">
+                        <video
+                          src={videoMedia.blobUrl}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full max-h-[420px] object-contain"
+                        />
+                      </div>
+                      <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 bg-light-surface border-t border-light-outline-variant/60">
+                        <div className="flex flex-col min-w-0">
+                          <span className="font-label text-sm font-semibold text-light-on-surface truncate">
+                            {quote.videoFileName || `video-${quote.reference}`}
+                          </span>
+                          <span className="font-body text-xs text-light-on-surface-variant tabular-nums">
+                            {videoMedia.sizeBytes >= 1024 * 1024
+                              ? `${(videoMedia.sizeBytes / (1024 * 1024)).toFixed(1).replace('.', ',')} Mo`
+                              : `${Math.max(1, Math.round(videoMedia.sizeBytes / 1024))} Ko`}
+                          </span>
+                        </div>
+                        <a
+                          href={videoMedia.blobUrl}
+                          download={quote.videoFileName || `video-${quote.reference}.webm`}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-brand-navy text-brand-white font-label text-xs font-semibold hover:bg-light-primary-container transition-colors shrink-0"
+                        >
+                          <Download className="w-3.5 h-3.5 text-brand-gold" aria-hidden="true" />
+                          <span>Télécharger la vidéo</span>
+                        </a>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-4 text-xs sm:text-sm text-light-on-surface-variant">
+                      Aucun fichier vidéo n&apos;est stocké pour cette ancienne demande (seul le nom
+                      du fichier avait été enregistré auparavant). Toutes les nouvelles vidéos
+                      filmées ou importées s&apos;afficheront et se liront directement ici.
+                    </div>
+                  )}
+                </div>
+              )}
 
               {quote.coordinates && (
                 <div className="p-3 rounded bg-light-surface-container-low border border-light-outline-variant/60 flex items-center gap-2 text-sm">

@@ -7,6 +7,7 @@
 4. **Admin Email Spoofing Guard**: Bootstrapped admin access checks both `request.auth.token.email == 'moussa.pouye.dev@gmail.com'` AND `request.auth.token.email_verified == true`, or existence in `/admins/$(request.auth.uid)`.
 5. **Path Hardening & Bounded Payloads**: Every single-document rule validates `isValidId(id)` (`^[a-zA-Z0-9_\-]+$`, max 128 chars) and enforces `.size()` limits on every string and array.
 6. **Immutable Creation Timestamps**: On update, `createdAt` must equal `existing().createdAt` and `updatedAt` must equal `request.time`.
+7. **Video Chunk Integrity & Privacy**: Public clients may create immutable video chunks in `/quotes/{quoteId}/videoChunks/{chunkId}` ONLY when the parent `/quotes/{quoteId}` exists, `chunkId` matches `^chunk_[0-9]{3}$`, `index` is `0..23`, `totalChunks` is `1..24`, `mimeType` matches `^video/...`, `data.size() <= 720000`, and `createdAt == request.time`. Reading, listing, and deleting video chunks is strictly restricted to `isAdmin()`. Updates to video chunks are always denied.
 
 ## 2. The "Dirty Dozen" Payloads (Expected: PERMISSION_DENIED)
 1. **Shadow Field Injection on Quote Create**: Adding `isAdmin: true` or `approvedPrice: 0` to `/quotes/DEV-2026-9001` -> rejected by `keys().hasOnly(...)`.
@@ -21,3 +22,5 @@
 10. **Public Enumeration of Transports**: Unauthenticated user calling `list` on `/transports` -> rejected by `allow list: if isAdmin()`.
 11. **Unverified Admin Email Spoof**: Signed-in user with `email: 'moussa.pouye.dev@gmail.com'` and `email_verified: false` reading `/quotes` -> rejected by `email_verified == true`.
 12. **Self-Assigned Admin Escalation**: Non-admin user writing `/admins/{theirUid}` -> rejected by `allow write: if isAdmin()`.
+13. **Orphaned or Oversized Video Chunk**: Public user uploading `/quotes/NONEXISTENT/videoChunks/chunk_000` or invalid MIME type / chunk > 720KB -> rejected by `exists(...)` and `isValidVideoChunkCreate(...)`.
+14. **Public Video Scraping**: Non-admin user reading `/quotes/{quoteId}/videoChunks/chunk_000` -> rejected by `isAdmin()`.

@@ -117,6 +117,38 @@
         "updatedAt"
       ]
     },
+    "QuoteVideoChunk": {
+      "title": "QuoteVideoChunk",
+      "description": "Segment binaire encodé en base64 d'une vidéo de bagages rattachée à une demande de devis (max 24 segments par devis, lecture réservée aux administrateurs).",
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "description": "Index ordonné du segment vidéo (0 à 23)."
+        },
+        "totalChunks": {
+          "type": "integer",
+          "description": "Nombre total de segments composant la vidéo (1 à 24)."
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^video/[a-zA-Z0-9.+\\-; =]+$",
+          "description": "Type MIME de la vidéo (ex. video/webm ou video/mp4)."
+        },
+        "data": {
+          "type": "string",
+          "maxLength": 720000,
+          "description": "Fragment vidéo encodé en base64 (<= 720 Ko par document)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        }
+      },
+      "required": ["index", "totalChunks", "mimeType", "data", "createdAt"]
+    },
     "TransportPublic": {
       "title": "TransportPublic",
       "description": "Fiche publique de suivi d'un transport (sans PII client) consultable via la référence unique.",
@@ -326,6 +358,10 @@
     "/quotes/{quoteId}": {
       "schema": { "$ref": "#/entities/QuoteRequest" },
       "description": "Demandes de devis soumises par les clients et traitées par l'administration."
+    },
+    "/quotes/{quoteId}/videoChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/QuoteVideoChunk" },
+      "description": "Segments vidéo du chargement rattachés à un devis (création publique liée au devis parent, lecture et suppression réservées aux administrateurs)."
     },
     "/transports/{trackingRef}": {
       "schema": { "$ref": "#/entities/TransportPublic" },
