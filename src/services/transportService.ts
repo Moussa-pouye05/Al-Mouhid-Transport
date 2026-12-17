@@ -417,7 +417,7 @@ export async function acceptQuoteAndCreateTransport(
 ): Promise<string> {
   const trackingRef = generateTrackingReference();
   const nowLabel = formatNowFrenchLabel();
-  const vehicle = clampStr(assignedVehicle || quote.vehicleCategory || 'Fourgon utilitaire de 7 mètres', 80);
+  const vehicle = clampStr(assignedVehicle || quote.vehicleCategory || 'Fourgon utilitaire de 5 mètres', 80);
   const fullPhone = clampStr(
     quote.phone.startsWith('+') ? quote.phone : `${quote.countryCode} ${quote.phone}`,
     32
@@ -520,7 +520,7 @@ export async function createManualDemoTransport(): Promise<AdminTransportRecord>
     date: '15 décembre 2026',
     timeSlot: '09h00 - 12h00',
     cargo: 'Marchandises',
-    vehicle: 'Fourgon utilitaire de 7 mètres',
+    vehicle: 'Fourgon utilitaire de 5 mètres',
     step: 1,
     status: 'Transport confirmé',
     stepTimes: {
@@ -554,7 +554,7 @@ export async function createManualDemoTransport(): Promise<AdminTransportRecord>
     date: '15 décembre 2026',
     timeSlot: '09h00 - 12h00',
     cargo: 'Marchandises',
-    vehicle: 'Fourgon utilitaire de 7 mètres',
+    vehicle: 'Fourgon utilitaire de 5 mètres',
     step: 1,
     status: 'Transport confirmé',
     stepTimes: { '1': nowLabel },

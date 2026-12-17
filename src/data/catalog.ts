@@ -44,25 +44,25 @@ export const FLEET_VEHICLES: VehicleCategory[] = [
     imageMode: 'contain',
   },
   {
-    id: 'van-7m',
-    name: 'Fourgon utilitaire de 7 mètres',
-    dimensionTag: '7 m · Déménagements & volumes moyens',
+    id: 'van-5m',
+    name: 'Fourgon utilitaire de 5 mètres',
+    dimensionTag: '5 m · Déménagements & volumes moyens',
     description:
       'Adapté aux déménagements à Dakar et vers les régions, au transport de meubles et aux marchandises encombrantes.',
     image: IMAGES.van7m,
     imageAlt:
-      'Fourgon utilitaire de 7 mètres AL MOUHID TRANSPORT pour déménagement et transport de meubles au Sénégal',
+      'Fourgon utilitaire de 5 mètres AL MOUHID TRANSPORT pour déménagement et transport de meubles au Sénégal',
     imageMode: 'cover',
   },
   {
-    id: 'truck-10m',
-    name: 'Camion de 10 mètres',
-    dimensionTag: '10 m · Logistique & gros volumes',
+    id: 'truck-6m',
+    name: 'Camion de 6 mètres',
+    dimensionTag: '6 m · Logistique & gros volumes',
     description:
       'Une solution adaptée au transport de marchandises volumineuses, aux déménagements complets et aux opérations logistiques au Sénégal.',
     image: IMAGES.truck10m,
     imageAlt:
-      'Camion de 10 mètres AL MOUHID TRANSPORT pour le transport de marchandises et matériel au Sénégal',
+      'Camion de 6 mètres AL MOUHID TRANSPORT pour le transport de marchandises et matériel au Sénégal',
     imageMode: 'contain',
   },
   {
@@ -135,7 +135,7 @@ export const SEO_FAQ_ITEMS: FaqEntry[] = [
   {
     question: 'Quels véhicules sont disponibles ?',
     answer:
-      'Notre flotte comprend quatre catégories adaptées à vos volumes : le fourgon utilitaire de 3 mètres, le fourgon utilitaire de 7 mètres, le camion de 10 mètres et le camion grand format.',
+      'Notre flotte comprend quatre catégories adaptées à vos volumes : le fourgon utilitaire de 3 mètres, le fourgon utilitaire de 5 mètres, le camion de 6 mètres et le camion grand format.',
   },
   {
     question: 'Al Mouhid Transport intervient-il en dehors de Dakar ?',
@@ -337,7 +337,7 @@ export const DEMO_QUOTES_SEED: QuoteRequest[] = [
     departure: 'Dakar (Parcelles Assainies)',
     destinations: ['Touba'],
     cargoType: 'Marchandises',
-    vehicleCategory: 'Fourgon utilitaire de 7 mètres',
+    vehicleCategory: 'Fourgon utilitaire de 5 mètres',
     preferredDate: '2026-12-14',
     timeSlot: 'Matin (08h - 12h)',
     notes: "Service d'emballage souhaité pour 12 cartons fragiles. Accès camion possible devant l'immeuble.",
@@ -357,7 +357,7 @@ export const DEMO_QUOTES_SEED: QuoteRequest[] = [
     departure: 'Rufisque',
     destinations: ['Thiès'],
     cargoType: 'Déménagement',
-    vehicleCategory: 'Fourgon utilitaire de 7 mètres',
+    vehicleCategory: 'Fourgon utilitaire de 5 mètres',
     preferredDate: '2026-12-15',
     timeSlot: 'Matin (08h - 12h)',
     notes: 'Appartement 3 pièces au 2e étage, emballage complet demandé.',
@@ -377,7 +377,7 @@ export const DEMO_QUOTES_SEED: QuoteRequest[] = [
     departure: 'Dakar (Port)',
     destinations: ['Kaolack'],
     cargoType: 'Matériel',
-    vehicleCategory: 'Camion de 10 mètres',
+    vehicleCategory: 'Camion de 6 mètres',
     preferredDate: '2026-12-16',
     timeSlot: 'Matin (08h - 12h)',
     notes: '6 palettes de matériel industriel. Tarif envoyé par WhatsApp.',
@@ -417,7 +417,7 @@ export const DEMO_QUOTES_SEED: QuoteRequest[] = [
     departure: 'Dakar (Plateau)',
     destinations: ['Ziguinchor'],
     cargoType: 'Marchandises',
-    vehicleCategory: 'Camion de 10 mètres',
+    vehicleCategory: 'Camion de 6 mètres',
     preferredDate: '2026-12-12',
     timeSlot: 'Matin (08h - 12h)',
     notes: 'Validé avec la cliente.',
@@ -441,7 +441,7 @@ export const DEMO_TRANSPORTS_SEED: AdminTransportRecord[] = [
     date: '10 décembre 2026',
     timeSlot: '08h00 - 12h00',
     cargo: 'Marchandises & palettes',
-    vehicle: 'Camion de 10 mètres',
+    vehicle: 'Camion de 6 mètres',
     step: 3,
     status: 'En cours de transport',
     stepTimes: {
@@ -462,7 +462,7 @@ export const DEMO_TRANSPORTS_SEED: AdminTransportRecord[] = [
     date: '12 décembre 2026',
     timeSlot: '07h30 - 10h00',
     cargo: 'Marchandises commerciales',
-    vehicle: 'Camion de 10 mètres',
+    vehicle: 'Camion de 6 mètres',
     step: 1,
     status: 'Transport confirmé',
     stepTimes: {
@@ -481,7 +481,7 @@ export const DEMO_TRANSPORTS_SEED: AdminTransportRecord[] = [
     date: '10 décembre 2026',
     timeSlot: '09h00 - 13h00',
     cargo: 'Matériel & équipements',
-    vehicle: 'Fourgon utilitaire de 7 mètres',
+    vehicle: 'Fourgon utilitaire de 5 mètres',
     step: 2,
     status: 'Chargement effectué',
     stepTimes: {
@@ -501,7 +501,7 @@ export const DEMO_TRANSPORTS_SEED: AdminTransportRecord[] = [
     date: '08 décembre 2026',
     timeSlot: '10h00 - 14h00',
     cargo: 'Colis & meubles',
-    vehicle: 'Fourgon utilitaire de 7 mètres',
+    vehicle: 'Fourgon utilitaire de 5 mètres',
     step: 4,
     status: 'Livraison effectuée',
     stepTimes: {

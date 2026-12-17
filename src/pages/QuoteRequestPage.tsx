@@ -9,8 +9,8 @@ import {
   PlusCircle,
   Trash2,
   Truck,
-  Video,
 } from 'lucide-react';
+import { BaggageVideoRecorder } from '../components/BaggageVideoRecorder';
 import { SenegalLocationAutocomplete } from '../components/SenegalLocationAutocomplete';
 import { BRAND_CONTACT, FLEET_VEHICLES } from '../data/catalog';
 import { submitPublicQuote } from '../services/transportService';
@@ -450,7 +450,7 @@ export function QuoteRequestPage({
                         aria-hidden="true"
                       />
                       <span className="font-title font-semibold text-base text-light-on-surface">
-                        Informations complémentaires (vidéo, partage position)
+                        Informations complémentaires (filmer vos bagages, partage position)
                       </span>
                     </div>
                     <ChevronDown
@@ -463,51 +463,11 @@ export function QuoteRequestPage({
 
                   {optionalOpen && (
                     <div className="border-t border-light-outline-variant/60 bg-light-surface p-6 flex flex-col gap-6">
-                      {/* Vidéo du chargement */}
-                      <div className="flex flex-col gap-1.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <label
-                            htmlFor="devis-video"
-                            className="font-label text-sm font-semibold text-light-on-surface"
-                          >
-                            Vidéo du chargement
-                          </label>
-                          <span className="font-label text-xs font-medium text-light-secondary">
-                            Facultatif
-                          </span>
-                        </div>
-                        <label
-                          htmlFor="devis-video"
-                          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded border border-dashed border-light-outline-variant bg-light-surface-container-low hover:border-brand-navy transition-colors cursor-pointer"
-                        >
-                          <div className="flex items-center gap-3">
-                            <Video className="w-5 h-5 text-brand-navy shrink-0" aria-hidden="true" />
-                            <div className="flex flex-col">
-                              <span className="font-label text-sm font-semibold text-light-on-surface">
-                                {videoFileName
-                                  ? `Vidéo sélectionnée : ${videoFileName}`
-                                  : 'Joindre une courte vidéo de vos biens'}
-                              </span>
-                              <span className="font-body text-sm text-light-on-surface-variant">
-                                Aide notre équipe à évaluer le volume et la nature du chargement.
-                              </span>
-                            </div>
-                          </div>
-                          <span className="font-label text-sm font-semibold px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface shrink-0">
-                            Choisir un fichier
-                          </span>
-                        </label>
-                        <input
-                          id="devis-video"
-                          type="file"
-                          accept="video/*"
-                          className="sr-only"
-                          onChange={(e) => {
-                            const file = e.target.files?.[0];
-                            setVideoFileName(file ? file.name : '');
-                          }}
-                        />
-                      </div>
+                      {/* Vidéo du chargement : enregistrement direct sur le site ou import */}
+                      <BaggageVideoRecorder
+                        videoFileName={videoFileName}
+                        onVideoChange={(video) => setVideoFileName(video ? video.fileName : '')}
+                      />
 
                       {/* Partager ma position */}
                       <div className="flex flex-col gap-2">

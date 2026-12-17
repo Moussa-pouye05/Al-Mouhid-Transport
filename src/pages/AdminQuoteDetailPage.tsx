@@ -30,7 +30,7 @@ interface AdminQuoteDetailPageProps {
 export function AdminQuoteDetailPage({ quoteId, onNavigate }: AdminQuoteDetailPageProps) {
   const [quote, setQuote] = useState<QuoteRequest | null>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedVehicle, setSelectedVehicle] = useState('Fourgon utilitaire de 7 mètres');
+  const [selectedVehicle, setSelectedVehicle] = useState('Fourgon utilitaire de 5 mètres');
   const [busy, setBusy] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
