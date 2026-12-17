@@ -56,6 +56,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -120,6 +121,7 @@
   border-radius: 9999px;
   background-color: rgba(196, 154, 69, 0.32);
   border: 1.5px solid rgba(196, 154, 69, 0.85);
+  animation: amt-hub-pulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .amt-marker-hub-dot {
@@ -139,13 +141,56 @@
   background-color: #101F38;
   border: 2.5px solid #C49A45;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(16, 31, 56, 0.38);
-  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .amt-marker-city--selected {
   transform: scale(1.3);
   background-color: #C49A45;
   border-color: #101F38;
+}
+
+/* Apparition progressive décalée des marqueurs à l'entrée de la carte dans l'écran */
+.amt-map-markers-pending .amt-marker-stagger {
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.amt-map-markers-visible .amt-marker-stagger {
+  animation: amt-marker-pop 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--amt-delay, 0ms) both;
+}
+
+@keyframes amt-marker-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes amt-hub-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.36);
+    opacity: 0.18;
+  }
+}
+
+@keyframes amt-popup-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .amt-leaflet-tooltip {
@@ -174,6 +219,7 @@
   border: 1.5px solid rgba(196, 154, 69, 0.75);
   box-shadow: 0 10px 25px rgba(16, 31, 56, 0.22);
   padding: 0;
+  animation: amt-popup-fade 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .amt-leaflet-popup .leaflet-popup-content {

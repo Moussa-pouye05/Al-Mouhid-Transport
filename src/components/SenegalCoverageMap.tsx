@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { LocateFixed, MapPin, RotateCcw } from 'lucide-react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { SENEGAL_MAP_LOCALITIES, type SenegalLocality } from '../data/catalog';
+import { DEFAULT_VIEWPORT, PREMIUM_EASE, useIsCompactMotion } from './MotionPrimitives';
 
 interface SenegalCoverageMapProps {
   selectedCity?: string | null;
@@ -27,11 +29,19 @@ const SENEGAL_MAX_BOUNDS: L.LatLngBoundsExpression = [
   [18.8, -9.0],
 ];
 
-function createMarkerIcon(locality: SenegalLocality, isSelected: boolean): L.DivIcon {
+function createMarkerIcon(
+  locality: SenegalLocality,
+  isSelected: boolean,
+  index: number,
+  withIntroStagger: boolean
+): L.DivIcon {
+  const staggerClass = withIntroStagger ? ' amt-marker-stagger' : '';
+  const delayStyle = withIntroStagger ? ` style="--amt-delay:${Math.min(index * 45, 720)}ms"` : '';
+
   if (locality.isHub) {
     return L.divIcon({
       className: 'amt-marker-wrapper',
-      html: '<div class="amt-marker-hub"><span class="amt-marker-hub-ring"></span><span class="amt-marker-hub-dot"></span></div>',
+      html: `<div class="amt-marker-hub${staggerClass}"${delayStyle}><span class="amt-marker-hub-ring"></span><span class="amt-marker-hub-dot"></span></div>`,
       iconSize: [24, 24],
       iconAnchor: [12, 12],
       popupAnchor: [0, -14],
@@ -41,7 +51,7 @@ function createMarkerIcon(locality: SenegalLocality, isSelected: boolean): L.Div
   const selectedClass = isSelected ? ' amt-marker-city--selected' : '';
   return L.divIcon({
     className: 'amt-marker-wrapper',
-    html: `<div class="amt-marker-city${selectedClass}"></div>`,
+    html: `<div class="amt-marker-city${selectedClass}${staggerClass}"${delayStyle}></div>`,
     iconSize: [14, 14],
     iconAnchor: [7, 7],
     popupAnchor: [0, -10],
@@ -87,6 +97,7 @@ export function SenegalCoverageMap({
   selectedCity,
   onSelectCity,
 }: SenegalCoverageMapProps) {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markersRef = useRef<Map<string, L.Marker>>(new Map());
@@ -94,6 +105,11 @@ export function SenegalCoverageMap({
   const selectedCityRef = useRef(selectedCity);
   const hasMountedSelectionRef = useRef(false);
   const skipNextFlyToRef = useRef(false);
+  const hasFinishedIntroRef = useRef(false);
+
+  const prefersReduced = useReducedMotion();
+  const isCompact = useIsCompactMotion();
+  const isMapInView = useInView(wrapperRef, { once: true, amount: 0.15 });
 
   const [activeLocalityName, setActiveLocalityName] = useState<string>(selectedCity || 'Dakar');
   const [tileErrorCount, setTileErrorCount] = useState<number>(0);
@@ -105,6 +121,14 @@ export function SenegalCoverageMap({
   useEffect(() => {
     selectedCityRef.current = selectedCity;
   }, [selectedCity]);
+
+  useEffect(() => {
+    if (!isMapInView || prefersReduced) return;
+    const timer = window.setTimeout(() => {
+      hasFinishedIntroRef.current = true;
+    }, 1250);
+    return () => window.clearTimeout(timer);
+  }, [isMapInView, prefersReduced]);
 
   // Initialisation de la carte Leaflet + OpenStreetMap
   useEffect(() => {
@@ -141,10 +165,11 @@ export function SenegalCoverageMap({
     map.fitBounds(SENEGAL_BOUNDS, { padding: [24, 24] });
 
     const markersMap = new Map<string, L.Marker>();
+    const initialReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    for (const locality of SENEGAL_MAP_LOCALITIES) {
+    SENEGAL_MAP_LOCALITIES.forEach((locality, idx) => {
       const marker = L.marker([locality.lat, locality.lng], {
-        icon: createMarkerIcon(locality, locality.name === 'Dakar'),
+        icon: createMarkerIcon(locality, locality.name === 'Dakar', idx, !initialReduced),
         title: `${locality.name} — ${locality.region}`,
         zIndexOffset: locality.isHub ? 600 : locality.isDakarMetro ? 250 : 100,
       });
@@ -180,7 +205,7 @@ export function SenegalCoverageMap({
 
       marker.addTo(map);
       markersMap.set(locality.name, marker);
-    }
+    });
 
     mapInstanceRef.current = map;
     markersRef.current = markersMap;
@@ -213,19 +238,21 @@ export function SenegalCoverageMap({
     const map = mapInstanceRef.current;
     if (!map) return;
 
-    // Mise à jour visuelle des icônes sélectionnées
-    for (const locality of SENEGAL_MAP_LOCALITIES) {
-      const marker = markersRef.current.get(locality.name);
-      if (marker) {
-        marker.setIcon(createMarkerIcon(locality, locality.name === targetName));
-      }
-    }
-
-    // Au premier chargement, conserver le cadrage global sur tout le Sénégal
+    // Au premier chargement, conserver le cadrage global sur tout le Sénégal et les marqueurs initiaux
     if (!hasMountedSelectionRef.current) {
       hasMountedSelectionRef.current = true;
       return;
     }
+
+    hasFinishedIntroRef.current = true;
+
+    // Mise à jour visuelle des icônes sélectionnées sans rejouer l'animation d'entrée
+    SENEGAL_MAP_LOCALITIES.forEach((locality, idx) => {
+      const marker = markersRef.current.get(locality.name);
+      if (marker) {
+        marker.setIcon(createMarkerIcon(locality, locality.name === targetName, idx, false));
+      }
+    });
 
     if (skipNextFlyToRef.current) {
       skipNextFlyToRef.current = false;
@@ -238,16 +265,17 @@ export function SenegalCoverageMap({
 
     const targetZoom = locality.isDakarMetro ? Math.max(map.getZoom(), 11) : Math.max(map.getZoom(), 8);
     map.flyTo([locality.lat, locality.lng], targetZoom, {
-      duration: 0.65,
+      duration: prefersReduced ? 0 : 0.65,
+      animate: !prefersReduced,
     });
     marker.openPopup();
-  }, [selectedCity]);
+  }, [selectedCity, prefersReduced]);
 
   const handleResetSenegalView = () => {
     const map = mapInstanceRef.current;
     if (!map) return;
     map.closePopup();
-    map.fitBounds(SENEGAL_BOUNDS, { padding: [24, 24], animate: true });
+    map.fitBounds(SENEGAL_BOUNDS, { padding: [24, 24], animate: !prefersReduced });
   };
 
   const handleFocusGrandDakar = () => {
@@ -256,7 +284,7 @@ export function SenegalCoverageMap({
     if (selectedCityRef.current !== 'Dakar') {
       skipNextFlyToRef.current = true;
     }
-    map.fitBounds(GRAND_DAKAR_BOUNDS, { padding: [28, 28], animate: true });
+    map.fitBounds(GRAND_DAKAR_BOUNDS, { padding: [28, 28], animate: !prefersReduced });
     setActiveLocalityName('Dakar');
     onSelectCity?.('Dakar');
     markersRef.current.get('Dakar')?.openPopup();
@@ -265,17 +293,41 @@ export function SenegalCoverageMap({
   const activeMeta =
     SENEGAL_MAP_LOCALITIES.find((c) => c.name === activeLocalityName) || SENEGAL_MAP_LOCALITIES[0];
 
+  const markersStateClass = prefersReduced
+    ? ''
+    : isMapInView
+      ? 'amt-map-markers-visible'
+      : 'amt-map-markers-pending';
+
   return (
-    <div className="rounded-lg overflow-hidden bg-brand-navy border border-brand-navy/25 shadow-md">
+    <motion.div
+      ref={wrapperRef}
+      initial={prefersReduced ? false : { opacity: 0, y: isCompact ? 10 : 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={DEFAULT_VIEWPORT}
+      transition={{ duration: isCompact ? 0.45 : 0.6, ease: PREMIUM_EASE }}
+      className="rounded-lg overflow-hidden bg-brand-navy border border-brand-navy/25 shadow-md"
+    >
       {/* En-tête de la carte */}
       <div className="px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-brand-gold/25">
         <div className="flex flex-col">
           <span className="font-label text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
             Carte réelle · OpenStreetMap
           </span>
-          <span className="font-headline text-base sm:text-lg text-brand-white leading-snug">
-            Sénégal — {activeMeta.name}
-          </span>
+          <div className="min-h-[1.6rem] flex items-center overflow-hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={activeMeta.name}
+                initial={prefersReduced ? false : { opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -5 }}
+                transition={{ duration: prefersReduced ? 0.01 : 0.22, ease: PREMIUM_EASE }}
+                className="font-headline text-base sm:text-lg text-brand-white leading-snug"
+              >
+                Sénégal — {activeMeta.name}
+              </motion.span>
+            </AnimatePresence>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -299,7 +351,7 @@ export function SenegalCoverageMap({
       </div>
 
       {/* Conteneur Leaflet (z-0 isolate empêche les calques Leaflet de passer au-dessus du header sticky) */}
-      <div className="relative z-0 isolate w-full h-[380px] sm:h-[440px] lg:h-[480px]">
+      <div className={`relative z-0 isolate w-full h-[380px] sm:h-[440px] lg:h-[480px] ${markersStateClass}`}>
         <div
           ref={mapContainerRef}
           className="amt-leaflet-map w-full h-full"
@@ -344,6 +396,6 @@ export function SenegalCoverageMap({
           </span>
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 }

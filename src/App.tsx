@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { PublicFooter } from './components/PublicFooter';
 import { PublicHeader } from './components/PublicHeader';
@@ -143,37 +144,39 @@ export default function App() {
 
   // Public routes share PublicHeader & PublicFooter
   return (
-    <div className="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
-      <SeoHead route={route} />
-      <PublicHeader
-        currentPage={route.page}
-        onNavigate={navigate}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
+        <SeoHead route={route} />
+        <PublicHeader
+          currentPage={route.page}
+          onNavigate={navigate}
+        />
 
-      <main className="flex-1 flex flex-col">
-        {route.page === 'accueil' && (
-          <HomePage onNavigate={navigate} />
-        )}
-        {route.page === 'devis' && (
-          <QuoteRequestPage
-            preselectedVehicle={route.preselectedVehicle}
-            onNavigate={navigate}
-            onQuoteSubmitted={(q) => setLastQuote(q)}
-          />
-        )}
-        {route.page === 'devis-confirmation' && (
-          <QuoteConfirmationPage quote={lastQuote} onNavigate={navigate} />
-        )}
-        {route.page === 'suivi' && (
-          <TrackingPage initialReference={route.reference} onNavigate={navigate} />
-        )}
-        {route.page === 'not-found' && (
-          <NotFoundPage onNavigate={navigate} />
-        )}
-      </main>
+        <main className="flex-1 flex flex-col">
+          {route.page === 'accueil' && (
+            <HomePage onNavigate={navigate} />
+          )}
+          {route.page === 'devis' && (
+            <QuoteRequestPage
+              preselectedVehicle={route.preselectedVehicle}
+              onNavigate={navigate}
+              onQuoteSubmitted={(q) => setLastQuote(q)}
+            />
+          )}
+          {route.page === 'devis-confirmation' && (
+            <QuoteConfirmationPage quote={lastQuote} onNavigate={navigate} />
+          )}
+          {route.page === 'suivi' && (
+            <TrackingPage initialReference={route.reference} onNavigate={navigate} />
+          )}
+          {route.page === 'not-found' && (
+            <NotFoundPage onNavigate={navigate} />
+          )}
+        </main>
 
-      <PublicFooter onNavigate={navigate} />
-      <FloatingWhatsAppButton />
-    </div>
+        <PublicFooter onNavigate={navigate} />
+        <FloatingWhatsAppButton />
+      </div>
+    </MotionConfig>
   );
 }
