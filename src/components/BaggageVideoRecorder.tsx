@@ -8,7 +8,6 @@ import {
   Square,
   Trash2,
   Upload,
-  Video,
   X,
 } from 'lucide-react';
 
@@ -119,12 +118,25 @@ export function BaggageVideoRecorder({
     };
   }, [stopTimer, stopStream, revokePreview]);
 
-  // Attache le flux caméra dès que le lecteur live est monté
+  // Empêche le défilement de la page lorsque la caméra plein écran est ouverte
+  useEffect(() => {
+    const isCameraOpen = mode === 'camera' || mode === 'recording';
+    if (!isCameraOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mode]);
+
+  // Attache le flux caméra dès que le lecteur plein écran est monté
   useEffect(() => {
     if ((mode === 'camera' || mode === 'recording') && liveVideoRef.current && streamRef.current) {
       liveVideoRef.current.srcObject = streamRef.current;
       liveVideoRef.current.play().catch(() => {
-        // Auto-play déjà géré par muted + playsInline
+        // Auto-play géré par muted + playsInline
       });
     }
   }, [mode]);
@@ -139,7 +151,7 @@ export function BaggageVideoRecorder({
         typeof MediaRecorder === 'undefined'
       ) {
         setCameraError(
-          "La caméra intégrée n'est pas prise en charge par ce navigateur. Utilisez le bouton « Caméra de l'appareil » ou importez une vidéo."
+          "Caméra intégrée indisponible sur ce navigateur. Utilisez la caméra de l'appareil."
         );
         return;
       }
@@ -160,7 +172,6 @@ export function BaggageVideoRecorder({
             audio: true,
           });
         } catch {
-          // Fallback sans micro si l'audio est indisponible ou refusé
           stream = await navigator.mediaDevices.getUserMedia({
             video: {
               facingMode: { ideal: targetFacing },
@@ -182,8 +193,8 @@ export function BaggageVideoRecorder({
           (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
         setCameraError(
           isDenied
-            ? "Accès à la caméra refusé. Autorisez la caméra dans votre navigateur ou utilisez la caméra de l'appareil ci-dessous."
-            : "Impossible d'accéder à la caméra sur cet appareil. Vous pouvez utiliser la caméra native ou importer une vidéo."
+            ? 'Accès caméra refusé. Autorisez la caméra ou ouvrez celle de votre appareil.'
+            : "Caméra inaccessible. Ouvrez la caméra de l'appareil ou importez une vidéo."
         );
         setMode(recordedVideo ? 'preview' : 'idle');
       } finally {
@@ -233,7 +244,7 @@ export function BaggageVideoRecorder({
       stopStream();
 
       if (blob.size === 0) {
-        setCameraError("L'enregistrement vidéo est vide. Veuillez réessayer.");
+        setCameraError('Vidéo vide. Veuillez réessayer.');
         setMode('idle');
         return;
       }
@@ -277,7 +288,7 @@ export function BaggageVideoRecorder({
     }, 1000);
   };
 
-  const handleCloseCamera = () => {
+  const handleCloseCamera = useCallback(() => {
     stopTimer();
     if (recorderRef.current && recorderRef.current.state !== 'inactive') {
       recorderRef.current.onstop = null;
@@ -289,7 +300,17 @@ export function BaggageVideoRecorder({
     }
     stopStream();
     setMode(recordedVideo ? 'preview' : 'idle');
-  };
+  }, [recordedVideo, stopStream, stopTimer]);
+
+  // Fermer avec Échap lorsqu'on n'est pas en cours d'enregistrement
+  useEffect(() => {
+    if (mode !== 'camera') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleCloseCamera();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mode, handleCloseCamera]);
 
   const handleSwitchCamera = () => {
     const nextFacing = facingMode === 'environment' ? 'user' : 'environment';
@@ -329,12 +350,12 @@ export function BaggageVideoRecorder({
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="font-label text-sm font-semibold text-light-on-surface">
-          Vidéo de vos bagages / chargement
+          Vidéo des bagages
         </span>
-        <span className="font-label text-xs font-medium text-light-secondary">Facultatif</span>
+        <span className="font-label text-xs text-light-on-surface-variant">Max {MAX_DURATION_SECONDS} s</span>
       </div>
 
       {/* Inputs cachés pour import de fichier ou caméra native mobile */}
@@ -355,57 +376,46 @@ export function BaggageVideoRecorder({
         onChange={(e) => handleFilePicked(e.target.files?.[0], 'camera')}
       />
 
-      {/* État initial : choix entre filmer directement sur le site ou importer une vidéo */}
+      {/* État initial compact */}
       {mode === 'idle' && (
-        <div className="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low p-4 sm:p-5 flex flex-col gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded bg-brand-navy text-brand-gold flex items-center justify-center shrink-0">
-              <Video className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="font-label text-sm font-semibold text-light-on-surface">
-                Filmez directement vos bagages ou joignez une courte vidéo
-              </span>
-              <span className="font-body text-sm text-light-on-surface-variant">
-                Montrez vos valises, meubles ou cartons en quelques secondes pour obtenir un devis
-                plus précis (jusqu&apos;à {MAX_DURATION_SECONDS} s).
-              </span>
-            </div>
-          </div>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
+          <button
+            type="button"
+            disabled={startingCamera}
+            onClick={() => void openCamera('environment')}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-brand-navy text-brand-white font-label text-sm font-semibold hover:bg-light-primary-container disabled:opacity-60 transition-colors cursor-pointer"
+          >
+            <Camera className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
+            <span>{startingCamera ? 'Ouverture…' : 'Filmer mes bagages'}</span>
+          </button>
 
-          <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
-            <button
-              type="button"
-              disabled={startingCamera}
-              onClick={() => void openCamera('environment')}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-brand-navy text-brand-white font-label text-sm font-semibold hover:bg-light-primary-container disabled:opacity-60 transition-colors cursor-pointer"
-            >
-              <Camera className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
-              <span>{startingCamera ? 'Ouverture de la caméra…' : 'Filmer mes bagages'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-sm font-semibold hover:bg-light-surface-container transition-colors cursor-pointer"
-            >
-              <Upload className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
-              <span>Importer une vidéo</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-sm font-semibold hover:bg-light-surface-container transition-colors cursor-pointer"
+          >
+            <Upload className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
+            <span>Importer une vidéo</span>
+          </button>
 
           {videoFileName && !recordedVideo && (
-            <p className="font-body text-xs text-light-secondary font-medium">
-              Vidéo jointe : {videoFileName}
-            </p>
+            <span className="self-center font-body text-xs text-light-secondary font-medium">
+              {videoFileName}
+            </span>
           )}
         </div>
       )}
 
-      {/* Mode caméra en direct / enregistrement intégré au site */}
+      {/* Caméra plein écran pour filmer confortablement sur mobile, tablette et ordinateur */}
       {(mode === 'camera' || mode === 'recording') && (
-        <div className="rounded-lg overflow-hidden border-2 border-brand-gold/70 bg-brand-navy shadow-md">
-          <div className="relative aspect-video bg-black overflow-hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Caméra d'enregistrement des bagages"
+          className="fixed inset-0 z-50 bg-black flex flex-col"
+        >
+          {/* Flux vidéo plein écran */}
+          <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-black">
             <video
               ref={liveVideoRef}
               autoPlay
@@ -414,32 +424,31 @@ export function BaggageVideoRecorder({
               className="w-full h-full object-cover"
             />
 
-            {/* Bandeau supérieur sur l'aperçu caméra */}
-            <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+            {/* Barre supérieure flottante */}
+            <div className="absolute top-0 inset-x-0 p-4 sm:p-5 bg-gradient-to-b from-black/70 via-black/30 to-transparent flex items-center justify-between gap-3">
               {mode === 'recording' ? (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-error text-brand-white font-label text-xs font-bold shadow">
-                  <span className="w-2 h-2 rounded-full bg-brand-white animate-pulse" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-error text-brand-white font-label text-sm font-bold shadow-lg">
+                  <span className="w-2.5 h-2.5 rounded-full bg-brand-white animate-pulse" />
                   <span className="tabular-nums">
-                    REC · {formatDuration(elapsedSec)} / {formatDuration(MAX_DURATION_SECONDS)}
+                    {formatDuration(elapsedSec)} / {formatDuration(MAX_DURATION_SECONDS)}
                   </span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-navy/80 border border-brand-gold/50 text-brand-white font-label text-xs font-semibold">
-                  <Camera className="w-3.5 h-3.5 text-brand-gold" aria-hidden="true" />
-                  <span>Caméra prête</span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/85 border border-brand-gold/60 text-brand-white font-label text-xs sm:text-sm font-semibold">
+                  <Camera className="w-4 h-4 text-brand-gold" aria-hidden="true" />
+                  <span>Filmer vos bagages</span>
                 </div>
               )}
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 {mode === 'camera' && (
                   <button
                     type="button"
                     onClick={handleSwitchCamera}
-                    aria-label="Changer de caméra (avant / arrière)"
-                    title="Changer de caméra"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-brand-navy/85 border border-brand-white/25 text-brand-white font-label text-xs font-semibold hover:border-brand-gold transition-colors cursor-pointer"
+                    aria-label="Changer de caméra"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-brand-navy/85 border border-brand-white/25 text-brand-white font-label text-xs sm:text-sm font-semibold hover:border-brand-gold transition-colors cursor-pointer"
                   >
-                    <RefreshCw className="w-3.5 h-3.5 text-brand-gold" aria-hidden="true" />
+                    <RefreshCw className="w-4 h-4 text-brand-gold" aria-hidden="true" />
                     <span className="hidden sm:inline">Inverser</span>
                   </button>
                 )}
@@ -447,51 +456,53 @@ export function BaggageVideoRecorder({
                   type="button"
                   onClick={handleCloseCamera}
                   aria-label="Fermer la caméra"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded bg-brand-navy/85 border border-brand-white/25 text-brand-white hover:border-brand-gold transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-navy/85 border border-brand-white/25 text-brand-white hover:border-brand-gold transition-colors cursor-pointer"
                 >
-                  <X className="w-4 h-4" aria-hidden="true" />
+                  <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Contrôles d'enregistrement */}
-          <div className="px-4 py-3.5 bg-brand-navy flex flex-wrap items-center justify-between gap-3">
-            <p className="font-body text-xs text-light-on-primary-container">
-              {mode === 'recording'
-                ? 'Filmez lentement l’ensemble de vos bagages ou meubles, puis cliquez sur Arrêter.'
-                : 'Cadrez vos bagages puis appuyez sur Démarrer pour filmer.'}
-            </p>
-
-            <div className="flex items-center gap-2.5">
-              {mode === 'camera' ? (
+          {/* Barre de contrôle inférieure ergonomique */}
+          <div className="shrink-0 bg-brand-navy/95 border-t border-brand-gold/30 px-6 py-5 pb-7 sm:py-6 flex flex-col items-center gap-2.5">
+            {mode === 'camera' ? (
+              <>
                 <button
                   type="button"
                   onClick={startRecording}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-brand-gold text-on-brand-gold font-label text-sm font-bold hover:brightness-105 transition-all cursor-pointer"
+                  aria-label="Démarrer l'enregistrement vidéo"
+                  className="group inline-flex items-center justify-center w-16 h-16 rounded-full border-4 border-brand-white bg-transparent p-1.5 hover:border-brand-gold transition-colors cursor-pointer"
                 >
-                  <span className="w-3 h-3 rounded-full bg-light-error" aria-hidden="true" />
-                  <span>Démarrer l&apos;enregistrement</span>
+                  <span className="w-full h-full rounded-full bg-light-error group-hover:scale-95 transition-transform" />
                 </button>
-              ) : (
+                <span className="font-label text-xs font-semibold text-brand-white">
+                  Appuyez pour démarrer
+                </span>
+              </>
+            ) : (
+              <>
                 <button
                   type="button"
                   onClick={stopRecording}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-error text-brand-white font-label text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer"
+                  aria-label="Arrêter l'enregistrement vidéo"
+                  className="inline-flex items-center justify-center w-16 h-16 rounded-full border-4 border-brand-gold bg-light-error text-brand-white shadow-lg hover:opacity-95 transition-opacity cursor-pointer"
                 >
-                  <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                  <span>Arrêter la vidéo</span>
+                  <Square className="w-6 h-6 fill-current" aria-hidden="true" />
                 </button>
-              )}
-            </div>
+                <span className="font-label text-xs font-semibold text-brand-gold">
+                  Appuyez pour arrêter
+                </span>
+              </>
+            )}
           </div>
         </div>
       )}
 
-      {/* Mode aperçu après enregistrement ou import */}
+      {/* Aperçu généreux après enregistrement ou import */}
       {mode === 'preview' && recordedVideo && (
         <div className="rounded-lg overflow-hidden border border-brand-gold/60 bg-light-surface-container-low">
-          <div className="bg-black aspect-video">
+          <div className="bg-black w-full h-[300px] sm:h-[380px]">
             <video
               src={recordedVideo.previewUrl}
               controls
@@ -500,17 +511,15 @@ export function BaggageVideoRecorder({
             />
           </div>
 
-          <div className="p-4 flex flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <CheckCircle2 className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
-                <span className="font-label text-sm font-semibold text-light-on-surface truncate">
-                  {recordedVideo.fileName}
-                </span>
-              </div>
-              <span className="font-label text-xs font-medium text-light-on-surface-variant tabular-nums shrink-0">
-                {recordedVideo.durationSec ? `${recordedVideo.durationSec} s · ` : ''}
-                {formatSize(recordedVideo.file.size)}
+          <div className="p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <CheckCircle2 className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
+              <span className="font-label text-xs sm:text-sm font-semibold text-light-on-surface truncate">
+                {recordedVideo.fileName}
+              </span>
+              <span className="font-label text-xs text-light-on-surface-variant tabular-nums shrink-0">
+                ({recordedVideo.durationSec ? `${recordedVideo.durationSec} s · ` : ''}
+                {formatSize(recordedVideo.file.size)})
               </span>
             </div>
 
@@ -518,7 +527,7 @@ export function BaggageVideoRecorder({
               <button
                 type="button"
                 onClick={() => void openCamera(facingMode)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-brand-navy text-brand-white font-label text-xs font-semibold hover:bg-light-primary-container transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-brand-navy text-brand-white font-label text-xs font-semibold hover:bg-light-primary-container transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-brand-gold" aria-hidden="true" />
                 <span>Refilmer</span>
@@ -527,7 +536,7 @@ export function BaggageVideoRecorder({
               <a
                 href={recordedVideo.previewUrl}
                 download={recordedVideo.fileName}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-xs font-semibold hover:bg-light-surface-container transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-xs font-semibold hover:bg-light-surface-container transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-light-secondary" aria-hidden="true" />
                 <span>Télécharger</span>
@@ -536,7 +545,7 @@ export function BaggageVideoRecorder({
               <button
                 type="button"
                 onClick={handleClearVideo}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-error/30 bg-light-error/5 text-light-error font-label text-xs font-semibold hover:bg-light-error/10 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-error/30 bg-light-error/5 text-light-error font-label text-xs font-semibold hover:bg-light-error/10 transition-colors cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Supprimer</span>
@@ -546,28 +555,18 @@ export function BaggageVideoRecorder({
         </div>
       )}
 
-      {/* Message d'erreur caméra + bouton de secours vers la caméra native de l'appareil */}
+      {/* Erreur caméra + secours natif */}
       {cameraError && (
-        <div className="rounded border border-brand-gold/50 bg-light-secondary-container/40 px-4 py-3 flex flex-col gap-2.5">
-          <p className="font-body text-xs sm:text-sm text-light-on-surface">{cameraError}</p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => nativeCameraInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-brand-navy text-brand-white font-label text-xs font-semibold hover:bg-light-primary-container transition-colors cursor-pointer"
-            >
-              <Camera className="w-3.5 h-3.5 text-brand-gold" aria-hidden="true" />
-              <span>Ouvrir la caméra de l&apos;appareil</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-xs font-semibold hover:bg-light-surface-container transition-colors cursor-pointer"
-            >
-              <Upload className="w-3.5 h-3.5 text-light-secondary" aria-hidden="true" />
-              <span>Importer un fichier</span>
-            </button>
-          </div>
+        <div className="rounded border border-brand-gold/50 bg-light-secondary-container/40 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <p className="font-body text-xs text-light-on-surface">{cameraError}</p>
+          <button
+            type="button"
+            onClick={() => nativeCameraInputRef.current?.click()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-brand-navy text-brand-white font-label text-xs font-semibold hover:bg-light-primary-container transition-colors cursor-pointer shrink-0"
+          >
+            <Camera className="w-3.5 h-3.5 text-brand-gold" aria-hidden="true" />
+            <span>Caméra de l&apos;appareil</span>
+          </button>
         </div>
       )}
     </div>

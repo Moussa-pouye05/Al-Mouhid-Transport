@@ -38,7 +38,7 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
       const servicesGraph = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'Prestations de transport AL MOUHID TRANSPORT au Sénégal',
+        name: 'Prestations de transport Al Mouhid Transport au Sénégal',
         itemListElement: SEO_SERVICES.map((srv, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
@@ -52,7 +52,7 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
             },
             provider: {
               '@type': 'MovingCompany',
-              name: 'AL MOUHID TRANSPORT',
+              name: 'Al Mouhid Transport',
               telephone: '+221771110168',
             },
           },
@@ -86,7 +86,7 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
       };
 
       return {
-        title: 'AL MOUHID TRANSPORT — Transport de bagages & déménagement Sénégal',
+        title: 'Al Mouhid Transport — Transport de bagages & déménagement Sénégal',
         description:
           'Al Mouhid Transport : transport de bagages (taxi bagage), déménagement, livraison de marchandises et emballage à Dakar et partout au Sénégal. Devis rapide.',
         canonicalPath: '/',
@@ -97,7 +97,7 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
 
     case 'devis': {
       return {
-        title: 'Demander un devis de transport et déménagement | AL MOUHID TRANSPORT',
+        title: 'Demander un devis de transport et déménagement | Al Mouhid Transport',
         description:
           'Obtenez un devis rapide pour votre transport de bagages, taxi bagage, déménagement de meubles ou livraison de marchandises à Dakar et partout au Sénégal.',
         canonicalPath: '/devis',
@@ -122,7 +122,7 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
             name: 'Devis de transport de bagages, marchandises et déménagement au Sénégal',
             provider: {
               '@type': 'MovingCompany',
-              name: 'AL MOUHID TRANSPORT',
+              name: 'Al Mouhid Transport',
               telephone: '+221771110168',
               email: BRAND_CONTACT.email,
             },
@@ -134,9 +134,9 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
 
     case 'suivi': {
       return {
-        title: 'Suivre mon transport au Sénégal | AL MOUHID TRANSPORT',
+        title: 'Suivre mon transport au Sénégal | Al Mouhid Transport',
         description:
-          'Consultez en temps réel l’avancement de votre déménagement, transport de bagages ou livraison de marchandises avec votre numéro de suivi AL MOUHID TRANSPORT.',
+          'Consultez en temps réel l’avancement de votre déménagement, transport de bagages ou livraison de marchandises avec votre numéro de suivi Al Mouhid Transport.',
         canonicalPath: '/suivi',
         robots: 'index, follow',
         jsonLd: {
@@ -157,9 +157,9 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
 
     case 'devis-confirmation': {
       return {
-        title: 'Confirmation de demande de devis | AL MOUHID TRANSPORT',
+        title: 'Confirmation de demande de devis | Al Mouhid Transport',
         description:
-          'Votre demande de devis de transport a bien été enregistrée par AL MOUHID TRANSPORT.',
+          'Votre demande de devis de transport a bien été enregistrée par Al Mouhid Transport.',
         canonicalPath: '/devis/confirmation',
         robots: 'noindex, nofollow',
       };
@@ -167,9 +167,9 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
 
     case 'not-found': {
       return {
-        title: 'Page introuvable (404) | AL MOUHID TRANSPORT',
+        title: 'Page introuvable (404) | Al Mouhid Transport',
         description:
-          'La page demandée est introuvable. Retournez à l’accueil d’AL MOUHID TRANSPORT pour demander un devis ou suivre votre transport au Sénégal.',
+          'La page demandée est introuvable. Retournez à l’accueil d’Al Mouhid Transport pour demander un devis ou suivre votre transport au Sénégal.',
         canonicalPath: '/404',
         robots: 'noindex, follow',
       };
@@ -177,8 +177,8 @@ function getRouteSeo(route: AppRoute, origin: string): RouteSeoConfig {
 
     default: {
       return {
-        title: 'Administration | AL MOUHID TRANSPORT',
-        description: 'Espace d’administration AL MOUHID TRANSPORT.',
+        title: 'Administration | Al Mouhid Transport',
+        description: 'Espace d’administration Al Mouhid Transport.',
         canonicalPath: '/kallahmou',
         robots: 'noindex, nofollow',
       };
