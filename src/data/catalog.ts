@@ -5,7 +5,7 @@ export const BRAND_CONTACT = {
   phoneFull: '+221 77 111 01 68',
   phoneHref: 'tel:+221771110168',
   whatsappHref: 'https://wa.me/221771110168',
-  email: 'modoupouye0168@gmail.com',
+  email: 'pouyemoussa826@gmail.com',
 };
 
 export const HERO_VIDEO_SRC =
@@ -160,7 +160,7 @@ export const SEO_FAQ_ITEMS: FaqEntry[] = [
   {
     question: 'Comment contacter le service client ?',
     answer:
-      'Vous pouvez joindre notre équipe directement par téléphone au +221 77 111 01 68, par WhatsApp via le bouton dédié sur le site, ou par e-mail à modoupouye0168@gmail.com.',
+      'Vous pouvez joindre notre équipe directement par téléphone au +221 77 111 01 68, par WhatsApp via le bouton dédié sur le site, ou par e-mail à pouyemoussa826@gmail.com.',
   },
 ];
 
@@ -537,7 +537,7 @@ export const DEMO_TRANSPORTS_SEED: AdminTransportRecord[] = [
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   companyPhone: '+221 77 111 01 68',
   whatsappNumber: '221771110168',
-  contactEmail: 'modoupouye0168@gmail.com',
+  contactEmail: 'pouyemoussa826@gmail.com',
   confirmTemplate:
     'Bonjour {client}, votre transport AL MOUHID TRANSPORT est confirmé. Votre numéro de suivi : {ref}. Suivez votre trajet ici : {url}',
 };
