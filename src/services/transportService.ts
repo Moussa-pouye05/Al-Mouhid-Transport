@@ -288,7 +288,49 @@ export async function submitPublicQuote(input: CreateQuoteInput): Promise<QuoteR
     // ignore sessionStorage error
   }
 
+  // Notification e-mail en arrière-plan (ne bloque jamais la confirmation client)
+  void triggerQuoteEmailNotification(createdQuote);
+
   return createdQuote;
+}
+
+async function triggerQuoteEmailNotification(quote: QuoteRequest): Promise<void> {
+  if (typeof fetch === 'undefined') return;
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller ? window.setTimeout(() => controller.abort(), 8000) : null;
+
+  try {
+    await fetch('/api/notify-quote', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      keepalive: true,
+      signal: controller?.signal,
+      body: JSON.stringify({
+        reference: quote.reference,
+        clientName: quote.clientName,
+        countryCode: quote.countryCode,
+        phone: quote.phone,
+        departure: quote.departure,
+        destinations: quote.destinations,
+        cargoType: quote.cargoType,
+        vehicleCategory: quote.vehicleCategory,
+        preferredDate: quote.preferredDate,
+        timeSlot: quote.timeSlot,
+        notes: quote.notes,
+        hasPhoto: quote.hasPhoto,
+        videoFileName: quote.videoFileName,
+        coordinates: quote.coordinates,
+      }),
+    });
+  } catch {
+    // Ne jamais interrompre le parcours client en cas d'indisponibilité réseau/e-mail
+  } finally {
+    if (timeoutId !== null) {
+      window.clearTimeout(timeoutId);
+    }
+  }
 }
 
 export async function lookupPublicTransport(refRaw: string): Promise<TransportPublic | null> {
